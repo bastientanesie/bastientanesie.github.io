@@ -9,7 +9,7 @@ INSTALL_STAMP := .make/installed
 PLAYWRIGHT_INSTALL_STAMP := .make/installed-playwright
 
 .DEFAULT_GOAL := help
-.PHONY: help install dev build test test-unit links links-external lighthouse audit check lint format format-check icons clean
+.PHONY: help install dev build test test-unit links links-external lighthouse audit check lint format format-check icons skills-update clean
 
 help: ## List available targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -69,6 +69,9 @@ format-check: install ## Verify formatting with Prettier
 
 icons: install ## Regenerate the committed PNG icons from public/favicon.svg
 	$(NODE) npm run icons
+
+skills-update: install $(PLAYWRIGHT_INSTALL_STAMP) ## Update the project agent skills listed in skills-lock.json
+	$(PLAYWRIGHT) npx --yes skills@latest update --project --yes
 
 clean: ## Remove containers, volumes and build output
 	$(COMPOSE) down --volumes --remove-orphans
