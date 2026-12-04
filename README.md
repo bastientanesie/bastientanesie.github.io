@@ -20,6 +20,7 @@ Run `make help` for the full list. The main targets:
 | `make links`              | Verify internal links                                    |
 | `make lighthouse`         | Check the Lighthouse budgets                             |
 | `make icons`              | Regenerate the PNG icons from `public/favicon.svg`       |
+| `make npm ARGS="…"`       | Run any other npm command in Docker                      |
 
 CI runs the same `make` targets. See [docs/deployment.md](docs/deployment.md) for deployment, the CSP and the guardrails.
 
