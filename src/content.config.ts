@@ -55,7 +55,7 @@ const projects = defineCollection({
         draft: z.boolean().default(false),
       })
       .refine(({ startedAt, endedAt }) => !endedAt || endedAt >= startedAt, {
-        message: "endedAt must not be before startedAt",
+        error: "endedAt must not be before startedAt",
         path: ["endedAt"],
       }),
 });
