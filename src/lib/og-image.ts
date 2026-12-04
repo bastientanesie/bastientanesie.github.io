@@ -54,6 +54,7 @@ export async function renderOgImage({
           justifyContent: "space-between",
           width: "100%",
           height: "100%",
+          boxSizing: "border-box",
           padding: 80,
           backgroundColor: SURFACE_COLOR,
           color: TEXT_COLOR,
