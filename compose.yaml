@@ -9,7 +9,7 @@ x-common: &common
 services:
   node:
     <<: *common
-    image: node:24-alpine@sha256:ebfe2f90462722a7a4de65e91990e97fe0d401c70e0e762c5b53302f905ec1c1
+    image: node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
     ports:
       - "127.0.0.1:4321:4321"
     volumes:
@@ -19,7 +19,7 @@ services:
 
   playwright:
     <<: *common
-    image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+    image: mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5
     volumes:
       - .:/app
       - node_modules_playwright:/app/node_modules

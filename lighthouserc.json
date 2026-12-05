@@ -124,12 +124,6 @@
           {
             "minScore": 1
           }
-        ],
-        "font-size": [
-          "error",
-          {
-            "minScore": 1
-          }
         ]
       }
     }

@@ -10,7 +10,7 @@ Default vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-
 
 ### Domain docs
 
-Single-context: one `CONTEXT.md` + `docs/adr/` at the root. See `docs/agents/domain.md`.
+Single-context: one `GLOSSARY.md` + `docs/adr/` at the root. See `docs/agents/domain.md`.
 
 ## Commands
 
@@ -20,5 +20,6 @@ Never run `npm`, `npx`, `node`, `pnpm`, `yarn`, `bun`, `playwright`, `vitest`, e
 - `make test` (Playwright + axe), `make test-unit` (Vitest)
 - `make check`, `make lint`, `make format`, `make format-check`
 - `make links`, `make lighthouse`, `make audit`, `make icons`
+- `make npm ARGS="…"` for any other npm command
 
 `make help` lists all targets.

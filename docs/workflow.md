@@ -9,7 +9,7 @@ Work is driven by GitHub issues and agent skills. Issues are tracked as describe
 3. **Implement**: `implement` builds a ticket on a branch, test-first where a test seam exists (`tdd`), then reviews the result (`code-review`).
 4. **Merge**: a short pull request to `main`, squash merged, CI green.
 
-Domain vocabulary lives in `CONTEXT.md` and decisions in `docs/adr/` (`domain-modeling`).
+Domain vocabulary lives in `GLOSSARY.md` and decisions in `docs/adr/` (`domain-modeling`).
 
 ## Git
 
