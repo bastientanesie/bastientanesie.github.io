@@ -45,6 +45,7 @@ const en = {
     readingTime: (minutes: number) => `${String(minutes)} min read`,
     aiAssisted: "AI-assisted",
     tableOfContents: "On this page",
+    headingAnchor: "Link to this section",
   },
 };
 
@@ -95,6 +96,7 @@ const fr: InterfaceText = {
     readingTime: (minutes) => `${String(minutes)} min de lecture`,
     aiAssisted: "Assisté par IA",
     tableOfContents: "Sur cette page",
+    headingAnchor: "Lien vers cette section",
   },
 };
 

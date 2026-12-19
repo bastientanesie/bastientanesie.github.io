@@ -1,6 +1,6 @@
 # Contributing
 
-Issues and pull requests are welcome. The site content and the source code are written in English.
+Issues and pull requests are welcome. The site content is published in English and French; the source code and the repository documentation are written in English.
 
 ## Setup
 
@@ -21,6 +21,24 @@ Use [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:
 ## Content
 
 A Post or a Project is a folder in `src/content/` whose name (kebab-case) is its `id`. Schemas are validated at build time. Content used only by the end-to-end tests lives in `tests/fixtures/content/`, with the same layout; `make test` builds the site from it. Credit any third-party visual, tool or library in `src/data/credits.ts`.
+
+### Translations
+
+`index.md` holds the English original and every shared field. A Post also needs its Translation, `index.fr.md`, in the same folder: the French text and only the translated fields.
+
+```yaml
+title: "Titre en français"
+description: "Description en français."
+slug: titre-en-francais # last segment of the URL: /fr/blog/titre-en-francais/
+cover: # only if index.md has a cover
+  alt: "Texte alternatif en français"
+```
+
+- The build fails if a published Post has no `index.fr.md`. Drafts are exempt.
+- The build fails if a `slug` is not kebab-case, is used twice among Posts, or is `tags` (taken by the tag pages).
+- `aiAssisted` covers both versions: set it to `true` in `index.md` when an agent translated the Post.
+- When you change one version, update the other in the same pull request. Nothing checks this automatically.
+- Interface text and Post tag labels exist in both languages (`src/i18n/`, `src/data/tags.ts`); `make check` fails if a translation is missing.
 
 ## Working method
 

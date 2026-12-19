@@ -15,8 +15,8 @@ export const GET: APIRoute = async ({ site }) => {
   const projects = (await getPublishedProjects()).map(({ id, data }) =>
     link(data.title, `/projects/${id}/`, data.description),
   );
-  const posts = (await getPublishedPosts()).map(({ id, data }) =>
-    link(data.title, `/blog/${id}/`, data.description),
+  const posts = (await getPublishedPosts("en")).map(({ path, data }) =>
+    link(data.title, path, data.description),
   );
 
   const body = `# ${SITE_NAME}

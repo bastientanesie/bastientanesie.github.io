@@ -9,9 +9,16 @@ const pages = [
   { name: "Post page", path: "/blog/hello-world/" },
   { name: "projects list", path: "/projects/" },
   { name: "Project page", path: "/projects/sample-project/" },
+  { name: "How I work page", path: "/how-i-work/" },
+  { name: "French How I work page", path: "/fr/ma-facon-de-travailler/" },
   { name: "credits page", path: "/credits/" },
+  { name: "French credits page", path: "/fr/credits/" },
   { name: "legal notice", path: "/legal/" },
   { name: "French legal notice", path: "/fr/mentions-legales/" },
+  { name: "French blog list", path: "/fr/blog/" },
+  { name: "French Post page", path: "/fr/blog/bonjour-le-monde/" },
+  { name: "French Post tag index", path: "/fr/blog/tags/" },
+  { name: "French Post tag page", path: "/fr/blog/tags/web/" },
   { name: "404 page", path: "/404.html" },
 ];
 

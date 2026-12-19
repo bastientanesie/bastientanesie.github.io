@@ -118,12 +118,21 @@ test.describe("page metadata", () => {
 
 test.describe("language versions", () => {
   const site = "https://bastien.tanesie.fr";
-  const versions = [
-    { path: "/legal/", locale: "en", ogLocale: "en_US" },
-    { path: "/fr/mentions-legales/", locale: "fr", ogLocale: "fr_FR" },
+  const pagePairs = [
+    { en: "/legal/", fr: "/fr/mentions-legales/" },
+    { en: "/credits/", fr: "/fr/credits/" },
+    { en: "/how-i-work/", fr: "/fr/ma-facon-de-travailler/" },
+    { en: "/blog/", fr: "/fr/blog/" },
+    { en: "/blog/hello-world/", fr: "/fr/blog/bonjour-le-monde/" },
+    { en: "/blog/tags/", fr: "/fr/blog/tags/" },
+    { en: "/blog/tags/web/", fr: "/fr/blog/tags/web/" },
   ];
+  const versions = pagePairs.flatMap((pair) => [
+    { path: pair.en, locale: "en", ogLocale: "en_US", pair },
+    { path: pair.fr, locale: "fr", ogLocale: "fr_FR", pair },
+  ]);
 
-  for (const { path, locale, ogLocale } of versions) {
+  for (const { path, locale, ogLocale, pair } of versions) {
     test(`${path} declares its language, its canonical and both versions`, async ({
       page,
     }) => {
@@ -137,7 +146,7 @@ test.describe("language versions", () => {
       const languages = (await readJsonLdGraph(page)).flatMap(
         ({ inLanguage }) => inLanguage ?? [],
       );
-      expect(languages).toEqual([locale, locale]);
+      expect(new Set(languages)).toEqual(new Set([locale]));
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         "href",
         `${site}${path}`,
@@ -152,10 +161,40 @@ test.describe("language versions", () => {
           ]),
         );
       expect(alternates).toEqual([
-        ["alternate", "en", `${site}/legal/`],
-        ["alternate", "fr", `${site}/fr/mentions-legales/`],
-        ["alternate", "x-default", `${site}/legal/`],
+        ["alternate", "en", `${site}${pair.en}`],
+        ["alternate", "fr", `${site}${pair.fr}`],
+        ["alternate", "x-default", `${site}${pair.en}`],
       ]);
+    });
+  }
+
+  for (const { path, headline, keywords, locale } of [
+    {
+      path: "/blog/hello-world/",
+      headline: "Hello, world",
+      keywords: ["Web", "Tooling"],
+      locale: "en",
+    },
+    {
+      path: "/fr/blog/bonjour-le-monde/",
+      headline: "Bonjour le monde",
+      keywords: ["Web", "Outillage"],
+      locale: "fr",
+    },
+  ]) {
+    test(`${path} describes the Post in its own language`, async ({ page }) => {
+      await page.goto(path);
+
+      const posting = (await readJsonLdGraph(page)).find(
+        (node) => node["@type"] === "BlogPosting",
+      );
+      expect(posting).toMatchObject({
+        "@id": `${site}${path}#article`,
+        mainEntityOfPage: { "@id": `${site}${path}#webpage` },
+        headline,
+        keywords,
+        inLanguage: locale,
+      });
     });
   }
 

@@ -1,5 +1,5 @@
 import { profiles, SITE_NAME } from "../data/site";
-import { postTags, projectTags } from "../data/tags";
+import { postTagLabels, projectTags } from "../data/tags";
 import { defaultLocale, locales, type Locale } from "../i18n/locale";
 import type { PagePair } from "../i18n/page-pairs";
 import type { Post } from "./posts";
@@ -124,7 +124,7 @@ export function resolveSite({
 
 export function buildPostNode(post: Post, site: URL): JsonLdNode {
   const { title, description, tags, publishedAt, updatedAt } = post.data;
-  const url = absoluteUrl(`/blog/${post.id}/`, site);
+  const url = absoluteUrl(post.path, site);
   const personId = absoluteUrl("/#person", site);
   return {
     "@type": "BlogPosting",
@@ -134,8 +134,8 @@ export function buildPostNode(post: Post, site: URL): JsonLdNode {
     description,
     datePublished: publishedAt.toISOString(),
     dateModified: (updatedAt ?? publishedAt).toISOString(),
-    keywords: tags.map((tag) => postTags[tag]),
-    inLanguage: "en",
+    keywords: tags.map((tag) => postTagLabels[post.locale][tag]),
+    inLanguage: post.locale,
     author: { "@id": personId },
     publisher: { "@id": personId },
   };
