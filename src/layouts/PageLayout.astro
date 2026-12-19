@@ -1,6 +1,7 @@
 ---
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
+import LanguageBanner from "../components/LanguageBanner.astro";
 import { interfaceTextFor } from "../i18n/interface-text";
 import type { SeoProps } from "../lib/seo";
 import BaseLayout from "./BaseLayout.astro";
@@ -19,6 +20,7 @@ const text = interfaceTextFor(Astro);
   >
     {text.skipToContent}
   </a>
+  <LanguageBanner />
   <Header />
   <div
     aria-hidden="true"

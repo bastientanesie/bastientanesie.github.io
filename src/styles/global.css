@@ -130,6 +130,15 @@
     padding: 1rem;
   }
 
+  .language-banner {
+    display: none;
+  }
+
+  :root[lang="en"][data-preferred-language="fr"] .language-banner,
+  :root[lang="fr"][data-preferred-language="en"] .language-banner {
+    display: block;
+  }
+
   .prose-content :is(h2, h3, h4) {
     scroll-margin-top: 1rem;
     font-weight: 700;
