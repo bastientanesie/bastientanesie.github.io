@@ -13,7 +13,7 @@
         "http://localhost:4321/blog/tags/"
       ],
       "settings": {
-        "chromeFlags": "--no-sandbox --headless=new --disable-dev-shm-usage"
+        "chromeFlags": "--no-sandbox --headless=new --disable-dev-shm-usage --accept-lang=en-US"
       }
     },
     "assert": {

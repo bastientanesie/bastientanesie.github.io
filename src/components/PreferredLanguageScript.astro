@@ -1,8 +1,14 @@
 ---
 import { locales } from "../i18n/locale";
+import { ENGLISH_HOME_PATH, localizePath } from "../i18n/page-pairs";
+
+const frenchHomePath =
+  Astro.url.pathname === ENGLISH_HOME_PATH
+    ? await localizePath(ENGLISH_HOME_PATH, "fr")
+    : null;
 ---
 
-<script is:inline define:vars={{ locales }}>
+<script is:inline define:vars={{ locales, frenchHomePath }}>
   (() => {
     const storageKey = "language";
     const root = document.documentElement;
@@ -24,6 +30,17 @@ import { locales } from "../i18n/locale";
       }
     };
 
+    const canSaveChoice = () => {
+      const probeKey = `${storageKey}-probe`;
+      try {
+        localStorage.setItem(probeKey, "");
+        localStorage.removeItem(probeKey);
+        return true;
+      } catch {
+        return false;
+      }
+    };
+
     const readBrowserLanguage = () =>
       navigator.languages
         .map((tag) => tag.toLowerCase().split("-")[0])
@@ -33,6 +50,10 @@ import { locales } from "../i18n/locale";
       const preferred = readChoice() ?? readBrowserLanguage();
       if (preferred) root.dataset.preferredLanguage = preferred;
       else delete root.dataset.preferredLanguage;
+
+      if (frenchHomePath && preferred === "fr" && canSaveChoice()) {
+        location.replace(frenchHomePath);
+      }
     };
 
     applyPreferredLanguage();

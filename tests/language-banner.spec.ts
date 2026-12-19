@@ -222,11 +222,15 @@ test("the first supported browser language wins", async ({ page }) => {
   await expect(banner(page)).toBeVisible();
 });
 
-for (const locale of ["fr-FR", "en-US", "de-DE"]) {
+for (const { locale, paths } of [
+  { locale: "fr-FR", paths: ["/404.html"] },
+  { locale: "en-US", paths: ["/", "/404.html"] },
+  { locale: "de-DE", paths: ["/", "/404.html"] },
+]) {
   test.describe(`${locale} visitor`, () => {
     test.use({ locale });
 
-    for (const path of ["/", "/404.html"]) {
+    for (const path of paths) {
       test(`gets no banner on ${path}`, async ({ page }) => {
         await page.goto(path);
 

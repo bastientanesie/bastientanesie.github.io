@@ -1,9 +1,7 @@
 ---
 import { interfaceText } from "../i18n/interface-text";
 import { locales, resolveLocale } from "../i18n/locale";
-import { findPagePair } from "../i18n/page-pairs";
-
-const ENGLISH_HOME_PATH = "/";
+import { ENGLISH_HOME_PATH, findPagePair } from "../i18n/page-pairs";
 
 const currentPath = Astro.url.pathname;
 const currentLocale = resolveLocale(Astro);

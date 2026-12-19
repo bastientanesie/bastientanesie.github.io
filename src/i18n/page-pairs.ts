@@ -4,8 +4,10 @@ import type { Locale } from "./locale";
 
 export type PagePair = Record<Locale, string>;
 
+export const ENGLISH_HOME_PATH = "/";
+
 const fixedPagePairs: PagePair[] = [
-  { en: "/", fr: "/fr/" },
+  { en: ENGLISH_HOME_PATH, fr: "/fr/" },
   { en: "/blog/", fr: "/fr/blog/" },
   { en: "/blog/tags/", fr: "/fr/blog/tags/" },
   { en: "/projects/", fr: "/fr/projets/" },
