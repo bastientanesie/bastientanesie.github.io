@@ -117,12 +117,16 @@ test.describe("French Project tags", () => {
     ]);
   });
 
-  test("index filters tags on their French label", async ({ page }) => {
+  test("index filters tags on their French label, with or without accents", async ({
+    page,
+  }) => {
     await page.goto("/fr/projets/tags/");
     const tags = page.locator("main").getByRole("link", { name: /\(\d+\)/ });
 
-    await page.getByLabel("Filtrer les tags").fill("équipe");
-    await expect(tags).toHaveText(["Encadrement d’équipe (1)"]);
+    for (const query of ["équipe", "equipe", "EQUIPE"]) {
+      await page.getByLabel("Filtrer les tags").fill(query);
+      await expect(tags).toHaveText(["Encadrement d’équipe (1)"]);
+    }
     await tags.click();
     await expect(page).toHaveURL("/fr/projets/tags/team-lead/");
   });
