@@ -5,7 +5,7 @@ async function readJsonLdGraph(page: Page) {
     .locator('script[type="application/ld+json"]')
     .textContent();
   const parsed = JSON.parse(json ?? "") as {
-    "@graph": { "@type": string }[];
+    "@graph": { "@type": string; inLanguage?: string }[];
   };
   return parsed["@graph"];
 }
@@ -113,6 +113,67 @@ test.describe("page metadata", () => {
     await expect(
       page.locator('link[rel="alternate"][type="application/rss+xml"]'),
     ).toHaveAttribute("href", "/rss.xml");
+  });
+});
+
+test.describe("language versions", () => {
+  const site = "https://bastien.tanesie.fr";
+  const versions = [
+    { path: "/legal/", locale: "en", ogLocale: "en_US" },
+    { path: "/fr/mentions-legales/", locale: "fr", ogLocale: "fr_FR" },
+  ];
+
+  for (const { path, locale, ogLocale } of versions) {
+    test(`${path} declares its language, its canonical and both versions`, async ({
+      page,
+    }) => {
+      await page.goto(path);
+
+      await expect(page.locator("html")).toHaveAttribute("lang", locale);
+      await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute(
+        "content",
+        ogLocale,
+      );
+      const languages = (await readJsonLdGraph(page)).flatMap(
+        ({ inLanguage }) => inLanguage ?? [],
+      );
+      expect(languages).toEqual([locale, locale]);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        "href",
+        `${site}${path}`,
+      );
+      const alternates = await page
+        .locator("head link[hreflang]")
+        .evaluateAll((links) =>
+          links.map((link) => [
+            link.getAttribute("rel"),
+            link.getAttribute("hreflang"),
+            link.getAttribute("href"),
+          ]),
+        );
+      expect(alternates).toEqual([
+        ["alternate", "en", `${site}/legal/`],
+        ["alternate", "fr", `${site}/fr/mentions-legales/`],
+        ["alternate", "x-default", `${site}/legal/`],
+      ]);
+    });
+  }
+
+  test("a page without equivalent declares no alternate version", async ({
+    page,
+  }) => {
+    await page.goto("/404.html");
+
+    await expect(page.locator("head link[hreflang]")).toHaveCount(0);
+  });
+
+  test("sitemap lists the French page without hreflang", async ({
+    request,
+  }) => {
+    const sitemap = await (await request.get("/sitemap-0.xml")).text();
+
+    expect(sitemap).toContain(`<loc>${site}/fr/mentions-legales/</loc>`);
+    expect(sitemap).not.toContain("hreflang");
   });
 });
 

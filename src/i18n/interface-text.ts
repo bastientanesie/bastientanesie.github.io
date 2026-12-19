@@ -23,6 +23,7 @@ const en = {
     codeLicense: "Code: MIT",
     contentLicense: "Content: CC BY-NC 4.0",
   },
+  language: "Language",
   theme: {
     legend: "Theme",
     light: "Light",
@@ -67,6 +68,7 @@ const fr: InterfaceText = {
     codeLicense: "Code\u00a0: MIT",
     contentLicense: "Contenu\u00a0: CC BY-NC 4.0",
   },
+  language: "Langue",
   theme: {
     legend: "Thème",
     light: "Clair",

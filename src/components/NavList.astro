@@ -1,6 +1,8 @@
 ---
 import { navigation } from "../data/navigation";
 import { interfaceTextFor } from "../i18n/interface-text";
+import { resolveLocale } from "../i18n/locale";
+import { localizePath } from "../i18n/page-pairs";
 
 interface Props {
   label: string;
@@ -11,20 +13,29 @@ interface Props {
 
 const { label, currentPath, listClass, linkClass } = Astro.props;
 const text = interfaceTextFor(Astro).navigation;
-const isCurrent = (href: string) =>
-  href === "/" ? currentPath === "/" : currentPath.startsWith(href);
+const locale = resolveLocale(Astro);
+const items = await Promise.all(
+  navigation.map(async ({ key, href }) => {
+    const localizedHref = await localizePath(href, locale);
+    const isCurrent =
+      key === "home"
+        ? currentPath === localizedHref
+        : currentPath.startsWith(localizedHref);
+    return { label: text[key], href: localizedHref, isCurrent };
+  }),
+);
 ---
 
 <nav aria-label={label}>
   <ul class={listClass}>
-    {navigation.map((item) => (
+    {items.map((item) => (
       <li>
         <a
           href={item.href}
-          aria-current={isCurrent(item.href) ? "page" : undefined}
+          aria-current={item.isCurrent ? "page" : undefined}
           class={`underline-offset-4 hover:underline aria-[current=page]:underline ${linkClass}`}
         >
-          {text[item.key]}
+          {item.label}
         </a>
       </li>
     ))}

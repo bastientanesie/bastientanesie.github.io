@@ -1,5 +1,7 @@
 import { profiles, SITE_NAME } from "../data/site";
 import { postTags, projectTags } from "../data/tags";
+import { defaultLocale, locales, type Locale } from "../i18n/locale";
+import type { PagePair } from "../i18n/page-pairs";
 import type { Post } from "./posts";
 import { projectTagsOf, type Project } from "./projects";
 
@@ -28,6 +30,7 @@ export interface SeoProps {
 }
 
 interface GraphOptions {
+  locale: Locale;
   site: URL;
   url: URL;
   title: string;
@@ -45,6 +48,7 @@ export function absoluteUrl(path: string, site: URL): string {
 }
 
 export function buildJsonLdGraph({
+  locale,
   site,
   url,
   title,
@@ -77,7 +81,7 @@ export function buildJsonLdGraph({
         "@id": websiteId,
         url: site.href,
         name: SITE_NAME,
-        inLanguage: "en",
+        inLanguage: locale,
         publisher: { "@id": personId },
       },
       {
@@ -86,13 +90,22 @@ export function buildJsonLdGraph({
         url: url.href,
         name: title,
         description,
-        inLanguage: "en",
+        inLanguage: locale,
         isPartOf: { "@id": websiteId },
         ...(pageType === "ProfilePage" && { mainEntity: { "@id": personId } }),
       },
       ...nodes,
     ],
   };
+}
+
+export const ogLocales: Record<Locale, string> = { en: "en_US", fr: "fr_FR" };
+
+export function alternateVersions(pair: PagePair, site: URL) {
+  return [
+    ...locales.map((locale) => ({ hreflang: locale, path: pair[locale] })),
+    { hreflang: "x-default", path: pair[defaultLocale] },
+  ].map(({ hreflang, path }) => ({ hreflang, href: absoluteUrl(path, site) }));
 }
 
 export function serializeJsonLd(graph: JsonLdNode): string {
