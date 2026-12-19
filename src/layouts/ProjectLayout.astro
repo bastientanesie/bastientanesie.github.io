@@ -1,6 +1,12 @@
 ---
+import type { MarkdownHeading } from "astro";
+import Fact from "../components/Fact.astro";
+import PageHead from "../components/PageHead.astro";
+import OtherProjects from "../components/projects/OtherProjects.astro";
 import ProjectLogo from "../components/projects/ProjectLogo.astro";
-import ProjectMeta from "../components/projects/ProjectMeta.astro";
+import ProjectPeriod from "../components/projects/ProjectPeriod.astro";
+import TableOfContents from "../components/TableOfContents.astro";
+import TagList from "../components/TagList.astro";
 import { projectTagLabels, type ProjectTag } from "../data/tags";
 import { interfaceTextFor } from "../i18n/interface-text";
 import { localizePath } from "../i18n/page-pairs";
@@ -11,10 +17,12 @@ import PageLayout from "./PageLayout.astro";
 
 interface Props {
   project: Project;
+  headings: MarkdownHeading[];
 }
 
-const { project } = Astro.props;
-const { title, description, techTags, skillTags } = project.data;
+const { project, headings } = Astro.props;
+const { title, description, role, client, employer, techTags, skillTags } =
+  project.data;
 const text = interfaceTextFor(Astro);
 const linkTags = (tags: ProjectTag[]) =>
   Promise.all(
@@ -24,9 +32,9 @@ const linkTags = (tags: ProjectTag[]) =>
     })),
   );
 const tagGroups = [
-  { name: text.tags.tech, links: await linkTags(techTags) },
-  { name: text.tags.skill, links: await linkTags(skillTags) },
-];
+  { name: text.tags.tech, kind: "tech", tags: await linkTags(techTags) },
+  { name: text.tags.skill, kind: "skill", tags: await linkTags(skillTags) },
+] as const;
 const nodes = [buildProjectNode(project, resolveSite(Astro))];
 ---
 
@@ -36,32 +44,35 @@ const nodes = [buildProjectNode(project, resolveSite(Astro))];
   nodes={nodes}
   image={ogImagePath("projects", project)}
 >
-  <article class="mx-auto max-w-3xl">
-    <header class="mb-6 flex items-center gap-4">
-      <ProjectLogo project={project} class="shrink-0" />
-      <div>
-        <h1 class="text-3xl font-bold">{title}</h1>
-        <div class="mt-2">
-          <ProjectMeta project={project} />
+  <TableOfContents slot="sidebar" headings={headings} placement="sidebar" />
+  <article>
+    <PageHead title={title} lead={description}>
+      <div class="card mt-6 grid gap-5 p-5 md:p-6">
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+          <ProjectLogo project={project} />
+          <dl class="grid grow grid-cols-2 gap-x-6 gap-y-3 text-sm/snug md:grid-cols-[repeat(4,auto)]">
+            <Fact label={text.project.role}>{role}</Fact>
+            <Fact label={text.project.client}>{client}</Fact>
+            {employer && <Fact label={text.project.employer}>{employer}</Fact>}
+            <Fact label={text.project.period}>
+              <ProjectPeriod project={project} />
+            </Fact>
+          </dl>
         </div>
-        {tagGroups.map(({ name, links }) => (
-          <ul class="mt-2 flex flex-wrap gap-2 text-sm" aria-label={name}>
-            {links.map(({ label, href }) => (
-              <li>
-                <a
-                  href={href}
-                  class="text-muted underline-offset-4 hover:underline"
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
+        {tagGroups.map(({ name, kind, tags }) => (
+          <div class="grid gap-1.5">
+            <p class="text-small text-muted" aria-hidden="true">
+              {name}
+            </p>
+            <TagList label={name} kind={kind} tags={tags} />
+          </div>
         ))}
       </div>
-    </header>
-    <div class="prose-content space-y-4">
+    </PageHead>
+    <TableOfContents headings={headings} placement="content" />
+    <div class="prose-content">
       <slot />
     </div>
   </article>
+  <OtherProjects project={project} />
 </PageLayout>

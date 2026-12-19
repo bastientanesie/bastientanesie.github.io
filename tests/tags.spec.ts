@@ -67,10 +67,10 @@ test.describe("Project tags", () => {
     const tags = page.locator("main").getByRole("link", { name: /\(\d+\)/ });
 
     await expect(tags).toHaveCount(5);
-    await expect(page.getByRole("list", { name: "Tech tags" })).toHaveText(
+    await expect(page.getByRole("list", { name: "Technologies" })).toHaveText(
       /Web/,
     );
-    await expect(page.getByRole("list", { name: "Skill tags" })).toHaveText(
+    await expect(page.getByRole("list", { name: "Skills" })).toHaveText(
       /Backend/,
     );
     await page.getByLabel("Filter tags").fill("end");

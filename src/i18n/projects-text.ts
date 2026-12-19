@@ -15,6 +15,7 @@ const en = {
     title: (label: string) => `Projects tagged ${label}`,
     allTags: "All Project tags",
   },
+  otherProjects: "Other projects",
   ogEyebrow: "Project",
 };
 
@@ -35,6 +36,7 @@ const fr: ProjectsText = {
     title: (label) => `Projets avec le tag ${label}`,
     allTags: "Tous les tags des projets",
   },
+  otherProjects: "Autres projets",
   ogEyebrow: "Projet",
 };
 

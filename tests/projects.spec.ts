@@ -26,16 +26,19 @@ test.describe("projects", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Sample project",
     );
-    const meta = page.locator("article header p");
+    const facts = page.getByRole("article").getByRole("definition");
 
-    await expect(meta).toHaveText(
-      /Lead developer · Sample client \(via Sample studio\) · Mar 2023\s+–\s+Jun 2024/,
-    );
+    await expect(facts).toHaveText([
+      "Lead developer",
+      "Sample client",
+      "Sample studio",
+      /Mar 2023\s+–\s+Jun 2024/,
+    ]);
     await expect(
-      page.getByRole("list", { name: "Tech tags" }).getByText("Web"),
+      page.getByRole("list", { name: "Technologies" }).getByText("Web"),
     ).toBeVisible();
     await expect(
-      page.getByRole("list", { name: "Skill tags" }).getByText("Backend"),
+      page.getByRole("list", { name: "Skills" }).getByText("Backend"),
     ).toBeVisible();
     await expect(page.getByRole("img", { name: "Sample logo" })).toBeVisible();
   });
@@ -43,9 +46,28 @@ test.describe("projects", () => {
   test("ongoing Project shows an open-ended period", async ({ page }) => {
     await page.goto("/projects/ongoing-project/");
 
-    await expect(page.locator("article header p")).toHaveText(
+    const facts = page.getByRole("article").getByRole("definition");
+
+    await expect(facts).toHaveText([
+      "Architect",
+      "Ongoing client",
       /Jan 2025\s+–\s+present/,
-    );
+    ]);
+    await expect(page.getByRole("term")).toHaveText([
+      "Role",
+      "Client",
+      "Period",
+    ]);
+  });
+
+  test("Project page leads to other Projects", async ({ page }) => {
+    await page.goto("/projects/sample-project/");
+
+    await expect(
+      page
+        .getByRole("complementary", { name: "Other projects" })
+        .getByRole("link"),
+    ).toHaveAttribute("href", "/projects/ongoing-project/");
   });
 });
 

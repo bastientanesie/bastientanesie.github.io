@@ -1,0 +1,36 @@
+---
+export interface TagItem {
+  label: string;
+  href?: string | undefined;
+  isCurrent?: boolean;
+}
+
+interface Props {
+  label: string;
+  kind?: "tech" | "skill";
+  tags: TagItem[];
+}
+
+const { label, kind = "tech", tags } = Astro.props;
+---
+
+<ul class="flex flex-wrap gap-1.5" aria-label={label}>
+  {tags.map((tag) => (
+    <li class="flex">
+      {tag.href ? (
+        <a
+          href={tag.href}
+          aria-current={tag.isCurrent ? "page" : undefined}
+          class="tag pressable"
+          data-kind={kind}
+        >
+          {tag.label}
+        </a>
+      ) : (
+        <span class="tag" data-kind={kind}>
+          {tag.label}
+        </span>
+      )}
+    </li>
+  ))}
+</ul>

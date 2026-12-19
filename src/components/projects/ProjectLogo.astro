@@ -9,7 +9,10 @@ interface Props {
 
 const { project, class: className } = Astro.props;
 const { logo } = project.data;
-const logoClasses = ["size-16 rounded object-contain", className];
+const logoClasses = [
+  "size-13 shrink-0 rounded-[14px] border border-border bg-white object-contain p-1.5",
+  className,
+];
 ---
 
 {logo.image.format === "svg" ? (

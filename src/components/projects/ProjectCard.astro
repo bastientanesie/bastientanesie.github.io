@@ -1,7 +1,7 @@
 ---
 import type { Project } from "../../lib/projects";
 import ProjectLogo from "./ProjectLogo.astro";
-import ProjectMeta from "./ProjectMeta.astro";
+import ProjectPeriod from "./ProjectPeriod.astro";
 
 interface Props {
   project: Project;
@@ -22,7 +22,9 @@ const { title, description } = project.data;
         {title}
       </a>
     </Heading>
-    <ProjectMeta project={project} />
+    <p class="text-small text-muted">
+      {project.data.client}, <ProjectPeriod project={project} />
+    </p>
     <p class="mt-2">{description}</p>
   </div>
 </article>

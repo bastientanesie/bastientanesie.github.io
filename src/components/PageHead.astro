@@ -1,0 +1,18 @@
+---
+interface Props {
+  title: string;
+  lead?: string | undefined;
+}
+
+const { title, lead } = Astro.props;
+---
+
+<header class="mb-8">
+  <h1 class="page-title">{title}</h1>
+  {lead && (
+    <p class="mt-4 max-w-[62ch] text-lg/normal text-pretty text-muted">
+      {lead}
+    </p>
+  )}
+  <slot />
+</header>

@@ -42,14 +42,25 @@ test.describe("French projects", () => {
     await expect(
       page.getByText("Corps de l’exemple de Project."),
     ).toBeVisible();
-    await expect(page.locator("article header p")).toHaveText(
-      /Développeur principal · Sample client \(via Sample studio\) · mars 2023\s+–\s+juin 2024/,
-    );
+    const facts = page.getByRole("article").getByRole("definition");
+
+    await expect(facts).toHaveText([
+      "Développeur principal",
+      "Sample client",
+      "Sample studio",
+      /mars 2023\s+–\s+juin 2024/,
+    ]);
+    await expect(page.getByRole("term")).toHaveText([
+      "Rôle",
+      "Client",
+      "Employeur",
+      "Période",
+    ]);
     await expect(
-      page.getByRole("list", { name: "Tags techniques" }).getByRole("link"),
+      page.getByRole("list", { name: "Technologies" }).getByRole("link"),
     ).toHaveText(["Web"]);
     await expect(
-      page.getByRole("list", { name: "Tags de compétences" }).getByRole("link"),
+      page.getByRole("list", { name: "Compétences" }).getByRole("link"),
     ).toHaveText(["Backend", "Gestion de projet"]);
     await expect(
       page.getByRole("img", { name: "Exemple de logo" }),
@@ -61,9 +72,13 @@ test.describe("French projects", () => {
   }) => {
     await page.goto("/fr/projets/projet-en-cours/");
 
-    await expect(page.locator("article header p")).toHaveText(
-      /Architecte · Ongoing client · janv\. 2025\s+–\s+aujourd’hui/,
-    );
+    const facts = page.getByRole("article").getByRole("definition");
+
+    await expect(facts).toHaveText([
+      "Architecte",
+      "Ongoing client",
+      /janv\. 2025\s+–\s+aujourd’hui/,
+    ]);
   });
 
   test("a Project has no French page under its English identifier", async ({
@@ -105,10 +120,10 @@ test.describe("French Project tags", () => {
       "Tags des projets",
     );
     await expect(
-      page.getByRole("list", { name: "Tags techniques" }).getByRole("link"),
+      page.getByRole("list", { name: "Technologies" }).getByRole("link"),
     ).toHaveText(["Web (2)"]);
     await expect(
-      page.getByRole("list", { name: "Tags de compétences" }).getByRole("link"),
+      page.getByRole("list", { name: "Compétences" }).getByRole("link"),
     ).toHaveText([
       "Backend (1)",
       "DevOps (1)",

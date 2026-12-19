@@ -34,17 +34,27 @@ const en = {
   },
   tags: {
     all: "Tags",
-    tech: "Tech tags",
-    skill: "Skill tags",
+    tech: "Technologies",
+    skill: "Skills",
     filter: "Filter tags",
   },
   post: {
     readingTime: (minutes: number) => `${String(minutes)} min read`,
+    published: "Published",
+    readingTimeLabel: "Reading time",
+    writing: "Writing",
     aiAssisted: "AI-assisted",
-    tableOfContents: "On this page",
     headingAnchor: "Link to this section",
   },
+  tableOfContents: {
+    label: "On this page",
+    read: "Read:",
+  },
   project: {
+    role: "Role",
+    client: "Client",
+    employer: "Employer",
+    period: "Period",
     ongoing: "present",
   },
 };
@@ -85,17 +95,27 @@ const fr: InterfaceText = {
   },
   tags: {
     all: "Tags",
-    tech: "Tags techniques",
-    skill: "Tags de compétences",
+    tech: "Technologies",
+    skill: "Compétences",
     filter: "Filtrer les tags",
   },
   post: {
     readingTime: (minutes) => `${String(minutes)} min de lecture`,
+    published: "Publié le",
+    readingTimeLabel: "Temps de lecture",
+    writing: "Rédaction",
     aiAssisted: "Assisté par IA",
-    tableOfContents: "Sur cette page",
     headingAnchor: "Lien vers cette section",
   },
+  tableOfContents: {
+    label: "Sur cette page",
+    read: "Lu\u00a0:",
+  },
   project: {
+    role: "Rôle",
+    client: "Client",
+    employer: "Employeur",
+    period: "Période",
     ongoing: "aujourd’hui",
   },
 };

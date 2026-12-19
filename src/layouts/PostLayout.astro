@@ -1,12 +1,14 @@
 ---
 import type { MarkdownHeading } from "astro";
 import PostCover from "../components/blog/PostCover.astro";
-import PostMeta from "../components/blog/PostMeta.astro";
-import TableOfContents from "../components/blog/TableOfContents.astro";
+import Fact from "../components/Fact.astro";
+import PageHead from "../components/PageHead.astro";
+import TableOfContents from "../components/TableOfContents.astro";
+import TagList from "../components/TagList.astro";
 import { postTagLabels } from "../data/tags";
 import { interfaceTextFor } from "../i18n/interface-text";
 import { localizePath } from "../i18n/page-pairs";
-import type { Post } from "../lib/posts";
+import { formatIsoDate, readingTimeMinutes, type Post } from "../lib/posts";
 import { ogImagePath } from "../lib/og-image";
 import { buildPostNode, resolveSite } from "../lib/seo";
 import PageLayout from "./PageLayout.astro";
@@ -17,7 +19,7 @@ interface Props {
 }
 
 const { post, headings } = Astro.props;
-const { title, description, tags } = post.data;
+const { title, description, tags, publishedAt, aiAssisted } = post.data;
 const text = interfaceTextFor(Astro);
 const tagLinks = await Promise.all(
   tags.map(async (tag) => ({
@@ -35,28 +37,34 @@ const nodes = [buildPostNode(post, resolveSite(Astro))];
   image={ogImagePath("blog", post)}
   ogType="article"
 >
-  <article class="mx-auto max-w-3xl">
-    <header class="mb-6">
-      <h1 class="text-3xl font-bold">{title}</h1>
-      <div class="mt-2">
-        <PostMeta post={post} />
+  <TableOfContents slot="sidebar" headings={headings} placement="sidebar" />
+  <article>
+    <PageHead title={title} lead={description}>
+      <div class="card mt-6 grid gap-5 p-5 md:p-6">
+        <dl class="grid grid-cols-2 gap-x-6 gap-y-3 text-sm/snug md:grid-cols-[repeat(3,auto)]">
+          <Fact label={text.post.published}>
+            <time datetime={formatIsoDate(publishedAt)}>
+              {formatIsoDate(publishedAt)}
+            </time>
+          </Fact>
+          <Fact label={text.post.readingTimeLabel}>
+            {text.post.readingTime(readingTimeMinutes(post))}
+          </Fact>
+          {aiAssisted && (
+            <Fact label={text.post.writing}>{text.post.aiAssisted}</Fact>
+          )}
+        </dl>
+        <div class="grid gap-1.5">
+          <p class="text-small text-muted" aria-hidden="true">
+            {text.tags.all}
+          </p>
+          <TagList label={text.tags.all} tags={tagLinks} />
+        </div>
       </div>
-      <ul class="mt-2 flex gap-2 text-sm" aria-label={text.tags.all}>
-        {tagLinks.map(({ label, href }) => (
-          <li>
-            <a
-              href={href}
-              class="text-muted underline-offset-4 hover:underline"
-            >
-              {label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </header>
-    <PostCover post={post} class="mb-6" />
-    <TableOfContents headings={headings} />
-    <div class="prose-content space-y-4">
+    </PageHead>
+    <PostCover post={post} class="mb-8" />
+    <TableOfContents headings={headings} placement="content" />
+    <div class="prose-content">
       <slot />
     </div>
   </article>
