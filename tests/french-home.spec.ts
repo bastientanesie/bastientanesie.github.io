@@ -27,7 +27,7 @@ test.describe("French home page", () => {
     ).toHaveText(["15 ans", "Plus de 20 projets", "9 projets", "4 casquettes"]);
     await expect(
       page.getByRole("link", { name: "Me contacter sur LinkedIn" }),
-    ).toHaveCount(2);
+    ).toHaveCount(3);
   });
 
   test("links to the French projects and Featured projects", async ({

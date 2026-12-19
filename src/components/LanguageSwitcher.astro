@@ -3,11 +3,6 @@ import { interfaceTextFor } from "../i18n/interface-text";
 import { locales, resolveLocale } from "../i18n/locale";
 import { findPagePair } from "../i18n/page-pairs";
 
-interface Props {
-  class: string;
-}
-
-const { class: className } = Astro.props;
 const languageNames = { en: "English", fr: "Français" } as const;
 
 const pair = await findPagePair(Astro.url.pathname);
@@ -16,8 +11,8 @@ const label = interfaceTextFor(Astro).language;
 ---
 
 {pair && (
-  <nav aria-label={label} class={className}>
-    <ul class="flex items-center gap-1">
+  <nav aria-label={label}>
+    <ul class="flex items-center">
       {locales.map((locale) => (
         <li>
           <a
@@ -26,7 +21,7 @@ const label = interfaceTextFor(Astro).language;
             hreflang={locale}
             data-language-choice={locale}
             aria-current={locale === currentLocale ? "page" : undefined}
-            class="block rounded-md border border-border px-2 py-1 text-sm aria-[current=page]:bg-content aria-[current=page]:text-surface"
+            class="preference aria-[current=page]:font-bold aria-[current=page]:text-content"
           >
             {locale.toUpperCase()}
             <span class="sr-only">{languageNames[locale]}</span>

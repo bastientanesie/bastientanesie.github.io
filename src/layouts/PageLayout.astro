@@ -6,9 +6,17 @@ import { interfaceTextFor } from "../i18n/interface-text";
 import type { SeoProps } from "../lib/seo";
 import BaseLayout from "./BaseLayout.astro";
 
-type Props = SeoProps;
+interface Props extends SeoProps {
+  width?: keyof typeof widthClasses;
+}
 
-const seo = Astro.props;
+const widthClasses = {
+  reading: "page-reading",
+  broad: "page-broad",
+  full: "page-full",
+} as const;
+
+const { width = "reading", ...seo } = Astro.props;
 const text = interfaceTextFor(Astro);
 ---
 
@@ -16,14 +24,22 @@ const text = interfaceTextFor(Astro);
   <a
     href="#main"
     data-print-hidden
-    class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:bg-surface focus:px-3 focus:py-2"
+    class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-20 focus:rounded-full focus:bg-surface focus:px-4 focus:py-2"
   >
     {text.skipToContent}
   </a>
-  <LanguageBanner />
-  <Header />
-  <main id="main" class="page-container py-8">
-    <slot />
-  </main>
-  <Footer />
+  <div class="site">
+    <LanguageBanner />
+    <Header>
+      <slot name="sidebar" />
+    </Header>
+    <div class="site-content">
+      <main id="main" class="page-gutter grow pb-12 pt-7 wide:py-12">
+        <div class={widthClasses[width]}>
+          <slot />
+        </div>
+      </main>
+      <Footer />
+    </div>
+  </div>
 </BaseLayout>

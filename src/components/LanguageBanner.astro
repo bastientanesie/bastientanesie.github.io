@@ -19,7 +19,7 @@ const otherLocale = locales.find((locale) => locale !== currentLocale);
     data-print-hidden
     class="language-banner border-b border-border bg-surface-raised text-sm"
   >
-    <div class="page-container flex items-center justify-between gap-4 py-2">
+    <div class="page-gutter flex items-center justify-between gap-4 py-2">
       <p>
         {interfaceText[otherLocale].languageBanner.message}{" "}
         <a
@@ -33,7 +33,7 @@ const otherLocale = locales.find((locale) => locale !== currentLocale);
       <button
         type="button"
         data-language-choice={currentLocale}
-        class="shrink-0 cursor-pointer rounded-md border border-border px-2 py-1"
+        class="pressable shrink-0 cursor-pointer rounded-full border border-muted px-3 py-1 hover:bg-surface-hover"
       >
         {interfaceText[otherLocale].languageBanner.close}
       </button>

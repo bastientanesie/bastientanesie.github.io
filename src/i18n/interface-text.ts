@@ -2,10 +2,11 @@ import { resolveLocale, type Locale, type LocaleContext } from "./locale";
 
 const en = {
   skipToContent: "Skip to content",
+  contact: "Get in touch on LinkedIn",
   navigation: {
     main: "Main",
-    mobile: "Mobile",
     menu: "Menu",
+    closeMenu: "Close",
     home: "Home",
     about: "About",
     howIWork: "How I work",
@@ -26,7 +27,7 @@ const en = {
     close: "Close",
   },
   theme: {
-    legend: "Theme",
+    label: "Theme:",
     light: "Light",
     dark: "Dark",
     system: "System",
@@ -52,10 +53,11 @@ export type InterfaceText = typeof en;
 
 const fr: InterfaceText = {
   skipToContent: "Aller au contenu",
+  contact: "Me contacter sur LinkedIn",
   navigation: {
     main: "Principale",
-    mobile: "Mobile",
     menu: "Menu",
+    closeMenu: "Fermer",
     home: "Accueil",
     about: "À propos",
     howIWork: "Ma façon de travailler",
@@ -76,7 +78,7 @@ const fr: InterfaceText = {
     close: "Fermer",
   },
   theme: {
-    legend: "Thème",
+    label: "Thème\u00a0:",
     light: "Clair",
     dark: "Sombre",
     system: "Système",

@@ -40,26 +40,33 @@ import { themeColors } from "../data/site";
 
     applyChoice(readChoice());
 
+    const nextChoice = (choice) => {
+      const systemTheme = matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+      const oppositeTheme = systemTheme === "dark" ? "light" : "dark";
+      const cycle = ["system", oppositeTheme, systemTheme];
+      return cycle[(cycle.indexOf(choice) + 1) % cycle.length];
+    };
+
     document.addEventListener("DOMContentLoaded", () => {
-      const radios = document.querySelectorAll(
-        "[data-theme-switcher] input[type=radio]",
-      );
-      const syncRadios = (choice) => {
-        radios.forEach((radio) => {
-          radio.checked = radio.value === choice;
+      const switcher = document.querySelector("[data-theme-switcher]");
+      if (!switcher) return;
+      let choice = readChoice();
+
+      const showChoice = () => {
+        switcher.querySelectorAll("[data-theme-option]").forEach((option) => {
+          option.hidden = option.dataset.themeOption !== choice;
         });
       };
 
-      document.querySelectorAll("[data-theme-switcher]").forEach((switcher) => {
-        switcher.hidden = false;
-      });
-      syncRadios(readChoice());
-      radios.forEach((radio) => {
-        radio.addEventListener("change", () => {
-          applyChoice(radio.value);
-          saveChoice(radio.value);
-          syncRadios(radio.value);
-        });
+      showChoice();
+      switcher.hidden = false;
+      switcher.addEventListener("click", () => {
+        choice = nextChoice(choice);
+        applyChoice(choice);
+        saveChoice(choice);
+        showChoice();
       });
     });
   })();

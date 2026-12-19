@@ -1,0 +1,26 @@
+---
+import { interfaceTextFor } from "../i18n/interface-text";
+
+interface Props {
+  profiles: readonly { label: string; href: string }[];
+}
+
+const { profiles } = Astro.props;
+const label = interfaceTextFor(Astro).footer.profiles;
+---
+
+<nav aria-label={label}>
+  <ul class="flex flex-wrap gap-x-4">
+    {profiles.map((profile) => (
+      <li>
+        <a
+          href={profile.href}
+          rel="me noopener"
+          class="inline-block py-1 font-medium underline underline-offset-4 hover:decoration-2"
+        >
+          {profile.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

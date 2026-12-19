@@ -71,7 +71,8 @@ test("language switcher is absent from a page without equivalent", async ({
 test("language switcher shows a visible keyboard focus", async ({ page }) => {
   await page.goto("/legal/");
   await page
-    .getByRole("navigation", { name: "Main" })
+    .getByRole("banner")
+    .getByRole("navigation", { name: "Profiles" })
     .getByRole("link")
     .last()
     .focus();

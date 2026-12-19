@@ -1,27 +1,17 @@
 ---
 import { interfaceTextFor } from "../i18n/interface-text";
+import Icon from "./Icon.astro";
 
-interface Props {
-  groupName: string;
-}
-
-const { groupName } = Astro.props;
 const text = interfaceTextFor(Astro).theme;
 const options = ["light", "dark", "system"] as const;
 ---
 
-<fieldset data-theme-switcher hidden class="flex items-center gap-1">
-  <legend class="sr-only">{text.legend}</legend>
+<button type="button" data-theme-switcher hidden class="preference">
+  <span class="sr-only">{text.label}</span>
   {options.map((option) => (
-    <label class="cursor-pointer rounded-md border border-border px-2 py-1 text-sm has-checked:bg-content has-checked:text-surface has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus">
-      <input
-        type="radio"
-        name={groupName}
-        value={option}
-        class="sr-only"
-        checked={option === "system"}
-      />
-      {text[option]}
-    </label>
+    <span data-theme-option={option} hidden={option !== "system"}>
+      <Icon name={option} />
+      <span class="sr-only">{text[option]}</span>
+    </span>
   ))}
-</fieldset>
+</button>

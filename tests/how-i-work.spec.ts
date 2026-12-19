@@ -20,7 +20,9 @@ test.describe("French How I work page", () => {
       "Envie d’en discuter\u00a0?",
     ]);
     await expect(
-      page.getByRole("link", { name: "Me contacter sur LinkedIn" }),
+      page
+        .getByRole("main")
+        .getByRole("link", { name: "Me contacter sur LinkedIn" }),
     ).toHaveAttribute("href", /linkedin\.com/);
   });
 

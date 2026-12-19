@@ -3,15 +3,9 @@ import { navigation } from "../data/navigation";
 import { interfaceTextFor } from "../i18n/interface-text";
 import { resolveLocale } from "../i18n/locale";
 import { localizePath } from "../i18n/page-pairs";
+import Icon from "./Icon.astro";
 
-interface Props {
-  label: string;
-  currentPath: string;
-  listClass: string;
-  linkClass: string;
-}
-
-const { label, currentPath, listClass, linkClass } = Astro.props;
+const currentPath = Astro.url.pathname;
 const text = interfaceTextFor(Astro).navigation;
 const locale = resolveLocale(Astro);
 const items = await Promise.all(
@@ -21,20 +15,21 @@ const items = await Promise.all(
       key === "home"
         ? currentPath === localizedHref
         : currentPath.startsWith(localizedHref);
-    return { label: text[key], href: localizedHref, isCurrent };
+    return { key, label: text[key], href: localizedHref, isCurrent };
   }),
 );
 ---
 
-<nav aria-label={label}>
-  <ul class={listClass}>
+<nav aria-label={text.main}>
+  <ul class="-mx-3.5 flex flex-col gap-0.5">
     {items.map((item) => (
       <li>
         <a
           href={item.href}
           aria-current={item.isCurrent ? "page" : undefined}
-          class={`underline-offset-4 hover:underline aria-[current=page]:underline ${linkClass}`}
+          class="pressable flex items-center gap-3 rounded-full px-3.5 py-2 font-medium hover:bg-surface-raised wide:py-1.5 aria-[current=page]:bg-highlight aria-[current=page]:font-semibold aria-[current=page]:text-on-highlight"
         >
+          <Icon name={item.key} />
           {item.label}
         </a>
       </li>

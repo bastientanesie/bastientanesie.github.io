@@ -27,11 +27,11 @@ test.describe("French legal notice", () => {
     await expect(
       page.getByRole("navigation", { name: "Principale" }).getByRole("link"),
     ).toHaveText(["Accueil", "Ma façon de travailler", "Projets", "Blog"]);
-    await expect(page.getByRole("group", { name: "Thème" })).toBeVisible();
     await expect(
-      page.getByRole("contentinfo").getByRole("navigation", {
-        name: "Profils",
-      }),
+      page.getByRole("button", { name: "Thème : Système" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("navigation", { name: "Profils" }),
     ).toBeVisible();
   });
 
