@@ -1,4 +1,5 @@
 import { getPublishedPosts, postTagsOf } from "../lib/posts";
+import { getPublishedProjects } from "../lib/projects";
 import type { Locale } from "./locale";
 
 export type PagePair = Record<Locale, string>;
@@ -6,6 +7,7 @@ export type PagePair = Record<Locale, string>;
 const fixedPagePairs: PagePair[] = [
   { en: "/blog/", fr: "/fr/blog/" },
   { en: "/blog/tags/", fr: "/fr/blog/tags/" },
+  { en: "/projects/", fr: "/fr/projets/" },
   { en: "/how-i-work/", fr: "/fr/ma-facon-de-travailler/" },
   { en: "/legal/", fr: "/fr/mentions-legales/" },
   { en: "/credits/", fr: "/fr/credits/" },
@@ -23,8 +25,20 @@ async function listPostPagePairs(): Promise<PagePair[]> {
   ];
 }
 
+async function listProjectPagePairs(): Promise<PagePair[]> {
+  const frenchProjects = await getPublishedProjects("fr");
+  return frenchProjects.map(({ id, path }) => ({
+    en: `/projects/${id}/`,
+    fr: path,
+  }));
+}
+
 async function listPagePairs(): Promise<PagePair[]> {
-  return [...fixedPagePairs, ...(await listPostPagePairs())];
+  return [
+    ...fixedPagePairs,
+    ...(await listPostPagePairs()),
+    ...(await listProjectPagePairs()),
+  ];
 }
 
 export async function findPagePair(

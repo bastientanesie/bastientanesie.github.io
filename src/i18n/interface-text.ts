@@ -47,6 +47,9 @@ const en = {
     tableOfContents: "On this page",
     headingAnchor: "Link to this section",
   },
+  project: {
+    ongoing: "present",
+  },
 };
 
 export type InterfaceText = typeof en;
@@ -97,6 +100,9 @@ const fr: InterfaceText = {
     aiAssisted: "Assisté par IA",
     tableOfContents: "Sur cette page",
     headingAnchor: "Lien vers cette section",
+  },
+  project: {
+    ongoing: "aujourd’hui",
   },
 };
 

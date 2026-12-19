@@ -50,6 +50,16 @@ test("language switcher leads from a Post to its Translation and back", async ({
   await expect(page).toHaveURL("/blog/hello-world/");
 });
 
+test("language switcher leads from a Project to its Translation and back", async ({
+  page,
+}) => {
+  await page.goto("/projects/sample-project/");
+  await languageLinks(page).getByRole("link", { name: "FR" }).click();
+  await expect(page).toHaveURL("/fr/projets/exemple-de-projet/");
+  await languageLinks(page).getByRole("link", { name: "EN" }).click();
+  await expect(page).toHaveURL("/projects/sample-project/");
+});
+
 test("language switcher is absent from a page without equivalent", async ({
   page,
 }) => {
