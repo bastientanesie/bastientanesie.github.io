@@ -47,7 +47,9 @@ for (const direction of directions) {
     }) => {
       await page.goto(from);
 
-      await expect(banner(page)).toContainText(direction.message);
+      await expect(banner(page)).toContainText(
+        `${direction.message} ${direction.link}`,
+      );
       await expect(page).toHaveURL(from);
       await banner(page).getByRole("link", { name: direction.link }).click();
 
