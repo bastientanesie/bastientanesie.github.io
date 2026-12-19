@@ -1,5 +1,6 @@
 ---
 import { navigation } from "../data/navigation";
+import { interfaceTextFor } from "../i18n/interface-text";
 
 interface Props {
   label: string;
@@ -9,6 +10,7 @@ interface Props {
 }
 
 const { label, currentPath, listClass, linkClass } = Astro.props;
+const text = interfaceTextFor(Astro).navigation;
 const isCurrent = (href: string) =>
   href === "/" ? currentPath === "/" : currentPath.startsWith(href);
 ---
@@ -22,7 +24,7 @@ const isCurrent = (href: string) =>
           aria-current={isCurrent(item.href) ? "page" : undefined}
           class={`underline-offset-4 hover:underline aria-[current=page]:underline ${linkClass}`}
         >
-          {item.label}
+          {text[item.key]}
         </a>
       </li>
     ))}

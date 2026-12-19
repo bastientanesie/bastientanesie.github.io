@@ -3,10 +3,12 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { satteri, satteriHeadingIdsPlugin } from "@astrojs/markdown-satteri";
 import { defineConfig } from "astro/config";
+import { defaultLocale, locales } from "./src/i18n/locale";
 import { headingAnchors } from "./src/plugins/heading-anchors";
 
 export default defineConfig({
   site: "https://bastien.tanesie.fr",
+  i18n: { locales: [...locales], defaultLocale },
   markdown: {
     shikiConfig: {
       themes: { light: "github-light", dark: "github-dark" },

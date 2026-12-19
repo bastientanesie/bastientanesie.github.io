@@ -2,6 +2,7 @@
 import ProjectLogo from "../components/projects/ProjectLogo.astro";
 import ProjectMeta from "../components/projects/ProjectMeta.astro";
 import { projectSkillTags, projectTechTags } from "../data/tags";
+import { interfaceTextFor } from "../i18n/interface-text";
 import type { Project } from "../lib/projects";
 import { ogImagePath } from "../lib/og-image";
 import { buildProjectNode, resolveSite } from "../lib/seo";
@@ -13,9 +14,10 @@ interface Props {
 
 const { project } = Astro.props;
 const { title, description, techTags, skillTags } = project.data;
+const text = interfaceTextFor(Astro);
 const tagGroups = [
-  { name: "Tech tags", tags: techTags, labels: projectTechTags },
-  { name: "Skill tags", tags: skillTags, labels: projectSkillTags },
+  { name: text.tags.tech, tags: techTags, labels: projectTechTags },
+  { name: text.tags.skill, tags: skillTags, labels: projectSkillTags },
 ];
 const nodes = [buildProjectNode(project, resolveSite(Astro))];
 ---

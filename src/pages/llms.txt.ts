@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { navigation } from "../data/navigation";
+import { interfaceText } from "../i18n/interface-text";
 import { getPublishedPosts } from "../lib/posts";
 import { getPublishedProjects } from "../lib/projects";
 import { SITE_NAME, SITEMAP_PATH, textResponse } from "../lib/seo";
@@ -10,7 +11,7 @@ export const GET: APIRoute = async ({ site }) => {
 
   const pages = navigation
     .filter(({ href }) => href !== "/")
-    .map(({ label, href }) => link(label, href));
+    .map(({ key, href }) => link(interfaceText.en.navigation[key], href));
   const projects = (await getPublishedProjects()).map(({ id, data }) =>
     link(data.title, `/projects/${id}/`, data.description),
   );

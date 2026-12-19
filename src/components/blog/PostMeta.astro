@@ -1,4 +1,5 @@
 ---
+import { interfaceTextFor } from "../../i18n/interface-text";
 import { formatIsoDate, readingTimeMinutes, type Post } from "../../lib/posts";
 import AiBadge from "./AiBadge.astro";
 
@@ -8,12 +9,13 @@ interface Props {
 
 const { post } = Astro.props;
 const { publishedAt, aiAssisted } = post.data;
+const text = interfaceTextFor(Astro).post;
 ---
 
 <p class="text-muted text-sm">
   <time datetime={formatIsoDate(publishedAt)}>
     {formatIsoDate(publishedAt)}
   </time>
-  · {readingTimeMinutes(post)} min read
+  · {text.readingTime(readingTimeMinutes(post))}
   {aiAssisted && <AiBadge />}
 </p>
