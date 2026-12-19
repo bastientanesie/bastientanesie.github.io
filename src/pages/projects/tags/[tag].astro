@@ -1,47 +1,19 @@
 ---
-import ProjectCard from "../../../components/projects/ProjectCard.astro";
-import PageLayout from "../../../layouts/PageLayout.astro";
-import {
-  getPublishedProjects,
-  projectTagsOf,
-  type Project,
-} from "../../../lib/projects";
-import { projectTags, type ProjectTag } from "../../../data/tags";
-import { filterByTag, summarizeTags } from "../../../lib/tags";
-
-interface Props {
-  tag: ProjectTag;
-  projects: Project[];
-}
+import ProjectTagPage from "../../../components/projects/ProjectTagPage.astro";
+import type { ProjectTag } from "../../../data/tags";
+import { getPublishedProjects, projectTagsOf } from "../../../lib/projects";
 
 export async function getStaticPaths() {
   const projects = await getPublishedProjects("en");
-  return summarizeTags(projects, projectTagsOf, projectTags).map(({ tag }) => ({
-    params: { tag },
-    props: { tag, projects: filterByTag(projects, tag, projectTagsOf) },
-  }));
+  const tags = new Set(projects.flatMap(projectTagsOf));
+  return [...tags].map((tag) => ({ params: { tag }, props: { tag } }));
 }
 
-const { tag, projects } = Astro.props;
-const label = projectTags[tag];
+interface Props {
+  tag: ProjectTag;
+}
+
+const { tag } = Astro.props;
 ---
 
-<PageLayout
-  pageType="CollectionPage"
-  title={`Projects tagged ${label}`}
-  description={`Projects tagged ${label}.`}
->
-  <h1 class="mb-6 text-3xl font-bold">Projects tagged {label}</h1>
-  <p class="mb-6">
-    <a href="/projects/tags/" class="underline">
-      All Project tags
-    </a>
-  </p>
-  <ul class="space-y-4">
-    {projects.map((project) => (
-      <li>
-        <ProjectCard project={project} />
-      </li>
-    ))}
-  </ul>
-</PageLayout>
+<ProjectTagPage tag={tag} />
