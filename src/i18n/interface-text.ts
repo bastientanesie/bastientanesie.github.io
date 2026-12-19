@@ -24,6 +24,11 @@ const en = {
     contentLicense: "Content: CC BY-NC 4.0",
   },
   language: "Language",
+  languageBanner: {
+    message: "This page is also available in English.",
+    link: "Read in English",
+    close: "Close",
+  },
   theme: {
     legend: "Theme",
     light: "Light",
@@ -70,6 +75,11 @@ const fr: InterfaceText = {
     contentLicense: "Contenu\u00a0: CC BY-NC 4.0",
   },
   language: "Langue",
+  languageBanner: {
+    message: "Cette page existe aussi en français.",
+    link: "Lire en français",
+    close: "Fermer",
+  },
   theme: {
     legend: "Thème",
     light: "Clair",

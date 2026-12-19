@@ -24,6 +24,7 @@ const label = interfaceTextFor(Astro).language;
             href={pair[locale]}
             lang={locale}
             hreflang={locale}
+            data-language-choice={locale}
             aria-current={locale === currentLocale ? "page" : undefined}
             class="block rounded-md border border-border px-2 py-1 text-sm aria-[current=page]:bg-content aria-[current=page]:text-surface"
           >

@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import PreferredLanguageScript from "../components/PreferredLanguageScript.astro";
 import Seo from "../components/Seo.astro";
 import ThemeScript from "../components/ThemeScript.astro";
 import { themeColors } from "../data/site";
@@ -33,6 +34,7 @@ const seo = Astro.props;
       data-scheme="dark"
     />
     <ThemeScript />
+    <PreferredLanguageScript />
   </head>
   <body class="min-h-screen bg-surface text-content antialiased">
     <slot />

@@ -1,0 +1,52 @@
+---
+import { locales } from "../i18n/locale";
+---
+
+<script is:inline define:vars={{ locales }}>
+  (() => {
+    const storageKey = "language";
+    const root = document.documentElement;
+
+    const readChoice = () => {
+      try {
+        const stored = localStorage.getItem(storageKey);
+        return locales.find((locale) => locale === stored);
+      } catch {
+        return undefined;
+      }
+    };
+
+    const saveChoice = (choice) => {
+      try {
+        localStorage.setItem(storageKey, choice);
+      } catch {
+        return;
+      }
+    };
+
+    const readBrowserLanguage = () =>
+      navigator.languages
+        .map((tag) => tag.toLowerCase().split("-")[0])
+        .find((language) => locales.includes(language));
+
+    const applyPreferredLanguage = () => {
+      const preferred = readChoice() ?? readBrowserLanguage();
+      if (preferred) root.dataset.preferredLanguage = preferred;
+      else delete root.dataset.preferredLanguage;
+    };
+
+    applyPreferredLanguage();
+
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) applyPreferredLanguage();
+    });
+
+    document.addEventListener("click", (event) => {
+      const choice = event.target.closest("[data-language-choice]")?.dataset
+        .languageChoice;
+      if (!choice) return;
+      saveChoice(choice);
+      if (choice === root.lang) root.dataset.preferredLanguage = choice;
+    });
+  })();
+</script>
