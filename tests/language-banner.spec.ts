@@ -20,6 +20,7 @@ const directions = [
     browserLocale: "fr-CA",
     from: englishPage,
     to: frenchPage,
+    otherPage: "/credits/",
     displayedLanguage: "en",
     message: "Cette page existe aussi en français.",
     link: "Lire en français",
@@ -29,6 +30,7 @@ const directions = [
     browserLocale: "en-GB",
     from: frenchPage,
     to: englishPage,
+    otherPage: "/fr/credits/",
     displayedLanguage: "fr",
     message: "This page is also available in English.",
     link: "Read in English",
@@ -37,7 +39,7 @@ const directions = [
 ];
 
 for (const direction of directions) {
-  const { browserLocale, from, to, displayedLanguage } = direction;
+  const { browserLocale, from, to, otherPage, displayedLanguage } = direction;
 
   test.describe(`${browserLocale} visitor on ${from}`, () => {
     test.use({ locale: browserLocale });
@@ -66,8 +68,9 @@ for (const direction of directions) {
     });
 
     test("no longer sees the banner after closing it", async ({ page }) => {
+      await page.goto(otherPage);
+      await expect(banner(page)).toBeVisible();
       await page.goto(from);
-      await page.goto(`${from}?another-visit`);
       await banner(page).getByRole("button", { name: direction.close }).click();
 
       await expect(banner(page)).toBeHidden();
@@ -77,7 +80,7 @@ for (const direction of directions) {
       await page.reload();
       await expect(banner(page)).toBeHidden();
       await page.goBack();
-      await expect(page).toHaveURL(from);
+      await expect(page).toHaveURL(otherPage);
       await expect(banner(page)).toBeHidden();
 
       await page.goto(to);
