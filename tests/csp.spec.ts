@@ -21,6 +21,8 @@ test.describe("content security policy", () => {
     expect(paths.length).toBeGreaterThan(10);
     expect(paths).toContain("/fr/mentions-legales/");
     expect(paths).toContain("/fr/blog/bonjour-le-monde/");
+    expect(paths).toContain("/fr/credits/");
+    expect(paths).toContain("/fr/ma-facon-de-travailler/");
 
     const violations: string[] = [];
     page.on("console", (message) => {

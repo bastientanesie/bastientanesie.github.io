@@ -118,19 +118,21 @@ test.describe("page metadata", () => {
 
 test.describe("language versions", () => {
   const site = "https://bastien.tanesie.fr";
-  const pairs = [
+  const pagePairs = [
     { en: "/legal/", fr: "/fr/mentions-legales/" },
+    { en: "/credits/", fr: "/fr/credits/" },
+    { en: "/how-i-work/", fr: "/fr/ma-facon-de-travailler/" },
     { en: "/blog/", fr: "/fr/blog/" },
     { en: "/blog/hello-world/", fr: "/fr/blog/bonjour-le-monde/" },
     { en: "/blog/tags/", fr: "/fr/blog/tags/" },
     { en: "/blog/tags/web/", fr: "/fr/blog/tags/web/" },
   ];
-  const versions = pairs.flatMap((pair) => [
-    { path: pair.en, pair, locale: "en", ogLocale: "en_US" },
-    { path: pair.fr, pair, locale: "fr", ogLocale: "fr_FR" },
+  const versions = pagePairs.flatMap((pair) => [
+    { path: pair.en, locale: "en", ogLocale: "en_US", pair },
+    { path: pair.fr, locale: "fr", ogLocale: "fr_FR", pair },
   ]);
 
-  for (const { path, pair, locale, ogLocale } of versions) {
+  for (const { path, locale, ogLocale, pair } of versions) {
     test(`${path} declares its language, its canonical and both versions`, async ({
       page,
     }) => {

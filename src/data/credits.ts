@@ -1,140 +1,173 @@
+import type { Locale } from "../i18n/locale";
+
+type LocalizedText = Record<Locale, string>;
+
 export interface Credit {
   name: string;
   href: string;
-  description: string;
+  description: LocalizedText;
 }
 
 export interface CreditCategory {
   id: string;
-  title: string;
+  title: LocalizedText;
   credits: readonly Credit[];
 }
 
 export const creditCategories: readonly CreditCategory[] = [
   {
     id: "special-thanks",
-    title: "Special Thanks",
+    title: { en: "Special Thanks", fr: "Remerciements" },
     credits: [
       {
         name: "Thibault Picard",
         href: "https://github.com/Geelik",
-        description: "For his overall support and friendship",
+        description: {
+          en: "For his overall support and friendship",
+          fr: "Pour son soutien à tous égards et son amitié",
+        },
       },
       {
         name: "Clément Thénard",
         href: "https://clement.thenard.fr",
-        description: "For his UI/UX consulting and his sense of humour",
+        description: {
+          en: "For his UI/UX consulting and his sense of humour",
+          fr: "Pour ses conseils UI/UX et son sens de l’humour",
+        },
       },
     ],
   },
   {
     id: "frameworks-and-libraries",
-    title: "Frameworks and libraries",
+    title: {
+      en: "Frameworks and libraries",
+      fr: "Frameworks et bibliothèques",
+    },
     credits: [
       {
         name: "Astro",
         href: "https://astro.build/",
-        description: "Static site framework",
+        description: {
+          en: "Static site framework",
+          fr: "Framework de sites statiques",
+        },
       },
       {
         name: "Tailwind CSS",
         href: "https://tailwindcss.com/",
-        description: "Utility-first CSS framework",
+        description: {
+          en: "Utility-first CSS framework",
+          fr: "Framework CSS «\u00a0utility-first\u00a0»",
+        },
       },
       {
         name: "TypeScript",
         href: "https://www.typescriptlang.org",
-        description: "Typed JavaScript",
+        description: { en: "Typed JavaScript", fr: "JavaScript typé" },
       },
       {
         name: "Alpine.js",
         href: "https://alpinejs.dev/",
-        description: "Lightweight reactive behaviour",
+        description: {
+          en: "Lightweight reactive behaviour",
+          fr: "Comportements réactifs légers",
+        },
       },
       {
         name: "Shiki",
         href: "https://shiki.style/",
-        description: "Syntax highlighting",
+        description: { en: "Syntax highlighting", fr: "Coloration syntaxique" },
       },
       {
         name: "Satori",
         href: "https://github.com/vercel/satori",
-        description: "Open Graph image rendering",
+        description: {
+          en: "Open Graph image rendering",
+          fr: "Génération des images Open Graph",
+        },
       },
       {
         name: "Sharp",
         href: "https://sharp.pixelplumbing.com/",
-        description: "Image processing",
+        description: { en: "Image processing", fr: "Traitement d’images" },
       },
     ],
   },
   {
     id: "fonts-and-images",
-    title: "Fonts & Images",
+    title: { en: "Fonts & Images", fr: "Polices et images" },
     credits: [
       {
         name: "Inter",
         href: "https://rsms.me/inter/",
-        description: "Typeface of the Open Graph images",
+        description: {
+          en: "Typeface of the Open Graph images",
+          fr: "Police de caractères des images Open Graph",
+        },
       },
       {
         name: "Fontsource",
         href: "https://fontsource.org/",
-        description: "Self-hosted font packages",
+        description: {
+          en: "Self-hosted font packages",
+          fr: "Paquets de polices auto-hébergées",
+        },
       },
       {
         name: "Arnaud Lemercier",
         href: "https://arnaud.lemercier.me/",
-        description: "Author of my avatar",
+        description: { en: "Author of my avatar", fr: "Auteur de mon avatar" },
       },
     ],
   },
   {
     id: "tooling",
-    title: "Tooling",
+    title: { en: "Tooling", fr: "Outils" },
     credits: [
       {
         name: "PhpStorm",
         href: "https://www.jetbrains.com/phpstorm/",
-        description: "JetBrains IDE",
+        description: { en: "JetBrains IDE", fr: "IDE de JetBrains" },
       },
       {
         name: "VSCode",
         href: "https://code.visualstudio.com/",
-        description: "Code editor",
+        description: { en: "Code editor", fr: "Éditeur de code" },
       },
       {
         name: "GitKraken",
         href: "https://www.gitkraken.com/",
-        description: "Git client",
+        description: { en: "Git client", fr: "Client Git" },
       },
       {
         name: "Claude Code",
         href: "https://claude.ai/code",
-        description: "AI coding agent",
+        description: { en: "AI coding agent", fr: "Agent de programmation IA" },
       },
     ],
   },
   {
     id: "workflow",
-    title: "Workflow",
+    title: { en: "Workflow", fr: "Méthode de travail" },
     credits: [
       {
         name: "Matt Pocock's skills",
         href: "https://github.com/mattpocock/skills",
-        description:
-          "Agent skills used to specify, implement and review the site",
+        description: {
+          en: "Agent skills used to specify, implement and review the site",
+          fr: "Skills d’agent utilisés pour spécifier, développer et relire le site",
+        },
       },
     ],
   },
   {
     id: "services",
-    title: "Services",
+    title: { en: "Services", fr: "Services" },
     credits: [
       {
         name: "GitHub Pages",
         href: "https://pages.github.com/",
-        description: "Hosting",
+        description: { en: "Hosting", fr: "Hébergement" },
       },
     ],
   },

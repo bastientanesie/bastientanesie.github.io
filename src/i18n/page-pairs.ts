@@ -6,7 +6,9 @@ export type PagePair = Record<Locale, string>;
 const fixedPagePairs: PagePair[] = [
   { en: "/blog/", fr: "/fr/blog/" },
   { en: "/blog/tags/", fr: "/fr/blog/tags/" },
+  { en: "/how-i-work/", fr: "/fr/ma-facon-de-travailler/" },
   { en: "/legal/", fr: "/fr/mentions-legales/" },
+  { en: "/credits/", fr: "/fr/credits/" },
 ];
 
 async function listPostPagePairs(): Promise<PagePair[]> {
