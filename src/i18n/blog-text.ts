@@ -1,0 +1,39 @@
+import type { Locale } from "./locale";
+
+const en = {
+  list: {
+    title: "Blog",
+    description:
+      "Articles on Laravel, PHP, Ansible and DevOps by Bastien Tanésie.",
+    browseByTag: "Browse by tag",
+  },
+  tagIndex: {
+    title: "Post tags",
+    description: "Browse Posts by tag.",
+  },
+  tagPage: {
+    title: (label: string) => `Posts tagged ${label}`,
+    allTags: "All Post tags",
+  },
+};
+
+export type BlogText = typeof en;
+
+const fr: BlogText = {
+  list: {
+    title: "Blog",
+    description:
+      "Articles sur Laravel, PHP, Ansible et le DevOps, par Bastien Tanésie.",
+    browseByTag: "Parcourir par tag",
+  },
+  tagIndex: {
+    title: "Tags des articles",
+    description: "Parcourir les articles par tag.",
+  },
+  tagPage: {
+    title: (label) => `Articles avec le tag ${label}`,
+    allTags: "Tous les tags des articles",
+  },
+};
+
+export const blogText: Record<Locale, BlogText> = { en, fr };

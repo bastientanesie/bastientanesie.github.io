@@ -4,7 +4,7 @@ import { getPublishedPosts, type Post } from "../../../lib/posts";
 import { SITE_NAME } from "../../../lib/seo";
 
 export const getStaticPaths = (async () => {
-  const posts = await getPublishedPosts();
+  const posts = await getPublishedPosts("en");
   return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
 }) satisfies GetStaticPaths;
 

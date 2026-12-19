@@ -1,11 +1,10 @@
-const KEBAB_CASE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+import { isKebabCase } from "./kebab-case";
 
-export function folderIdFromEntry(
-  kind: "Post" | "Project",
-  entry: string,
-): string {
+export type EntryKind = "Post" | "Project";
+
+export function folderIdFromEntry(kind: EntryKind, entry: string): string {
   const id = entry.split("/")[0] ?? entry;
-  if (!KEBAB_CASE.test(id)) {
+  if (!isKebabCase(id)) {
     throw new Error(`${kind} folder "${id}" must be kebab-case`);
   }
   return id;
