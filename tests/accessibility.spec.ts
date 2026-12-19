@@ -22,6 +22,8 @@ const pages = [
   { name: "French Post tag page", path: "/fr/blog/tags/web/" },
   { name: "French projects list", path: "/fr/projets/" },
   { name: "French Project page", path: "/fr/projets/exemple-de-projet/" },
+  { name: "French Project tag index", path: "/fr/projets/tags/" },
+  { name: "French Project tag page", path: "/fr/projets/tags/web/" },
   { name: "404 page", path: "/404.html" },
 ];
 

@@ -32,7 +32,7 @@ const nodes = [buildPostNode(post, resolveSite(Astro))];
   title={title}
   description={description}
   nodes={nodes}
-  image={ogImagePath("blog", post.id)}
+  image={ogImagePath("blog", post)}
   ogType="article"
 >
   <article class="mx-auto max-w-3xl">

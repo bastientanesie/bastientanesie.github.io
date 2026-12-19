@@ -1,4 +1,5 @@
 import type { APIRoute, GetStaticPaths } from "astro";
+import { projectsText } from "../../../i18n/projects-text";
 import { ogImageResponse } from "../../../lib/og-image";
 import { getPublishedProjects, type Project } from "../../../lib/projects";
 import { SITE_NAME } from "../../../lib/seo";
@@ -14,6 +15,6 @@ export const getStaticPaths = (async () => {
 export const GET: APIRoute<{ project: Project }> = ({ props }) =>
   ogImageResponse({
     title: props.project.data.title,
-    eyebrow: "Project",
+    eyebrow: projectsText.en.ogEyebrow,
     siteName: SITE_NAME,
   });

@@ -15,6 +15,11 @@ const en = {
     title: (label: string) => `Posts tagged ${label}`,
     allTags: "All Post tags",
   },
+  feed: {
+    title: "Bastien Tanésie — Blog",
+    description: "Posts by Bastien Tanésie.",
+  },
+  ogEyebrow: "Post",
 };
 
 export type BlogText = typeof en;
@@ -34,6 +39,11 @@ const fr: BlogText = {
     title: (label) => `Articles avec le tag ${label}`,
     allTags: "Tous les tags des articles",
   },
+  feed: {
+    title: "Bastien Tanésie — Blog",
+    description: "Les articles de Bastien Tanésie.",
+  },
+  ogEyebrow: "Article",
 };
 
 export const blogText: Record<Locale, BlogText> = { en, fr };
