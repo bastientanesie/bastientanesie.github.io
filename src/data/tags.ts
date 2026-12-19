@@ -1,3 +1,5 @@
+import type { Locale } from "../i18n/locale";
+
 export const postTags = {
   accessibility: "Accessibility",
   architecture: "Architecture",
@@ -13,6 +15,23 @@ export const postTags = {
 } as const;
 
 export type PostTag = keyof typeof postTags;
+
+export const postTagLabels: Record<Locale, Record<PostTag, string>> = {
+  en: postTags,
+  fr: {
+    accessibility: "Accessibilité",
+    architecture: "Architecture",
+    performance: "Performance",
+    security: "Sécurité",
+    tooling: "Outillage",
+    web: "Web",
+    laravel: "Laravel",
+    php: "PHP",
+    ansible: "Ansible",
+    devops: "DevOps",
+    automation: "Automatisation",
+  },
+};
 
 export const projectTechTags = {
   web: "Web",

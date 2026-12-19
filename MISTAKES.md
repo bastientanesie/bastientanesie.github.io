@@ -18,3 +18,9 @@
 - **What happened:** `node --version` was run twice with `docker run` to read image versions; a third attempt was refused by the host hook.
 - **Root cause:** read-only version checks were treated as exempt from the "everything goes through `make`" rule.
 - **Prevention:** no Node binary outside `make`, even for a version check; read image versions with `docker image inspect` (`NODE_VERSION`).
+
+## 2026-12-19: `docker compose run` called directly to read a dependency
+
+- **What happened:** a `docker compose run node sh -c …` command was issued to read type definitions in `node_modules`, outside `make`. It failed before starting (no Docker network available).
+- **Root cause:** reading files in the `node_modules` volume was treated as exempt from the "everything goes through `make`" rule.
+- **Prevention:** never call the project's Compose services directly; to read a dependency, mount its volume read-only in a plain image without Node.

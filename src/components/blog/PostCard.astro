@@ -15,7 +15,7 @@ const { title, description } = post.data;
 <article class="relative rounded-md border border-border p-4">
   <PostCover post={post} class="mb-3" />
   <Heading class="text-xl font-semibold">
-    <a href={`/blog/${post.id}/`} class="after:absolute after:inset-0">
+    <a href={post.path} class="after:absolute after:inset-0">
       {title}
     </a>
   </Heading>

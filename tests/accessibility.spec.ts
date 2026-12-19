@@ -15,6 +15,10 @@ const pages = [
   { name: "French credits page", path: "/fr/credits/" },
   { name: "legal notice", path: "/legal/" },
   { name: "French legal notice", path: "/fr/mentions-legales/" },
+  { name: "French blog list", path: "/fr/blog/" },
+  { name: "French Post page", path: "/fr/blog/bonjour-le-monde/" },
+  { name: "French Post tag index", path: "/fr/blog/tags/" },
+  { name: "French Post tag page", path: "/fr/blog/tags/web/" },
   { name: "404 page", path: "/404.html" },
 ];
 

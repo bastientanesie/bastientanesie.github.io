@@ -43,9 +43,9 @@ test.describe("French legal notice", () => {
     await expect(
       footer.getByRole("link", { name: "Mentions légales" }),
     ).toHaveAttribute("href", "/fr/mentions-legales/");
-    await expect(page.getByRole("link", { name: "Blog" })).toHaveAttribute(
+    await expect(page.getByRole("link", { name: "Projets" })).toHaveAttribute(
       "href",
-      "/blog/",
+      "/projects/",
     );
   });
 });

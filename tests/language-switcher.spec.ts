@@ -40,6 +40,16 @@ for (const javaScriptEnabled of [true, false]) {
   }
 }
 
+test("language switcher leads from a Post to its Translation and back", async ({
+  page,
+}) => {
+  await page.goto("/blog/hello-world/");
+  await languageLinks(page).getByRole("link", { name: "FR" }).click();
+  await expect(page).toHaveURL("/fr/blog/bonjour-le-monde/");
+  await languageLinks(page).getByRole("link", { name: "EN" }).click();
+  await expect(page).toHaveURL("/blog/hello-world/");
+});
+
 test("language switcher is absent from a page without equivalent", async ({
   page,
 }) => {
