@@ -30,19 +30,6 @@ test.describe("French home page", () => {
     ).toHaveCount(2);
   });
 
-  test("carries as many strengths and questions as the English one", async ({
-    page,
-  }) => {
-    for (const path of ["/", "/fr/"]) {
-      await page.goto(path);
-
-      await expect(
-        page.getByRole("main").getByRole("heading", { level: 3 }),
-      ).toHaveCount(5);
-      await expect(page.locator("main details")).toHaveCount(5);
-    }
-  });
-
   test("links to the French projects and Featured projects", async ({
     page,
   }) => {
@@ -112,4 +99,17 @@ test.describe("French home page", () => {
     await switcher.getByRole("link", { name: "FR" }).click();
     await expect(page).toHaveURL("/fr/");
   });
+});
+
+test("French home page carries as many strengths and questions as the English one", async ({
+  page,
+}) => {
+  for (const path of ["/", "/fr/"]) {
+    await page.goto(path);
+
+    await expect(
+      page.getByRole("main").getByRole("heading", { level: 3 }),
+    ).toHaveCount(5);
+    await expect(page.locator("main details")).toHaveCount(5);
+  }
 });
