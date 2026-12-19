@@ -128,6 +128,8 @@ test.describe("language versions", () => {
     { en: "/blog/tags/web/", fr: "/fr/blog/tags/web/" },
     { en: "/projects/", fr: "/fr/projets/" },
     { en: "/projects/sample-project/", fr: "/fr/projets/exemple-de-projet/" },
+    { en: "/projects/tags/", fr: "/fr/projets/tags/" },
+    { en: "/projects/tags/web/", fr: "/fr/projets/tags/web/" },
   ];
   const versions = pagePairs.flatMap((pair) => [
     { path: pair.en, locale: "en", ogLocale: "en_US", pair },
