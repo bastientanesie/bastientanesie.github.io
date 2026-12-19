@@ -5,6 +5,7 @@ const wcagTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 const pages = [
   { name: "home page", path: "/" },
+  { name: "French home page", path: "/fr/" },
   { name: "blog list", path: "/blog/" },
   { name: "Post page", path: "/blog/hello-world/" },
   { name: "projects list", path: "/projects/" },

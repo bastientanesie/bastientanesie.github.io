@@ -35,9 +35,7 @@ test.describe("French legal notice", () => {
     ).toBeVisible();
   });
 
-  test("links to the French page when it exists, to the English one otherwise", async ({
-    page,
-  }) => {
+  test("links to the French pages", async ({ page }) => {
     const footer = page.getByRole("contentinfo");
 
     await expect(
@@ -45,7 +43,7 @@ test.describe("French legal notice", () => {
     ).toHaveAttribute("href", "/fr/mentions-legales/");
     await expect(page.getByRole("link", { name: "Accueil" })).toHaveAttribute(
       "href",
-      "/",
+      "/fr/",
     );
   });
 });

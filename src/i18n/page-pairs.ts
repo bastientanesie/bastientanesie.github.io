@@ -5,6 +5,7 @@ import type { Locale } from "./locale";
 export type PagePair = Record<Locale, string>;
 
 const fixedPagePairs: PagePair[] = [
+  { en: "/", fr: "/fr/" },
   { en: "/blog/", fr: "/fr/blog/" },
   { en: "/blog/tags/", fr: "/fr/blog/tags/" },
   { en: "/projects/", fr: "/fr/projets/" },
