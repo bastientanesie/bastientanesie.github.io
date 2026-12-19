@@ -5,7 +5,7 @@ client: Ongoing client
 role: Architect
 startedAt: 2025-01
 techTags: [web]
-skillTags: [devops]
+skillTags: [devops, team-lead]
 logo:
   image: ./logo.svg
   alt: Ongoing logo

@@ -66,7 +66,7 @@ test.describe("Project tags", () => {
     await page.goto("/projects/tags/");
     const tags = page.locator("main").getByRole("link", { name: /\(\d+\)/ });
 
-    await expect(tags).toHaveCount(4);
+    await expect(tags).toHaveCount(5);
     await expect(page.getByRole("list", { name: "Tech tags" })).toHaveText(
       /Web/,
     );

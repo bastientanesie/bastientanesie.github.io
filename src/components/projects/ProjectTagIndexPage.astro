@@ -1,0 +1,41 @@
+---
+import {
+  projectSkillTags,
+  projectTagLabels,
+  projectTechTags,
+} from "../../data/tags";
+import { interfaceText } from "../../i18n/interface-text";
+import { resolveLocale } from "../../i18n/locale";
+import { localizePath } from "../../i18n/page-pairs";
+import { projectsText } from "../../i18n/projects-text";
+import PageLayout from "../../layouts/PageLayout.astro";
+import { getPublishedProjects, projectTagsOf } from "../../lib/projects";
+import { summarizeTags } from "../../lib/tags";
+import TagIndex from "../TagIndex.astro";
+
+const locale = resolveLocale(Astro);
+const text = projectsText[locale].tagIndex;
+const groupNames = interfaceText[locale].tags;
+const summaries = summarizeTags(
+  await getPublishedProjects(locale),
+  projectTagsOf,
+  projectTagLabels[locale],
+);
+const groups = [
+  { name: groupNames.tech, tagSet: projectTechTags },
+  { name: groupNames.skill, tagSet: projectSkillTags },
+].map(({ name, tagSet }) => ({
+  name,
+  tags: summaries.filter(({ tag }) => tag in tagSet),
+}));
+const basePath = await localizePath("/projects/tags/", locale);
+---
+
+<PageLayout
+  pageType="CollectionPage"
+  title={text.title}
+  description={text.description}
+>
+  <h1 class="mb-6 text-3xl font-bold">{text.title}</h1>
+  <TagIndex groups={groups} basePath={basePath} />
+</PageLayout>
