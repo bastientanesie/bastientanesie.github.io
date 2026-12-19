@@ -1,6 +1,6 @@
 # Personal Site
 
-Bastien Tanésie's personal site: a technical showcase of his skills, made of a blog and a portfolio of past projects. Content is published in English and French; the source code and the documentation of the repository are written in English.
+Bastien Tanésie's personal site: a technical showcase of his skills, made of a blog and a portfolio of past projects. Content is published in English and French; source code and repository documentation are written in English.
 
 ## Language
 

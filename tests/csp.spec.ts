@@ -19,6 +19,7 @@ test.describe("content security policy", () => {
   }) => {
     const paths = await readSitemapPaths(request);
     expect(paths.length).toBeGreaterThan(10);
+    expect(paths).toContain("/fr/mentions-legales/");
 
     const violations: string[] = [];
     page.on("console", (message) => {

@@ -1,8 +1,13 @@
 ---
 import { licenses, profiles } from "../data/site";
 import { interfaceTextFor } from "../i18n/interface-text";
+import { resolveLocale } from "../i18n/locale";
+import { localizePath } from "../i18n/page-pairs";
 
 const text = interfaceTextFor(Astro).footer;
+const locale = resolveLocale(Astro);
+const creditsHref = await localizePath("/credits/", locale);
+const legalHref = await localizePath("/legal/", locale);
 ---
 
 <footer class="mt-16 border-t border-border" data-print-hidden>
@@ -24,12 +29,12 @@ const text = interfaceTextFor(Astro).footer;
     </nav>
     <ul class="flex flex-wrap gap-x-6 gap-y-2 text-muted">
       <li>
-        <a href="/credits/" class="underline underline-offset-4">
+        <a href={creditsHref} class="underline underline-offset-4">
           {text.credits}
         </a>
       </li>
       <li>
-        <a href="/legal/" class="underline underline-offset-4">
+        <a href={legalHref} class="underline underline-offset-4">
           {text.legalNotice}
         </a>
       </li>

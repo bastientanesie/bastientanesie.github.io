@@ -11,6 +11,7 @@ const pages = [
   { name: "Project page", path: "/projects/sample-project/" },
   { name: "credits page", path: "/credits/" },
   { name: "legal notice", path: "/legal/" },
+  { name: "French legal notice", path: "/fr/mentions-legales/" },
   { name: "404 page", path: "/404.html" },
 ];
 
@@ -32,6 +33,21 @@ for (const { name, path } of pages) {
 }
 
 for (const colorScheme of ["light", "dark"] as const) {
+  test(`open French mobile menu has no detectable accessibility violations (${colorScheme})`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme });
+    await page.setViewportSize({ width: 375, height: 700 });
+    await page.goto("/fr/mentions-legales/");
+    await page.getByRole("button", { name: "Menu" }).click();
+
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(wcagTags)
+      .analyze();
+
+    expect(violations).toEqual([]);
+  });
+
   test(`open mobile menu has no detectable accessibility violations (${colorScheme})`, async ({
     page,
   }) => {

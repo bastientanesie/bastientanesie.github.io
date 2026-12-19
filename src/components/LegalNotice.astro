@@ -1,0 +1,44 @@
+---
+import { legalText } from "../i18n/legal-text";
+import { resolveLocale } from "../i18n/locale";
+import PageLayout from "../layouts/PageLayout.astro";
+
+const text = legalText[resolveLocale(Astro)];
+---
+
+<PageLayout title={text.title} description={text.description}>
+  <h1 class="text-3xl font-bold">{text.title}</h1>
+  <section class="mt-8" aria-labelledby="legal-publisher">
+    <h2 id="legal-publisher" class="text-xl font-semibold">
+      {text.publisher.title}
+    </h2>
+    <p class="mt-3">{text.publisher.text}</p>
+  </section>
+  <section class="mt-8" aria-labelledby="legal-host">
+    <h2 id="legal-host" class="text-xl font-semibold">
+      {text.hosting.title}
+    </h2>
+    <p class="mt-3">{text.hosting.text}</p>
+  </section>
+  <section class="mt-8" aria-labelledby="legal-tracking">
+    <h2 id="legal-tracking" class="text-xl font-semibold">
+      {text.tracking.title}
+    </h2>
+    <p class="mt-3">{text.tracking.text}</p>
+  </section>
+  <section class="mt-8" aria-labelledby="legal-logs">
+    <h2 id="legal-logs" class="text-xl font-semibold">
+      {text.logs.title}
+    </h2>
+    <p class="mt-3">
+      {text.logs.text}
+      <a
+        href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+        rel="noopener"
+        class="underline underline-offset-4"
+        set:text={text.logs.privacyStatement}
+      />
+      .
+    </p>
+  </section>
+</PageLayout>
