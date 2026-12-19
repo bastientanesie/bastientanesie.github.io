@@ -298,6 +298,34 @@ test.describe("generated files", () => {
     expect(body).not.toContain("unpublished");
   });
 
+  test("llms.txt leads to the French pages, Projects and Posts", async ({
+    request,
+  }) => {
+    const body = await (await request.get("/llms.txt")).text();
+
+    expect(body).not.toContain("English only");
+    expect(body).toContain("Published in English and French.");
+    const french = body
+      .split("\n## ")
+      .find((s) => s.startsWith("French version"));
+    for (const link of [
+      "[Accueil](https://bastien.tanesie.fr/fr/)",
+      "[Ma façon de travailler](https://bastien.tanesie.fr/fr/ma-facon-de-travailler/)",
+      "[Projets](https://bastien.tanesie.fr/fr/projets/)",
+      "[Blog](https://bastien.tanesie.fr/fr/blog/)",
+      "[Exemple de projet](https://bastien.tanesie.fr/fr/projets/exemple-de-projet/)",
+      "[Bonjour le monde](https://bastien.tanesie.fr/fr/blog/bonjour-le-monde/)",
+    ]) {
+      expect(french).toContain(link);
+    }
+  });
+
+  test("humans.txt gives both languages of the site", async ({ request }) => {
+    const body = await (await request.get("/humans.txt")).text();
+
+    expect(body).toContain("Language: English, French");
+  });
+
   test("humans.txt credits the author", async ({ request }) => {
     const body = await (await request.get("/humans.txt")).text();
 

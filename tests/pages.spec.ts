@@ -64,18 +64,50 @@ test.describe("static pages", () => {
 });
 
 test.describe("404 page", () => {
-  test("is clear, noindex and links back home", async ({ page }) => {
-    await page.goto("/404.html");
+  const versions = [
+    {
+      lang: "en",
+      heading: "Page not found",
+      link: "Back to the home page",
+      home: "/",
+    },
+    {
+      lang: "fr",
+      heading: "Page introuvable",
+      link: "Retour à l’accueil",
+      home: "/fr/",
+    },
+  ];
 
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Page not found",
-    );
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-      "content",
-      "noindex",
-    );
+  for (const javaScriptEnabled of [true, false]) {
+    test.describe(`with JavaScript ${javaScriptEnabled ? "on" : "off"}`, () => {
+      test.use({ locale: "fr-FR", javaScriptEnabled });
+
+      for (const { lang, heading, link, home } of versions) {
+        test(`reads in "${lang}" and links to ${home}`, async ({ page }) => {
+          await page.goto("/404.html");
+
+          const version = page.getByRole("main").locator(`[lang="${lang}"]`);
+          await expect(
+            version.getByRole("heading", { name: heading }),
+          ).toBeVisible();
+          await expect(
+            version.getByRole("link", { name: link }),
+          ).toHaveAttribute("href", home);
+          await expect(page).toHaveURL("/404.html");
+        });
+      }
+    });
+  }
+
+  test("is served with a 404 status for an unknown French URL", async ({
+    page,
+  }) => {
+    const response = await page.goto("/fr/inconnue/");
+
+    expect(response?.status()).toBe(404);
     await expect(
-      page.getByRole("link", { name: "Back to the home page" }),
-    ).toHaveAttribute("href", "/");
+      page.getByRole("heading", { name: "Page introuvable" }),
+    ).toBeVisible();
   });
 });

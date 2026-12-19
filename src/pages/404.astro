@@ -1,17 +1,39 @@
 ---
+import { defaultLocale, locales } from "../i18n/locale";
+import { notFoundText } from "../i18n/not-found-text";
+import { localizePath } from "../i18n/page-pairs";
 import PageLayout from "../layouts/PageLayout.astro";
+
+const versions = await Promise.all(
+  locales.map(async (locale) => ({
+    ...notFoundText[locale],
+    locale,
+    homePath: await localizePath("/", locale),
+    Heading: locale === defaultLocale ? ("h1" as const) : ("h2" as const),
+  })),
+);
 ---
 
 <PageLayout
-  title="Page not found"
+  title={versions.map(({ title }) => title).join(" / ")}
   description="The requested page does not exist."
   noindex
 >
-  <h1 class="text-3xl font-bold">Page not found</h1>
-  <p class="mt-4">The page you are looking for does not exist or has moved.</p>
-  <p class="mt-4">
-    <a href="/" class="underline underline-offset-4">
-      Back to the home page
-    </a>
-  </p>
+  <div class="space-y-12">
+    {versions.map(({ locale, title, text, backHome, homePath, Heading }) => (
+      <section lang={locale}>
+        <Heading class="text-3xl font-bold">{title}</Heading>
+        <p class="mt-4">{text}</p>
+        <p class="mt-4">
+          <a
+            href={homePath}
+            hreflang={locale}
+            class="underline underline-offset-4"
+          >
+            {backHome}
+          </a>
+        </p>
+      </section>
+    ))}
+  </div>
 </PageLayout>
