@@ -1,13 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-
-const switcherLink = (page: Page, name: string) =>
-  page
-    .getByRole("banner")
-    .getByRole("navigation", { name: /^(Language|Langue)$/ })
-    .getByRole("link", { name });
-
-const storedEntries = (page: Page) =>
-  page.evaluate(() => Object.entries(localStorage));
+import { storedEntries, switcherLink } from "./language";
 
 async function expectEnglishHome(page: Page) {
   await page.waitForLoadState("load");

@@ -1,19 +1,12 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { storedEntries, switcherLink } from "./language";
 
 const englishPage = "/legal/";
 const frenchPage = "/fr/mentions-legales/";
 
 const banner = (page: Page) =>
   page.getByRole("complementary", { name: /^(Language|Langue)$/ });
-
-const switcherLink = (page: Page, name: string) =>
-  page
-    .getByRole("navigation", { name: /^(Language|Langue)$/ })
-    .getByRole("link", { name });
-
-const storedEntries = (page: Page) =>
-  page.evaluate(() => Object.entries(localStorage));
 
 const directions = [
   {

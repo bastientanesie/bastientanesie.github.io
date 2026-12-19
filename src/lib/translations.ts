@@ -1,3 +1,4 @@
+import type { Locale } from "../i18n/locale";
 import type { EntryKind } from "./folder-id";
 import { isKebabCase } from "./kebab-case";
 
@@ -16,6 +17,20 @@ interface TranslationEntry {
 export interface TranslatedEntry<Original, Translation> {
   original: Original;
   translation: Translation;
+}
+
+export interface LocalizedEntry<Original extends OriginalEntry, Translation> {
+  id: string;
+  slug: string;
+  path: string;
+  locale: Locale;
+  data: Original["data"];
+  content: Original | Translation;
+}
+
+interface ImageWithAlt<Image> {
+  image: Image;
+  alt: string;
 }
 
 export function pairWithTranslations<
@@ -43,12 +58,36 @@ export function pairWithTranslations<
     });
 }
 
+export function localizeEntry<
+  Original extends OriginalEntry,
+  Translation extends TranslationEntry,
+>(
+  { original, translation }: TranslatedEntry<Original, Translation>,
+  locale: Locale,
+  sectionRoot: string,
+  translateData: (
+    original: Original,
+    translation: Translation,
+  ) => Original["data"],
+): LocalizedEntry<Original, Translation> {
+  const isEnglish = locale === "en";
+  const slug = isEnglish ? original.id : translation.data.slug;
+  return {
+    id: original.id,
+    slug,
+    path: `${sectionRoot}${slug}/`,
+    locale,
+    data: isEnglish ? original.data : translateData(original, translation),
+    content: isEnglish ? original : translation,
+  };
+}
+
 export function translateAlt<Image>(
   kind: EntryKind,
   id: string,
-  original: { image: Image; alt: string },
+  original: ImageWithAlt<Image>,
   translated: { alt: string } | undefined,
-): { image: Image; alt: string } {
+): ImageWithAlt<Image> {
   if (!translated) {
     throw new Error(
       `${kind} "${id}": the alternative text of its image is missing from index.fr.md`,

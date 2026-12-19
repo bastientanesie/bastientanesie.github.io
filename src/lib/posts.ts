@@ -1,7 +1,13 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import type { PostTag } from "../data/tags";
 import type { Locale } from "../i18n/locale";
-import { pairWithTranslations, translateAlt } from "./translations";
+import { sectionRoots } from "../i18n/section-roots";
+import {
+  localizeEntry,
+  pairWithTranslations,
+  translateAlt,
+  type LocalizedEntry,
+} from "./translations";
 
 const WORDS_PER_MINUTE = 200;
 const CODE_FENCE = /^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1[ \t]*$/gm;
@@ -9,14 +15,7 @@ const CODE_FENCE = /^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1[ \t]*$/gm;
 type Original = CollectionEntry<"posts">;
 type Translation = CollectionEntry<"postTranslations">;
 
-export interface Post {
-  id: string;
-  slug: string;
-  path: string;
-  locale: Locale;
-  data: Original["data"];
-  content: Original | Translation;
-}
+export type Post = LocalizedEntry<Original, Translation>;
 
 export async function getPublishedPosts(locale: Locale): Promise<Post[]> {
   const pairs = pairWithTranslations(
@@ -25,43 +24,26 @@ export async function getPublishedPosts(locale: Locale): Promise<Post[]> {
     await getCollection("postTranslations"),
   );
   return pairs
-    .map(({ original, translation }) =>
-      locale === "en"
-        ? englishPost(original)
-        : frenchPost(original, translation),
+    .map((pair) =>
+      localizeEntry(pair, locale, sectionRoots[locale].blog, translatePostData),
     )
     .sort(
       (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime(),
     );
 }
 
-function englishPost(original: Original): Post {
+function translatePostData(
+  original: Original,
+  translation: Translation,
+): Original["data"] {
+  const { title, description, cover } = translation.data;
   return {
-    id: original.id,
-    slug: original.id,
-    path: `/blog/${original.id}/`,
-    locale: "en",
-    data: original.data,
-    content: original,
-  };
-}
-
-function frenchPost(original: Original, translation: Translation): Post {
-  const { title, description, slug, cover } = translation.data;
-  return {
-    id: original.id,
-    slug,
-    path: `/fr/blog/${slug}/`,
-    locale: "fr",
-    data: {
-      ...original.data,
-      title,
-      description,
-      cover:
-        original.data.cover &&
-        translateAlt("Post", original.id, original.data.cover, cover),
-    },
-    content: translation,
+    ...original.data,
+    title,
+    description,
+    cover:
+      original.data.cover &&
+      translateAlt("Post", original.id, original.data.cover, cover),
   };
 }
 

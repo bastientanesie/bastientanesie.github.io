@@ -1,14 +1,9 @@
 ---
 import PostPage from "../../../components/blog/PostPage.astro";
-import { getPublishedPosts, type Post } from "../../../lib/posts";
+import { postPaths } from "../../../lib/entry-routes";
+import type { Post } from "../../../lib/posts";
 
-export async function getStaticPaths() {
-  const posts = await getPublishedPosts("fr");
-  return posts.map((post) => ({
-    params: { slug: post.slug },
-    props: { post },
-  }));
-}
+export const getStaticPaths = () => postPaths("fr");
 
 interface Props {
   post: Post;

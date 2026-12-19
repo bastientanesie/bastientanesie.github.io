@@ -1,13 +1,9 @@
 ---
 import PostTagPage from "../../../../components/blog/PostTagPage.astro";
 import type { PostTag } from "../../../../data/tags";
-import { getPublishedPosts, postTagsOf } from "../../../../lib/posts";
+import { postTagPaths } from "../../../../lib/entry-routes";
 
-export async function getStaticPaths() {
-  const posts = await getPublishedPosts("fr");
-  const tags = new Set(posts.flatMap(postTagsOf));
-  return [...tags].map((tag) => ({ params: { tag }, props: { tag } }));
-}
+export const getStaticPaths = () => postTagPaths("fr");
 
 interface Props {
   tag: PostTag;
