@@ -15,6 +15,7 @@ const en = {
     title: (label: string) => `Projects tagged ${label}`,
     allTags: "All Project tags",
   },
+  ogEyebrow: "Project",
 };
 
 export type ProjectsText = typeof en;
@@ -34,6 +35,7 @@ const fr: ProjectsText = {
     title: (label) => `Projets avec le tag ${label}`,
     allTags: "Tous les tags des projets",
   },
+  ogEyebrow: "Projet",
 };
 
 export const projectsText: Record<Locale, ProjectsText> = { en, fr };
