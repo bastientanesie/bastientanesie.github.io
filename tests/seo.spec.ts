@@ -118,12 +118,17 @@ test.describe("page metadata", () => {
 
 test.describe("language versions", () => {
   const site = "https://bastien.tanesie.fr";
-  const versions = [
-    { path: "/legal/", locale: "en", ogLocale: "en_US" },
-    { path: "/fr/mentions-legales/", locale: "fr", ogLocale: "fr_FR" },
+  const pagePairs = [
+    { en: "/legal/", fr: "/fr/mentions-legales/" },
+    { en: "/credits/", fr: "/fr/credits/" },
+    { en: "/how-i-work/", fr: "/fr/ma-facon-de-travailler/" },
   ];
+  const versions = pagePairs.flatMap((pair) => [
+    { path: pair.en, locale: "en", ogLocale: "en_US", pair },
+    { path: pair.fr, locale: "fr", ogLocale: "fr_FR", pair },
+  ]);
 
-  for (const { path, locale, ogLocale } of versions) {
+  for (const { path, locale, ogLocale, pair } of versions) {
     test(`${path} declares its language, its canonical and both versions`, async ({
       page,
     }) => {
@@ -152,9 +157,9 @@ test.describe("language versions", () => {
           ]),
         );
       expect(alternates).toEqual([
-        ["alternate", "en", `${site}/legal/`],
-        ["alternate", "fr", `${site}/fr/mentions-legales/`],
-        ["alternate", "x-default", `${site}/legal/`],
+        ["alternate", "en", `${site}${pair.en}`],
+        ["alternate", "fr", `${site}${pair.fr}`],
+        ["alternate", "x-default", `${site}${pair.en}`],
       ]);
     });
   }
