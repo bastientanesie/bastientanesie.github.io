@@ -15,7 +15,7 @@ interface Props {
 }
 
 export async function getStaticPaths() {
-  const projects = await getPublishedProjects();
+  const projects = await getPublishedProjects("en");
   return summarizeTags(projects, projectTagsOf, projectTags).map(({ tag }) => ({
     params: { tag },
     props: { tag, projects: filterByTag(projects, tag, projectTagsOf) },

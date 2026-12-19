@@ -6,7 +6,7 @@ import PageLayout from "../layouts/PageLayout.astro";
 import { getPublishedProjects } from "../lib/projects";
 import { linkedInProfile } from "../data/site";
 
-const featuredProjects = (await getPublishedProjects()).filter(
+const featuredProjects = (await getPublishedProjects("en")).filter(
   ({ data }) => data.isFeatured,
 );
 

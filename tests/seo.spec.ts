@@ -126,6 +126,8 @@ test.describe("language versions", () => {
     { en: "/blog/hello-world/", fr: "/fr/blog/bonjour-le-monde/" },
     { en: "/blog/tags/", fr: "/fr/blog/tags/" },
     { en: "/blog/tags/web/", fr: "/fr/blog/tags/web/" },
+    { en: "/projects/", fr: "/fr/projets/" },
+    { en: "/projects/sample-project/", fr: "/fr/projets/exemple-de-projet/" },
   ];
   const versions = pagePairs.flatMap((pair) => [
     { path: pair.en, locale: "en", ogLocale: "en_US", pair },
@@ -192,6 +194,38 @@ test.describe("language versions", () => {
         "@id": `${site}${path}#article`,
         mainEntityOfPage: { "@id": `${site}${path}#webpage` },
         headline,
+        keywords,
+        inLanguage: locale,
+      });
+    });
+  }
+
+  for (const { path, name, keywords, locale } of [
+    {
+      path: "/projects/sample-project/",
+      name: "Sample project",
+      keywords: ["Web", "Backend", "Project Management"],
+      locale: "en",
+    },
+    {
+      path: "/fr/projets/exemple-de-projet/",
+      name: "Exemple de projet",
+      keywords: ["Web", "Backend", "Gestion de projet"],
+      locale: "fr",
+    },
+  ]) {
+    test(`${path} describes the Project in its own language`, async ({
+      page,
+    }) => {
+      await page.goto(path);
+
+      const work = (await readJsonLdGraph(page)).find(
+        (node) => node["@type"] === "CreativeWork",
+      );
+      expect(work).toMatchObject({
+        "@id": `${site}${path}#project`,
+        mainEntityOfPage: { "@id": `${site}${path}#webpage` },
+        name,
         keywords,
         inLanguage: locale,
       });

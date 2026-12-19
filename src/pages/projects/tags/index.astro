@@ -12,7 +12,7 @@ import { summarizeTags } from "../../../lib/tags";
 
 const text = interfaceTextFor(Astro).tags;
 const summaries = summarizeTags(
-  await getPublishedProjects(),
+  await getPublishedProjects("en"),
   projectTagsOf,
   projectTags,
 );

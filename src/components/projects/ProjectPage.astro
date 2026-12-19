@@ -1,0 +1,16 @@
+---
+import { render } from "astro:content";
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+import type { Project } from "../../lib/projects";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project.content);
+---
+
+<ProjectLayout project={project}>
+  <Content />
+</ProjectLayout>

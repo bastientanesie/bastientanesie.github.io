@@ -4,7 +4,7 @@ import { getPublishedProjects, type Project } from "../../../lib/projects";
 import { SITE_NAME } from "../../../lib/seo";
 
 export const getStaticPaths = (async () => {
-  const projects = await getPublishedProjects();
+  const projects = await getPublishedProjects("en");
   return projects.map((project) => ({
     params: { id: project.id },
     props: { project },

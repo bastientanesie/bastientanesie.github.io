@@ -1,12 +1,11 @@
 ---
-import { render } from "astro:content";
-import ProjectLayout from "../../layouts/ProjectLayout.astro";
+import ProjectPage from "../../components/projects/ProjectPage.astro";
 import { getPublishedProjects, type Project } from "../../lib/projects";
 
 export async function getStaticPaths() {
-  const projects = await getPublishedProjects();
+  const projects = await getPublishedProjects("en");
   return projects.map((project) => ({
-    params: { id: project.id },
+    params: { id: project.slug },
     props: { project },
   }));
 }
@@ -16,9 +15,6 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { Content } = await render(project);
 ---
 
-<ProjectLayout project={project}>
-  <Content />
-</ProjectLayout>
+<ProjectPage project={project} />

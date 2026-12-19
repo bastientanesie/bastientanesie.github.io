@@ -24,7 +24,7 @@ A Post or a Project is a folder in `src/content/` whose name (kebab-case) is its
 
 ### Translations
 
-`index.md` holds the English original and every shared field. A Post also needs its Translation, `index.fr.md`, in the same folder: the French text and only the translated fields.
+`index.md` holds the English original and every shared field. A Post or a Project also needs its Translation, `index.fr.md`, in the same folder: the French text and only the translated fields.
 
 ```yaml
 title: "Titre en français"
@@ -34,11 +34,22 @@ cover: # only if index.md has a cover
   alt: "Texte alternatif en français"
 ```
 
-- The build fails if a published Post has no `index.fr.md`. Drafts are exempt.
-- The build fails if a `slug` is not kebab-case, is used twice among Posts, or is `tags` (taken by the tag pages).
+A Project has no cover; it translates its role and the alternative text of its logo instead:
+
+```yaml
+title: "Titre en français"
+description: "Description en français."
+slug: titre-en-francais # last segment of the URL: /fr/projets/titre-en-francais/
+role: "Rôle en français" # common job titles stay in English: Lead Developer
+logo:
+  alt: "Texte alternatif en français"
+```
+
+- The build fails if a published Post or Project has no `index.fr.md`. Drafts are exempt.
+- The build fails if a `slug` is not kebab-case, is used twice among Posts or among Projects, or is `tags` (taken by the tag pages).
 - `aiAssisted` covers both versions: set it to `true` in `index.md` when an agent translated the Post.
 - When you change one version, update the other in the same pull request. Nothing checks this automatically.
-- Interface text and Post tag labels exist in both languages (`src/i18n/`, `src/data/tags.ts`); `make check` fails if a translation is missing.
+- Interface text and tag labels exist in both languages (`src/i18n/`, `src/data/tags.ts`); `make check` fails if a translation is missing.
 
 ## Working method
 

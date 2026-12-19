@@ -1,5 +1,5 @@
 import { profiles, SITE_NAME } from "../data/site";
-import { postTagLabels, projectTags } from "../data/tags";
+import { postTagLabels, projectTagLabels } from "../data/tags";
 import { defaultLocale, locales, type Locale } from "../i18n/locale";
 import type { PagePair } from "../i18n/page-pairs";
 import type { Post } from "./posts";
@@ -143,7 +143,7 @@ export function buildPostNode(post: Post, site: URL): JsonLdNode {
 
 export function buildProjectNode(project: Project, site: URL): JsonLdNode {
   const { title, description, startedAt } = project.data;
-  const url = absoluteUrl(`/projects/${project.id}/`, site);
+  const url = absoluteUrl(project.path, site);
   return {
     "@type": "CreativeWork",
     "@id": `${url}#project`,
@@ -151,8 +151,10 @@ export function buildProjectNode(project: Project, site: URL): JsonLdNode {
     name: title,
     description,
     dateCreated: startedAt,
-    keywords: projectTagsOf(project).map((tag) => projectTags[tag]),
-    inLanguage: "en",
+    keywords: projectTagsOf(project).map(
+      (tag) => projectTagLabels[project.locale][tag],
+    ),
+    inLanguage: project.locale,
     creator: { "@id": absoluteUrl("/#person", site) },
   };
 }
