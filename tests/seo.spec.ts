@@ -107,13 +107,22 @@ test.describe("page metadata", () => {
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
   });
 
-  test("pages advertise the RSS feed", async ({ page }) => {
-    await page.goto("/");
+  for (const { path, feed } of [
+    { path: "/", feed: "/rss.xml" },
+    { path: "/blog/hello-world/", feed: "/rss.xml" },
+    { path: "/fr/mentions-legales/", feed: "/fr/rss.xml" },
+    { path: "/fr/blog/bonjour-le-monde/", feed: "/fr/rss.xml" },
+  ]) {
+    test(`${path} advertises the RSS feed of its language`, async ({
+      page,
+    }) => {
+      await page.goto(path);
 
-    await expect(
-      page.locator('link[rel="alternate"][type="application/rss+xml"]'),
-    ).toHaveAttribute("href", "/rss.xml");
-  });
+      await expect(
+        page.locator('link[rel="alternate"][type="application/rss+xml"]'),
+      ).toHaveAttribute("href", feed);
+    });
+  }
 });
 
 test.describe("language versions", () => {
@@ -301,8 +310,30 @@ test.describe("generated files", () => {
     expect(body).toContain(
       "<description>A sample Post that exercises the Post pipeline.</description>",
     );
+    expect(body).toContain("<language>en</language>");
     expect(body).not.toContain("unpublished-draft");
     expect(body).not.toContain("content:encoded");
+    expect(body).not.toContain("/fr/");
+  });
+
+  test("French RSS feed carries the published Posts in French", async ({
+    request,
+  }) => {
+    const response = await request.get("/fr/rss.xml");
+    const body = await response.text();
+
+    expect(response.headers()["content-type"]).toContain("xml");
+    expect(body).toContain("<language>fr</language>");
+    expect(body).toContain("<title>Bonjour le monde</title>");
+    expect(body).toContain(
+      "<description>Un exemple de Post qui met à l’épreuve la chaîne de publication.</description>",
+    );
+    expect(body).toContain(
+      "<link>https://bastien.tanesie.fr/fr/blog/bonjour-le-monde/</link>",
+    );
+    expect(body).toContain("<category>Outillage</category>");
+    expect(body).not.toContain("Hello, world");
+    expect(body.match(/<item>/g)).toHaveLength(2);
   });
 });
 
@@ -312,6 +343,14 @@ test.describe("Open Graph images", () => {
     {
       path: "/projects/sample-project/",
       image: "/og/projects/sample-project.png",
+    },
+    {
+      path: "/fr/blog/bonjour-le-monde/",
+      image: "/fr/og/blog/bonjour-le-monde.png",
+    },
+    {
+      path: "/fr/projets/exemple-de-projet/",
+      image: "/fr/og/projects/exemple-de-projet.png",
     },
   ];
 
@@ -385,17 +424,25 @@ test.describe("Open Graph images", () => {
     );
   });
 
-  test("other pages reference the default image", async ({ page, request }) => {
-    await page.goto("/legal/");
+  test("other pages reference the default image of their language", async ({
+    page,
+    request,
+  }) => {
+    const servedImages: Buffer[] = [];
+    for (const path of ["/legal/", "/fr/mentions-legales/"]) {
+      await page.goto(path);
 
-    const content = await page
-      .locator('meta[property="og:image"]')
-      .getAttribute("content");
-    expect(content).toMatch(
-      /^https:\/\/bastien\.tanesie\.fr\/_astro\/.+\.png$/,
-    );
-    const path = new URL(content ?? "").pathname;
-    const response = await request.get(path);
-    expect(response.headers()["content-type"]).toBe("image/png");
+      const content = await page
+        .locator('meta[property="og:image"]')
+        .getAttribute("content");
+      expect(content).toMatch(
+        /^https:\/\/bastien\.tanesie\.fr\/_astro\/.+\.png$/,
+      );
+      const response = await request.get(new URL(content ?? "").pathname);
+      expect(response.headers()["content-type"]).toBe("image/png");
+      servedImages.push(await response.body());
+    }
+    const [english, french] = servedImages;
+    expect(english?.equals(french ?? Buffer.alloc(0))).toBe(false);
   });
 });

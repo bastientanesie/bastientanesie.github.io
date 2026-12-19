@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import sharp from "sharp";
 import satori from "satori";
+import type { Locale } from "../i18n/locale.ts";
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
@@ -90,8 +91,12 @@ export async function renderOgImage({
   return sharp(Buffer.from(svg)).png().toBuffer();
 }
 
-export function ogImagePath(kind: "blog" | "projects", id: string): string {
-  return `/og/${kind}/${id}.png`;
+export function ogImagePath(
+  kind: "blog" | "projects",
+  { locale, slug }: { locale: Locale; slug: string },
+): string {
+  const root = locale === "fr" ? "/fr/og" : "/og";
+  return `${root}/${kind}/${slug}.png`;
 }
 
 export async function ogImageResponse(
