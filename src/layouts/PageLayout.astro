@@ -22,16 +22,6 @@ const text = interfaceTextFor(Astro);
   </a>
   <LanguageBanner />
   <Header />
-  <div
-    aria-hidden="true"
-    data-print-hidden
-    class="border-b border-warning-border bg-warning-surface text-warning-content"
-  >
-    <p class="page-container py-3 text-center text-sm">
-      <span class="me-1">🚧</span>
-      <strong>{text.workInProgress.label}</strong> {text.workInProgress.message}
-    </p>
-  </div>
   <main id="main" class="page-container py-8">
     <slot />
   </main>

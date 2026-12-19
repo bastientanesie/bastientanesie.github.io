@@ -2,10 +2,6 @@ import { resolveLocale, type Locale, type LocaleContext } from "./locale";
 
 const en = {
   skipToContent: "Skip to content",
-  workInProgress: {
-    label: "Work in progress:",
-    message: "the content is here, the design is still on its way.",
-  },
   navigation: {
     main: "Main",
     mobile: "Mobile",
@@ -56,10 +52,6 @@ export type InterfaceText = typeof en;
 
 const fr: InterfaceText = {
   skipToContent: "Aller au contenu",
-  workInProgress: {
-    label: "Site en construction\u00a0:",
-    message: "le contenu est là, le design est encore à venir.",
-  },
   navigation: {
     main: "Principale",
     mobile: "Mobile",
