@@ -16,7 +16,7 @@ const versions = await Promise.all(
 
 <PageLayout
   title={versions.map(({ title }) => title).join(" / ")}
-  description="The requested page does not exist."
+  description={versions.map(({ description }) => description).join(" ")}
   noindex
 >
   <div class="space-y-12">

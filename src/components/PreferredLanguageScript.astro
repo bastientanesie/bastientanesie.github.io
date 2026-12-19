@@ -62,12 +62,22 @@ const frenchHomePath =
       if (event.persisted) applyPreferredLanguage();
     });
 
-    document.addEventListener("click", (event) => {
-      const choice = event.target.closest("[data-language-choice]")?.dataset
-        .languageChoice;
+    const followChoice = (element) => {
+      const choice = element?.dataset.languageChoice;
       if (!choice) return;
       saveChoice(choice);
       if (choice === root.lang) root.dataset.preferredLanguage = choice;
+    };
+
+    document.addEventListener("click", (event) => {
+      followChoice(event.target.closest("[data-language-choice]"));
+    });
+
+    document.addEventListener("auxclick", (event) => {
+      const isMiddleClick = event.button === 1;
+      if (isMiddleClick) {
+        followChoice(event.target.closest("a[data-language-choice]"));
+      }
     });
   })();
 </script>

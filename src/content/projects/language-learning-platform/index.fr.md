@@ -25,7 +25,7 @@ C’est le premier projet sur lequel j’ai travaillé en rejoignant Wixiweb, co
 
 ### La montée en responsabilité
 
-À partir de 2016, j’ai naturellement endossé le rôle de lead developer. Wixiweb avait grandi (cinq ou six personnes à ce moment-là) et mon manager, entre l’accompagnement commercial et la gestion d’autres clients, avait de moins en moins de temps à consacrer à ce projet. J’ai commencé à participer aux réunions avec le client, à me rapprocher de la roadmap produit et à traiter directement les demandes de support. En 2019, la gestion de projet au quotidien me revenait entièrement : rédaction des spécifications techniques, priorisation des demandes, organisation des tâches.
+À partir de 2016, j’ai naturellement endossé le rôle de lead developer. Wixiweb avait grandi (cinq ou six personnes à ce moment-là) et mon manager, entre l’accompagnement commercial et la gestion d’autres clients, avait de moins en moins de temps à consacrer à ce projet. J’ai commencé à participer aux réunions avec le client, à me rapprocher de la roadmap produit et à traiter directement les demandes de support. Dès 2019, la gestion de projet au quotidien me revenait entièrement : rédaction des spécifications techniques, priorisation des demandes, organisation des tâches.
 
 ### La fusion avec 7Speaking
 

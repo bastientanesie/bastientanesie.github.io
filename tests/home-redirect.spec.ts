@@ -79,6 +79,19 @@ test.describe("French-speaking visitor", () => {
     await expectEnglishHome(laterVisit);
   });
 
+  test("reads the English home page opened by a middle-click on EN", async ({
+    page,
+    context,
+  }) => {
+    await page.goto("/fr/");
+    const newTab = context.waitForEvent("page");
+    await switcherLink(page, "EN").click({ button: "middle" });
+
+    await expectEnglishHome(await newTab);
+    await expect(page).toHaveURL("/fr/");
+    expect(await storedEntries(page)).toEqual([["language", "en"]]);
+  });
+
   for (const accessor of ["localStorage", "setItem"] as const) {
     test(`can read the English home page when ${accessor} throws`, async ({
       page,

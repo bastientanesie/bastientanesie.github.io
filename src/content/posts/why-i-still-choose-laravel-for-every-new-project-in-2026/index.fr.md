@@ -43,7 +43,7 @@ Ce code est lisible pour un développeur qui n’a jamais touché à PHP. Il exp
 
 Soyons honnêtes au sujet de l’écosystème, car c’est à la fois une force et un risque.
 
-- **[Horizon](https://laravel.com/docs/12.x/horizon)** : une supervision des files d’attente qui fonctionne vraiment, et qui est agréable à regarder. Mes volumes sont modestes (quelques centaines de jobs par jour, pas des dizaines de milliers), mais le tableau de bord et la possibilité de voir d’un coup d’œil les jobs en échec m’ont fait gagner un vrai temps de débogage, quelle que soit l’échelle.
+- **[Horizon](https://laravel.com/docs/12.x/horizon)** : une supervision des files d’attente qui fonctionne vraiment, et qui est agréable à regarder. Mes volumes sont modestes (environ deux cents jobs par jour, pas des dizaines de milliers), mais le tableau de bord et la possibilité de voir d’un coup d’œil les jobs en échec m’ont fait gagner un vrai temps de débogage, quelle que soit l’échelle.
 - **[Telescope](https://laravel.com/docs/12.x/telescope)** : un outil de débogage en développement local qui fait gagner des heures chaque semaine. Requêtes HTTP, requêtes SQL, logs, e-mails, tout au même endroit.
 - **[Passport](https://laravel.com/docs/12.x/passport)** : une implémentation complète de serveur OAuth2. Je l’ai utilisé pour exposer une API à des intégrations tierces, et il a éliminé toute une catégorie de décisions du type « comment gère-t-on l’authentification des clients externes ».
 - **[Reverb](https://laravel.com/docs/12.x/reverb)** : le serveur WebSocket de Laravel. L’ajouter à un projet qui avait besoin de notifications en temps réel a pris un après-midi, pas un sprint.

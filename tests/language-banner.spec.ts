@@ -80,6 +80,18 @@ for (const direction of directions) {
       await expect(banner(page)).toBeVisible();
     });
 
+    test("keeps the banner after a middle-click on its close button", async ({
+      page,
+    }) => {
+      await page.goto(from);
+      await banner(page)
+        .getByRole("button", { name: direction.close })
+        .click({ button: "middle" });
+
+      await expect(banner(page)).toBeVisible();
+      expect(await storedEntries(page)).toEqual([]);
+    });
+
     test("closes the banner from the keyboard with a visible focus", async ({
       page,
     }) => {
