@@ -16,6 +16,7 @@ skillTags:
     solo-delivery,
     public-tender,
   ]
+listedTags: [php, mysql, hexagonal-architecture]
 logo:
   image: ./fnau.jpg
   alt: FNAU brand logo

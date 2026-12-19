@@ -373,6 +373,58 @@
     background-color: var(--surface-raised);
   }
 
+  .link-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.35rem;
+    transition:
+      background-color 0.15s,
+      scale 0.1s;
+
+    & :is(h2, h3) a {
+      outline: none;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+    }
+
+    &:hover {
+      background-color: var(--surface-hover);
+
+      & :is(h2, h3) a {
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+      }
+    }
+
+    &:active {
+      scale: 0.97;
+    }
+
+    &:has(a:focus-visible) {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .text-link {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+
   .page-title {
     font-size: clamp(1.8rem, 1.3rem + 2vw, 2.9rem);
     font-weight: 700;
@@ -393,6 +445,12 @@
       border-color: color-mix(in oklch, var(--muted) 55%, transparent);
       background-color: transparent;
     }
+  }
+
+  .tag-large {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.95rem;
   }
 
   a.tag:hover {

@@ -13,6 +13,21 @@ test.describe("projects", () => {
     await expect(page.getByText("Unpublished project")).toHaveCount(0);
   });
 
+  test("card shows the Listed tags, or the Tech tags by default", async ({
+    page,
+  }) => {
+    await page.goto("/projects/");
+    const tagsOf = (name: string) =>
+      page
+        .getByRole("article")
+        .filter({ has: page.getByRole("link", { name }) })
+        .getByRole("list", { name: "Tags" })
+        .getByRole("listitem");
+
+    await expect(tagsOf("Sample project")).toHaveText(["Web", "Backend"]);
+    await expect(tagsOf("Ongoing project")).toHaveText(["Web"]);
+  });
+
   test("draft Project has no page", async ({ request }) => {
     const response = await request.get("/projects/unpublished-project/");
     expect(response.status()).toBe(404);

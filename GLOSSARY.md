@@ -36,6 +36,10 @@ _Avoid_: Stack tag
 A Project tag naming a competency exercised on the Project (architecture, specification, project management).
 _Avoid_: Competency tag
 
+**Listed tag**:
+A Tech tag or Skill tag of a Project the site owner has hand-picked to appear on its card, five at most. Without any, the card shows the first Tech tags.
+_Avoid_: Main tag, highlighted tag
+
 **Client**:
 The end customer a Project was carried out for.
 _Avoid_: Customer

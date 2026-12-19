@@ -1,0 +1,19 @@
+---
+interface Props {
+  maxColumns: keyof typeof columnClasses;
+}
+
+const columnClasses = {
+  2: "@min-[680px]:grid-cols-2",
+  3: "@min-[680px]:grid-cols-2 @min-[1650px]:grid-cols-3",
+  4: "@min-[680px]:grid-cols-2 @min-[1650px]:grid-cols-4",
+} as const;
+
+const { maxColumns } = Astro.props;
+---
+
+<div class="@container">
+  <ul class:list={["grid gap-5", columnClasses[maxColumns]]}>
+    <slot />
+  </ul>
+</div>

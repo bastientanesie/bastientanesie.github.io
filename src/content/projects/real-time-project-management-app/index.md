@@ -21,6 +21,7 @@ techTags:
     renovate,
   ]
 skillTags: [architecture, r-d, team-lead, api, legacy, devops]
+listedTags: [laravel-php, vue-js, node-js, mysql, docker]
 logo:
   image: ./perig.jpeg
   alt: PERI-G brand logo

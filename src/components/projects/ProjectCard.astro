@@ -1,30 +1,48 @@
 ---
+import {
+  projectSkillTags,
+  projectTagLabels,
+  type ProjectTag,
+} from "../../data/tags";
+import { interfaceText } from "../../i18n/interface-text";
+import { listedTagsOf } from "../../lib/listed-tags";
 import type { Project } from "../../lib/projects";
 import ProjectLogo from "./ProjectLogo.astro";
 import ProjectPeriod from "./ProjectPeriod.astro";
 
 interface Props {
   project: Project;
-  headingLevel?: "h2" | "h3";
+  headingLevel?: "h2" | "h3" | undefined;
 }
 
 const { project, headingLevel: Heading = "h2" } = Astro.props;
-const { title, description } = project.data;
+const { data, locale, path } = project;
+const kindOf = (tag: ProjectTag) =>
+  tag in projectSkillTags ? "skill" : "tech";
 ---
 
-<article class="relative flex gap-4 rounded-md border border-border p-4">
-  <div class="hidden shrink-0 xs:block">
+<article class="card link-card">
+  <div class="mb-4 flex items-center gap-3 text-small/snug">
     <ProjectLogo project={project} />
+    <div>
+      <p class="font-semibold">{data.client}</p>
+      <p class="text-muted">
+        <ProjectPeriod project={project} />
+      </p>
+    </div>
   </div>
-  <div>
-    <Heading class="text-xl font-semibold">
-      <a href={project.path} class="after:absolute after:inset-0">
-        {title}
-      </a>
-    </Heading>
-    <p class="text-small text-muted">
-      {project.data.client}, <ProjectPeriod project={project} />
-    </p>
-    <p class="mt-2">{description}</p>
-  </div>
+  <Heading class="text-lg/snug font-bold text-balance">
+    <a href={path}>{data.title}</a>
+  </Heading>
+  <p class="mt-2 text-sm/normal">{data.description}</p>
+  <ul
+    class="mt-auto flex flex-wrap gap-1.5 pt-5"
+    aria-label={interfaceText[locale].tags.all}
+  >
+    {listedTagsOf(data).map((tag) => (
+      <li class="tag" data-kind={kindOf(tag)}>
+        {projectTagLabels[locale][tag]}
+      </li>
+    ))}
+  </ul>
 </article>

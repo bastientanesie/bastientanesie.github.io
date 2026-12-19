@@ -8,6 +8,7 @@ endedAt: 2025-01
 role: Lead Developer
 techTags: [zend-framework-1, mysql, php, vue-js, tailwind-css]
 skillTags: [architecture, legacy, project-management, team-lead, api]
+listedTags: [php, mysql, vue-js, tailwind-css]
 logo:
   image: ./7speaking.webp
   alt: 7Speaking brand logo

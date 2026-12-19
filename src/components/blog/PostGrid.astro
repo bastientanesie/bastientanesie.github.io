@@ -1,5 +1,6 @@
 ---
 import type { Post } from "../../lib/posts";
+import CardGrid from "../CardGrid.astro";
 import PostCard from "./PostCard.astro";
 
 interface Props {
@@ -9,10 +10,10 @@ interface Props {
 const { posts } = Astro.props;
 ---
 
-<ul class="space-y-4">
+<CardGrid maxColumns={posts.length > 2 ? 3 : 2}>
   {posts.map((post) => (
-    <li>
+    <li class="grid">
       <PostCard post={post} />
     </li>
   ))}
-</ul>
+</CardGrid>

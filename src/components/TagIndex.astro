@@ -1,10 +1,10 @@
 ---
 import { interfaceTextFor } from "../i18n/interface-text";
 import { toSearchText } from "../lib/search-text";
-import type { TagSummary } from "../lib/tags";
+import type { TagGroup } from "../lib/tag-groups";
 
 interface Props {
-  groups: { name?: string; tags: TagSummary<string>[] }[];
+  groups: TagGroup[];
   basePath: string;
 }
 
@@ -12,26 +12,28 @@ const { groups, basePath } = Astro.props;
 const text = interfaceTextFor(Astro).tags;
 ---
 
-<div x-data="tagFilter">
-  <label class="invisible mb-4 block" x-bind:class="filterClasses">
-    <span class="mb-1 block text-sm">{text.filter}</span>
+<div x-data="tagFilter" class="max-w-[1180px]">
+  <label class="invisible mb-8 block max-w-sm" x-bind:class="filterClasses">
+    <span class="mb-1 block text-sm font-medium">{text.filter}</span>
     <input
       type="search"
+      name="tag"
       x-model="query"
-      class="w-full max-w-xs rounded-md border border-border px-2 py-1"
+      class="min-h-11 w-full rounded-full border border-muted bg-surface px-4"
     />
   </label>
-  {groups.map(({ name, tags }) => (
-    <section class="mb-6">
-      {name && <h2 class="mb-2 text-lg font-semibold">{name}</h2>}
-      <ul class="flex flex-wrap gap-2" aria-label={name ?? text.all}>
+  {groups.map(({ name, kind, tags }) => (
+    <section class="mb-8">
+      {groups.length > 1 && <h2 class="mb-3 text-xl font-bold">{name}</h2>}
+      <ul class="flex flex-wrap gap-2" aria-label={name}>
         {tags.map(({ tag, label, count }) => (
           <li data-tag={toSearchText(`${label} ${tag}`)} x-show="isMatching">
             <a
               href={`${basePath}${tag}/`}
-              class="rounded-md border border-border px-2 py-1 text-sm underline-offset-4 hover:underline"
+              class="tag tag-large pressable"
+              data-kind={kind}
             >
-              {label} <span class="text-muted">({count})</span>
+              {label} <span class="text-small">({count})</span>
             </a>
           </li>
         ))}

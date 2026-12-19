@@ -4,10 +4,12 @@ import { z } from "astro/zod";
 import {
   postTags,
   projectSkillTags,
+  projectTags,
   projectTechTags,
   tagKeys,
 } from "./data/tags";
 import { folderIdFromEntry } from "./lib/folder-id";
+import { MAX_LISTED_TAGS } from "./lib/listed-tags";
 
 const contentDir = process.env.CONTENT_DIR ?? "./src/content";
 
@@ -64,6 +66,11 @@ const projects = defineCollection({
         endedAt: z.string().regex(YEAR_MONTH).optional(),
         techTags: z.array(z.enum(tagKeys(projectTechTags))).min(1),
         skillTags: z.array(z.enum(tagKeys(projectSkillTags))).min(1),
+        listedTags: z
+          .array(z.enum(tagKeys(projectTags)))
+          .min(1)
+          .max(MAX_LISTED_TAGS)
+          .optional(),
         logo: z.object({ image: image(), alt: z.string().min(1) }),
         isFeatured: z.boolean().default(false),
         draft: z.boolean().default(false),
@@ -71,7 +78,17 @@ const projects = defineCollection({
       .refine(({ startedAt, endedAt }) => !endedAt || endedAt >= startedAt, {
         error: "endedAt must not be before startedAt",
         path: ["endedAt"],
-      }),
+      })
+      .refine(
+        ({ techTags, skillTags, listedTags = [] }) =>
+          listedTags.every((tag) =>
+            [...techTags, ...skillTags].some((ownTag) => ownTag === tag),
+          ),
+        {
+          error: "listedTags must be Tech tags or Skill tags of the Project",
+          path: ["listedTags"],
+        },
+      ),
 });
 
 const projectTranslations = defineCollection({

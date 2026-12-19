@@ -1,7 +1,7 @@
 ---
 import { Picture } from "astro:assets";
 import avatar from "../assets/bastien.png";
-import ProjectCard from "./projects/ProjectCard.astro";
+import ProjectGrid from "./projects/ProjectGrid.astro";
 import { homeText } from "../i18n/home-text";
 import { resolveLocale } from "../i18n/locale";
 import { localizePath } from "../i18n/page-pairs";
@@ -99,13 +99,7 @@ const faqNode = {
     <h2 id="featured-projects" class="mb-4 text-2xl font-semibold">
       {text.featuredProjects.title}
     </h2>
-    <ul class="space-y-4">
-      {featuredProjects.map((project) => (
-        <li>
-          <ProjectCard project={project} headingLevel="h3" />
-        </li>
-      ))}
-    </ul>
+    <ProjectGrid projects={featuredProjects} headingLevel="h3" />
     <p class="mt-4">
       <a href={projectsHref} class="underline underline-offset-4">
         {text.featuredProjects.allProjects}

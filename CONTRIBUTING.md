@@ -22,6 +22,8 @@ Use [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:
 
 A Post or a Project is a folder in `src/content/` whose name (kebab-case) is its `id`. Schemas are validated at build time. Content used only by the end-to-end tests lives in `tests/fixtures/content/`, with the same layout; `make test` builds the site from it. Credit any third-party visual, tool or library in `src/data/credits.ts`.
 
+A Project card shows up to five tags. Choose them with the optional `listedTags` field of `index.md`, among the `techTags` and `skillTags` of the Project; without it, the card shows the first five `techTags`.
+
 ### Translations
 
 `index.md` holds the English original and every shared field. A Post or a Project also needs its Translation, `index.fr.md`, in the same folder: the French text and only the translated fields.

@@ -1,12 +1,15 @@
 ---
 import { projectTagLabels, type ProjectTag } from "../../data/tags";
+import { projectsText } from "../../i18n/projects-text";
 import { resolveLocale } from "../../i18n/locale";
 import { localizePath } from "../../i18n/page-pairs";
-import { projectsText } from "../../i18n/projects-text";
 import PageLayout from "../../layouts/PageLayout.astro";
 import { getPublishedProjects, projectTagsOf } from "../../lib/projects";
+import { projectTagGroups } from "../../lib/tag-groups";
 import { filterByTag } from "../../lib/tags";
-import ProjectCard from "./ProjectCard.astro";
+import PageHead from "../PageHead.astro";
+import TagFilter from "../TagFilter.astro";
+import ProjectGrid from "./ProjectGrid.astro";
 
 interface Props {
   tag: ProjectTag;
@@ -14,13 +17,14 @@ interface Props {
 
 const { tag } = Astro.props;
 const locale = resolveLocale(Astro);
-const text = projectsText[locale].tagPage;
+const { tagPage: text, filterLabel } = projectsText[locale];
 const title = text.title(projectTagLabels[locale][tag]);
 const projects = filterByTag(
   await getPublishedProjects(locale),
   tag,
   projectTagsOf,
 );
+const tagGroups = await projectTagGroups(locale);
 const tagsHref = await localizePath("/projects/tags/", locale);
 ---
 
@@ -30,17 +34,25 @@ const tagsHref = await localizePath("/projects/tags/", locale);
   title={title}
   description={`${title}.`}
 >
-  <h1 class="mb-6 text-3xl font-bold">{title}</h1>
-  <p class="mb-6">
-    <a href={tagsHref} class="underline">
+  <TagFilter
+    slot="sidebar"
+    label={filterLabel}
+    groups={tagGroups}
+    basePath={tagsHref}
+    currentTag={tag}
+    placement="sidebar"
+  />
+  <PageHead title={title}>
+    <a href={tagsHref} class="text-link mt-4 inline-block font-medium">
       {text.allTags}
     </a>
-  </p>
-  <ul class="space-y-4">
-    {projects.map((project) => (
-      <li>
-        <ProjectCard project={project} />
-      </li>
-    ))}
-  </ul>
+    <TagFilter
+      label={filterLabel}
+      groups={tagGroups}
+      basePath={tagsHref}
+      currentTag={tag}
+      placement="content"
+    />
+  </PageHead>
+  <ProjectGrid projects={projects} />
 </PageLayout>
