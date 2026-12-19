@@ -3,7 +3,9 @@ import type { MarkdownHeading } from "astro";
 import PostCover from "../components/blog/PostCover.astro";
 import PostMeta from "../components/blog/PostMeta.astro";
 import TableOfContents from "../components/blog/TableOfContents.astro";
-import { postTags } from "../data/tags";
+import { postTagLabels } from "../data/tags";
+import { interfaceTextFor } from "../i18n/interface-text";
+import { localizePath } from "../i18n/page-pairs";
 import type { Post } from "../lib/posts";
 import { ogImagePath } from "../lib/og-image";
 import { buildPostNode, resolveSite } from "../lib/seo";
@@ -16,6 +18,13 @@ interface Props {
 
 const { post, headings } = Astro.props;
 const { title, description, tags } = post.data;
+const text = interfaceTextFor(Astro);
+const tagLinks = await Promise.all(
+  tags.map(async (tag) => ({
+    label: postTagLabels[post.locale][tag],
+    href: await localizePath(`/blog/tags/${tag}/`, post.locale),
+  })),
+);
 const nodes = [buildPostNode(post, resolveSite(Astro))];
 ---
 
@@ -23,7 +32,7 @@ const nodes = [buildPostNode(post, resolveSite(Astro))];
   title={title}
   description={description}
   nodes={nodes}
-  image={ogImagePath("blog", post.id)}
+  image={ogImagePath("blog", post)}
   ogType="article"
 >
   <article class="mx-auto max-w-3xl">
@@ -32,14 +41,14 @@ const nodes = [buildPostNode(post, resolveSite(Astro))];
       <div class="mt-2">
         <PostMeta post={post} />
       </div>
-      <ul class="mt-2 flex gap-2 text-sm" aria-label="Tags">
-        {tags.map((tag) => (
+      <ul class="mt-2 flex gap-2 text-sm" aria-label={text.tags.all}>
+        {tagLinks.map(({ label, href }) => (
           <li>
             <a
-              href={`/blog/tags/${tag}/`}
+              href={href}
               class="text-muted underline-offset-4 hover:underline"
             >
-              {postTags[tag]}
+              {label}
             </a>
           </li>
         ))}

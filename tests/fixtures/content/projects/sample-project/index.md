@@ -7,7 +7,7 @@ role: Lead developer
 startedAt: 2023-03
 endedAt: 2024-06
 techTags: [web]
-skillTags: [backend]
+skillTags: [backend, project-management]
 logo:
   image: ./logo.png
   alt: Sample logo

@@ -1,0 +1,15 @@
+---
+import ProjectTagPage from "../../../../components/projects/ProjectTagPage.astro";
+import type { ProjectTag } from "../../../../data/tags";
+import { projectTagPaths } from "../../../../lib/entry-routes";
+
+export const getStaticPaths = () => projectTagPaths("fr");
+
+interface Props {
+  tag: ProjectTag;
+}
+
+const { tag } = Astro.props;
+---
+
+<ProjectTagPage tag={tag} />

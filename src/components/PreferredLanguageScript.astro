@@ -1,0 +1,83 @@
+---
+import { locales } from "../i18n/locale";
+import { ENGLISH_HOME_PATH, localizePath } from "../i18n/page-pairs";
+
+const frenchHomePath =
+  Astro.url.pathname === ENGLISH_HOME_PATH
+    ? await localizePath(ENGLISH_HOME_PATH, "fr")
+    : null;
+---
+
+<script is:inline define:vars={{ locales, frenchHomePath }}>
+  (() => {
+    const storageKey = "language";
+    const root = document.documentElement;
+
+    const readChoice = () => {
+      try {
+        const stored = localStorage.getItem(storageKey);
+        return locales.find((locale) => locale === stored);
+      } catch {
+        return undefined;
+      }
+    };
+
+    const saveChoice = (choice) => {
+      try {
+        localStorage.setItem(storageKey, choice);
+      } catch {
+        return;
+      }
+    };
+
+    const canSaveChoice = () => {
+      const probeKey = `${storageKey}-probe`;
+      try {
+        localStorage.setItem(probeKey, "");
+        localStorage.removeItem(probeKey);
+        return true;
+      } catch {
+        return false;
+      }
+    };
+
+    const readBrowserLanguage = () =>
+      navigator.languages
+        .map((tag) => tag.toLowerCase().split("-")[0])
+        .find((language) => locales.includes(language));
+
+    const applyPreferredLanguage = () => {
+      const preferred = readChoice() ?? readBrowserLanguage();
+      if (preferred) root.dataset.preferredLanguage = preferred;
+      else delete root.dataset.preferredLanguage;
+
+      if (frenchHomePath && preferred === "fr" && canSaveChoice()) {
+        location.replace(frenchHomePath);
+      }
+    };
+
+    applyPreferredLanguage();
+
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) applyPreferredLanguage();
+    });
+
+    const followChoice = (element) => {
+      const choice = element?.dataset.languageChoice;
+      if (!choice) return;
+      saveChoice(choice);
+      if (choice === root.lang) root.dataset.preferredLanguage = choice;
+    };
+
+    document.addEventListener("click", (event) => {
+      followChoice(event.target.closest("[data-language-choice]"));
+    });
+
+    document.addEventListener("auxclick", (event) => {
+      const isMiddleClick = event.button === 1;
+      if (isMiddleClick) {
+        followChoice(event.target.closest("a[data-language-choice]"));
+      }
+    });
+  })();
+</script>

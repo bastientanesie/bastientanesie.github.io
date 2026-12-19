@@ -1,4 +1,5 @@
 import type { Alpine } from "alpinejs";
+import { toSearchText } from "./lib/search-text";
 
 export default (alpine: Alpine): void => {
   alpine.data("tagFilter", () => ({
@@ -6,7 +7,7 @@ export default (alpine: Alpine): void => {
     filterClasses: { invisible: false },
     isMatching(): boolean {
       const tag = this.$el.dataset.tag ?? "";
-      return tag.includes(this.query.trim().toLowerCase());
+      return tag.includes(toSearchText(this.query.trim()));
     },
   }));
 };

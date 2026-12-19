@@ -1,8 +1,10 @@
 ---
 import "../styles/global.css";
+import PreferredLanguageScript from "../components/PreferredLanguageScript.astro";
 import Seo from "../components/Seo.astro";
 import ThemeScript from "../components/ThemeScript.astro";
 import { themeColors } from "../data/site";
+import { resolveLocale } from "../i18n/locale";
 import type { SeoProps } from "../lib/seo";
 
 type Props = SeoProps;
@@ -11,7 +13,7 @@ const seo = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={resolveLocale(Astro)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -32,6 +34,7 @@ const seo = Astro.props;
       data-scheme="dark"
     />
     <ThemeScript />
+    <PreferredLanguageScript />
   </head>
   <body class="min-h-screen bg-surface text-content antialiased">
     <slot />

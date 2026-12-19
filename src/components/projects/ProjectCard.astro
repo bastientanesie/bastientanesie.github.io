@@ -18,7 +18,7 @@ const { title, description } = project.data;
   </div>
   <div>
     <Heading class="text-xl font-semibold">
-      <a href={`/projects/${project.id}/`} class="after:absolute after:inset-0">
+      <a href={project.path} class="after:absolute after:inset-0">
         {title}
       </a>
     </Heading>

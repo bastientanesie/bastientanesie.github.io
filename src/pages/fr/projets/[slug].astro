@@ -1,0 +1,15 @@
+---
+import ProjectPage from "../../../components/projects/ProjectPage.astro";
+import { projectPaths } from "../../../lib/entry-routes";
+import type { Project } from "../../../lib/projects";
+
+export const getStaticPaths = () => projectPaths("fr");
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<ProjectPage project={project} />

@@ -1,4 +1,5 @@
 ---
+import { interfaceText } from "../../i18n/interface-text";
 import type { Project } from "../../lib/projects";
 import { formatYearMonth } from "../../lib/year-month";
 
@@ -6,17 +7,19 @@ interface Props {
   project: Project;
 }
 
-const { role, client, employer, startedAt, endedAt } = Astro.props.project.data;
+const { data, locale } = Astro.props.project;
+const { role, client, employer, startedAt, endedAt } = data;
+const text = interfaceText[locale].project;
 const clientLabel = employer ? `${client} (via ${employer})` : client;
 ---
 
 <p class="text-muted text-sm">
   {`${role} · ${clientLabel} · `}
-  <time datetime={startedAt}>{formatYearMonth(startedAt)}</time>
+  <time datetime={startedAt}>{formatYearMonth(startedAt, locale)}</time>
   {" – "}
   {endedAt ? (
-    <time datetime={endedAt}>{formatYearMonth(endedAt)}</time>
+    <time datetime={endedAt}>{formatYearMonth(endedAt, locale)}</time>
   ) : (
-    "present"
+    text.ongoing
   )}
 </p>

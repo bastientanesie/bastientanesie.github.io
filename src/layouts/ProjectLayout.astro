@@ -1,7 +1,9 @@
 ---
 import ProjectLogo from "../components/projects/ProjectLogo.astro";
 import ProjectMeta from "../components/projects/ProjectMeta.astro";
-import { projectSkillTags, projectTechTags } from "../data/tags";
+import { projectTagLabels, type ProjectTag } from "../data/tags";
+import { interfaceTextFor } from "../i18n/interface-text";
+import { localizePath } from "../i18n/page-pairs";
 import type { Project } from "../lib/projects";
 import { ogImagePath } from "../lib/og-image";
 import { buildProjectNode, resolveSite } from "../lib/seo";
@@ -13,9 +15,17 @@ interface Props {
 
 const { project } = Astro.props;
 const { title, description, techTags, skillTags } = project.data;
+const text = interfaceTextFor(Astro);
+const linkTags = (tags: ProjectTag[]) =>
+  Promise.all(
+    tags.map(async (tag) => ({
+      label: projectTagLabels[project.locale][tag],
+      href: await localizePath(`/projects/tags/${tag}/`, project.locale),
+    })),
+  );
 const tagGroups = [
-  { name: "Tech tags", tags: techTags, labels: projectTechTags },
-  { name: "Skill tags", tags: skillTags, labels: projectSkillTags },
+  { name: text.tags.tech, links: await linkTags(techTags) },
+  { name: text.tags.skill, links: await linkTags(skillTags) },
 ];
 const nodes = [buildProjectNode(project, resolveSite(Astro))];
 ---
@@ -24,7 +34,7 @@ const nodes = [buildProjectNode(project, resolveSite(Astro))];
   title={title}
   description={description}
   nodes={nodes}
-  image={ogImagePath("projects", project.id)}
+  image={ogImagePath("projects", project)}
 >
   <article class="mx-auto max-w-3xl">
     <header class="mb-6 flex items-center gap-4">
@@ -34,15 +44,15 @@ const nodes = [buildProjectNode(project, resolveSite(Astro))];
         <div class="mt-2">
           <ProjectMeta project={project} />
         </div>
-        {tagGroups.map(({ name, tags, labels }) => (
+        {tagGroups.map(({ name, links }) => (
           <ul class="mt-2 flex flex-wrap gap-2 text-sm" aria-label={name}>
-            {tags.map((tag) => (
+            {links.map(({ label, href }) => (
               <li>
                 <a
-                  href={`/projects/tags/${tag}/`}
+                  href={href}
                   class="text-muted underline-offset-4 hover:underline"
                 >
-                  {labels[tag as keyof typeof labels]}
+                  {label}
                 </a>
               </li>
             ))}

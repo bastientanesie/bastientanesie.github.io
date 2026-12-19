@@ -1,27 +1,5 @@
 ---
-import ProjectCard from "../../components/projects/ProjectCard.astro";
-import PageLayout from "../../layouts/PageLayout.astro";
-import { getPublishedProjects } from "../../lib/projects";
-
-const projects = await getPublishedProjects();
+import ProjectsPage from "../../components/projects/ProjectsPage.astro";
 ---
 
-<PageLayout
-  pageType="CollectionPage"
-  title="Projects"
-  description="Web projects by Bastien Tanésie: real-time apps, collaborative platforms and legacy platform maintenance."
->
-  <h1 class="mb-6 text-3xl font-bold">Projects</h1>
-  <p class="mb-6">
-    <a href="/projects/tags/" class="underline">
-      Browse by tag
-    </a>
-  </p>
-  <ul class="space-y-4">
-    {projects.map((project) => (
-      <li>
-        <ProjectCard project={project} />
-      </li>
-    ))}
-  </ul>
-</PageLayout>
+<ProjectsPage />

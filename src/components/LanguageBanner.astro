@@ -1,0 +1,42 @@
+---
+import { interfaceText } from "../i18n/interface-text";
+import { locales, resolveLocale } from "../i18n/locale";
+import { ENGLISH_HOME_PATH, findPagePair } from "../i18n/page-pairs";
+
+const currentPath = Astro.url.pathname;
+const currentLocale = resolveLocale(Astro);
+const pair =
+  currentPath === ENGLISH_HOME_PATH
+    ? undefined
+    : await findPagePair(currentPath);
+const otherLocale = locales.find((locale) => locale !== currentLocale);
+---
+
+{pair && otherLocale && (
+  <aside
+    lang={otherLocale}
+    aria-label={interfaceText[otherLocale].language}
+    data-print-hidden
+    class="language-banner border-b border-border bg-surface-raised text-sm"
+  >
+    <div class="page-container flex items-center justify-between gap-4 py-2">
+      <p>
+        {interfaceText[otherLocale].languageBanner.message}{" "}
+        <a
+          href={pair[otherLocale]}
+          hreflang={otherLocale}
+          class="inline-block py-1 underline underline-offset-4"
+        >
+          {interfaceText[otherLocale].languageBanner.link}
+        </a>
+      </p>
+      <button
+        type="button"
+        data-language-choice={currentLocale}
+        class="shrink-0 cursor-pointer rounded-md border border-border px-2 py-1"
+      >
+        {interfaceText[otherLocale].languageBanner.close}
+      </button>
+    </div>
+  </aside>
+)}

@@ -1,4 +1,10 @@
 import { defineHastPlugin } from "satteri";
+import { interfaceText } from "../i18n/interface-text";
+import type { Locale } from "../i18n/locale";
+
+function localeOfFile(file: URL | undefined): Locale {
+  return file?.pathname.endsWith(".fr.md") ? "fr" : "en";
+}
 
 export const headingAnchors = defineHastPlugin({
   name: "heading-anchors",
@@ -13,7 +19,8 @@ export const headingAnchors = defineHastPlugin({
         properties: {
           href: `#${id}`,
           className: ["heading-anchor"],
-          ariaLabel: "Link to this section",
+          ariaLabel:
+            interfaceText[localeOfFile(ctx.fileURL)].post.headingAnchor,
         },
         children: [{ type: "text", value: "#" }],
       });

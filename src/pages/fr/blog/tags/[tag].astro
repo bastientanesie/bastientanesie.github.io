@@ -1,0 +1,15 @@
+---
+import PostTagPage from "../../../../components/blog/PostTagPage.astro";
+import type { PostTag } from "../../../../data/tags";
+import { postTagPaths } from "../../../../lib/entry-routes";
+
+export const getStaticPaths = () => postTagPaths("fr");
+
+interface Props {
+  tag: PostTag;
+}
+
+const { tag } = Astro.props;
+---
+
+<PostTagPage tag={tag} />

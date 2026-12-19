@@ -1,15 +1,22 @@
 ---
 import { getImage } from "astro:assets";
-import defaultOgImage from "../assets/og-default.png";
+import englishOgImage from "../assets/og-default.png";
+import frenchOgImage from "../assets/og-default-fr.png";
+import { blogText } from "../i18n/blog-text";
+import { resolveLocale } from "../i18n/locale";
+import { findPagePair } from "../i18n/page-pairs";
 import {
+  alternateVersions,
   buildJsonLdGraph,
   documentTitle,
+  ogLocales,
   resolveSite,
   serializeJsonLd,
   SITE_NAME,
   type SeoProps,
 } from "../lib/seo";
 import { OG_HEIGHT, OG_WIDTH } from "../lib/og-image";
+import { rssFeedPaths } from "../lib/rss-feed";
 
 type Props = SeoProps;
 
@@ -23,15 +30,21 @@ const {
   ogType = "website",
 } = Astro.props;
 
+const defaultOgImages = { en: englishOgImage, fr: frenchOgImage };
 const site = resolveSite(Astro);
+const locale = resolveLocale(Astro);
+const pagePair = noindex ? undefined : await findPagePair(Astro.url.pathname);
+const alternates = pagePair ? alternateVersions(pagePair, site) : [];
 const canonical = new URL(Astro.url.pathname, site);
 const imagePath =
-  image ?? (await getImage({ src: defaultOgImage, format: "png" })).src;
+  image ??
+  (await getImage({ src: defaultOgImages[locale], format: "png" })).src;
 const imageUrl = new URL(imagePath, site).href;
 const graph = noindex
   ? undefined
   : serializeJsonLd(
       buildJsonLdGraph({
+        locale,
         site,
         url: canonical,
         title,
@@ -46,10 +59,13 @@ const graph = noindex
 <meta name="description" content={description} />
 {noindex && <meta name="robots" content="noindex" />}
 {!noindex && <link rel="canonical" href={canonical.href} />}
+{alternates.map(({ hreflang, href }) => (
+  <link rel="alternate" hreflang={hreflang} href={href} />
+))}
 <meta property="og:site_name" content={SITE_NAME} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:locale" content="en_US" />
+<meta property="og:locale" content={ogLocales[locale]} />
 <meta property="og:type" content={ogType} />
 <meta property="og:image" content={imageUrl} />
 <meta property="og:image:width" content={String(OG_WIDTH)} />
@@ -63,8 +79,8 @@ const graph = noindex
 <link
   rel="alternate"
   type="application/rss+xml"
-  title={`${SITE_NAME} — Blog`}
-  href="/rss.xml"
+  title={blogText[locale].feed.title}
+  href={rssFeedPaths[locale]}
 />
 {graph && (
   <script is:inline type="application/ld+json" set:html={graph}></script>

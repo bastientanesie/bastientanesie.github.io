@@ -1,9 +1,9 @@
-const draftPages = [{ label: "About", href: "/about/" }] as const;
+const draftPages = [{ key: "about", href: "/about/" }] as const;
 
 export const navigation = [
-  { label: "Home", href: "/" },
+  { key: "home", href: "/" },
   ...(import.meta.env.DEV ? draftPages : []),
-  { label: "How I work", href: "/how-i-work/" },
-  { label: "Projects", href: "/projects/" },
-  { label: "Blog", href: "/blog/" },
-];
+  { key: "howIWork", href: "/how-i-work/" },
+  { key: "projects", href: "/projects/" },
+  { key: "blog", href: "/blog/" },
+] as const;

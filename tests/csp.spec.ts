@@ -19,6 +19,16 @@ test.describe("content security policy", () => {
   }) => {
     const paths = await readSitemapPaths(request);
     expect(paths.length).toBeGreaterThan(10);
+    expect(paths).toContain("/fr/");
+    expect(paths).toContain("/fr/mentions-legales/");
+    expect(paths).toContain("/fr/blog/bonjour-le-monde/");
+    expect(paths).toContain("/fr/projets/exemple-de-projet/");
+    expect(paths).toContain("/fr/blog/tags/");
+    expect(paths).toContain("/fr/blog/tags/web/");
+    expect(paths).toContain("/fr/projets/tags/");
+    expect(paths).toContain("/fr/projets/tags/web/");
+    expect(paths).toContain("/fr/credits/");
+    expect(paths).toContain("/fr/ma-facon-de-travailler/");
 
     const violations: string[] = [];
     page.on("console", (message) => {

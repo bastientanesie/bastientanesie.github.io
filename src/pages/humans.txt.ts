@@ -11,7 +11,7 @@ Author: ${SITE_NAME}
 ${contacts}
 
 /* SITE */
-Language: English
+Language: English, French
 Standards: HTML5, CSS3
 Components: Astro, Tailwind CSS, Alpine.js
 `;

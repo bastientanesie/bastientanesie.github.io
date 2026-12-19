@@ -30,6 +30,20 @@ const posts = defineCollection({
     }),
 });
 
+const postTranslations = defineCollection({
+  loader: glob({
+    pattern: "*/index.fr.md",
+    base: `${contentDir}/posts`,
+    generateId: ({ entry }) => folderIdFromEntry("Post", entry),
+  }),
+  schema: z.strictObject({
+    title: z.string().min(1),
+    description: z.string().min(1),
+    slug: z.string(),
+    cover: z.strictObject({ alt: z.string().min(1) }).optional(),
+  }),
+});
+
 const YEAR_MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
 
 const projects = defineCollection({
@@ -60,4 +74,24 @@ const projects = defineCollection({
       }),
 });
 
-export const collections = { posts, projects };
+const projectTranslations = defineCollection({
+  loader: glob({
+    pattern: "*/index.fr.md",
+    base: `${contentDir}/projects`,
+    generateId: ({ entry }) => folderIdFromEntry("Project", entry),
+  }),
+  schema: z.strictObject({
+    title: z.string().min(1),
+    description: z.string().min(1),
+    slug: z.string(),
+    role: z.string().min(1),
+    logo: z.strictObject({ alt: z.string().min(1) }),
+  }),
+});
+
+export const collections = {
+  posts,
+  postTranslations,
+  projects,
+  projectTranslations,
+};
