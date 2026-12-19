@@ -128,6 +128,7 @@ test.describe("page metadata", () => {
 test.describe("language versions", () => {
   const site = "https://bastien.tanesie.fr";
   const pagePairs = [
+    { en: "/", fr: "/fr/" },
     { en: "/legal/", fr: "/fr/mentions-legales/" },
     { en: "/credits/", fr: "/fr/credits/" },
     { en: "/how-i-work/", fr: "/fr/ma-facon-de-travailler/" },

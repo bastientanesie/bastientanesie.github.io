@@ -222,16 +222,32 @@ test("the first supported browser language wins", async ({ page }) => {
   await expect(banner(page)).toBeVisible();
 });
 
-test.describe("French-speaking visitor", () => {
-  test.use({ locale: "fr-FR" });
+for (const locale of ["fr-FR", "en-US", "de-DE"]) {
+  test.describe(`${locale} visitor`, () => {
+    test.use({ locale });
 
-  for (const path of ["/", "/404.html"]) {
-    test(`gets no banner on ${path}`, async ({ page }) => {
-      await page.goto(path);
+    for (const path of ["/", "/404.html"]) {
+      test(`gets no banner on ${path}`, async ({ page }) => {
+        await page.goto(path);
 
-      await expect(banner(page)).toHaveCount(0);
-    });
-  }
+        await expect(banner(page)).toHaveCount(0);
+      });
+    }
+  });
+}
+
+test.describe("English-speaking visitor on the French home page", () => {
+  test.use({ locale: "en-GB" });
+
+  test("is offered the English one and is not redirected", async ({ page }) => {
+    await page.goto("/fr/");
+
+    await expect(banner(page)).toBeVisible();
+    await expect(page).toHaveURL("/fr/");
+    await banner(page).getByRole("link", { name: "Read in English" }).click();
+
+    await expect(page).toHaveURL("/");
+  });
 });
 
 test.describe("without JavaScript", () => {

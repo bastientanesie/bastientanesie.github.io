@@ -19,6 +19,7 @@ test.describe("content security policy", () => {
   }) => {
     const paths = await readSitemapPaths(request);
     expect(paths.length).toBeGreaterThan(10);
+    expect(paths).toContain("/fr/");
     expect(paths).toContain("/fr/mentions-legales/");
     expect(paths).toContain("/fr/blog/bonjour-le-monde/");
     expect(paths).toContain("/fr/projets/exemple-de-projet/");

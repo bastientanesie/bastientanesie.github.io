@@ -1,0 +1,146 @@
+---
+import { Picture } from "astro:assets";
+import avatar from "../assets/bastien.png";
+import ProjectCard from "./projects/ProjectCard.astro";
+import { homeText } from "../i18n/home-text";
+import { resolveLocale } from "../i18n/locale";
+import { localizePath } from "../i18n/page-pairs";
+import PageLayout from "../layouts/PageLayout.astro";
+import { getPublishedProjects } from "../lib/projects";
+import { linkedInProfile } from "../data/site";
+
+const locale = resolveLocale(Astro);
+const text = homeText[locale];
+const projectsHref = await localizePath("/projects/", locale);
+const featuredProjects = (await getPublishedProjects(locale)).filter(
+  ({ data }) => data.isFeatured,
+);
+
+const faqNode = {
+  "@type": "FAQPage",
+  mainEntity: text.faq.items.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+---
+
+<PageLayout
+  pageType="ProfilePage"
+  title={text.title}
+  description={text.description}
+  nodes={[faqNode]}
+>
+  <section
+    aria-labelledby="hero"
+    class="flex flex-col-reverse gap-8 md:flex-row md:items-center md:justify-between"
+  >
+    <div>
+      <p class="text-muted">Bastien Tanésie</p>
+      <h1 id="hero" class="mt-2 text-4xl font-bold">
+        {text.hero.title}
+      </h1>
+      <p class="mt-4 max-w-prose text-lg">{text.hero.text}</p>
+      <p class="mt-6 flex flex-wrap gap-4">
+        <a
+          href={linkedInProfile.href}
+          class="rounded-md border border-border bg-surface-raised px-4 py-2 font-semibold underline underline-offset-4"
+        >
+          {text.getInTouch}
+        </a>
+        <a href={projectsHref} class="px-4 py-2 underline underline-offset-4">
+          {text.hero.seeProjects}
+        </a>
+      </p>
+    </div>
+    <Picture
+      src={avatar}
+      alt={text.hero.portraitAlt}
+      widths={[96, 192, 384, 576]}
+      sizes="(min-width: 768px) 192px, 96px"
+      formats={["avif", "webp"]}
+      loading="eager"
+      pictureAttributes={{ class: "shrink-0" }}
+      class="size-24 rounded-full object-cover md:size-48"
+    />
+  </section>
+
+  <section class="mt-12" aria-labelledby="key-figures">
+    <h2 id="key-figures" class="sr-only">
+      {text.keyFigures.title}
+    </h2>
+    <dl class="grid grid-cols-1 gap-4 xs:grid-cols-2 md:grid-cols-4">
+      {text.keyFigures.items.map(({ value, label }) => (
+        <div class="rounded-md border border-border p-4">
+          <dt class="text-2xl font-bold">{value}</dt>
+          <dd class="mt-1 text-muted">{label}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="mt-12" aria-labelledby="strengths">
+    <h2 id="strengths" class="mb-4 text-2xl font-semibold">
+      {text.strengths.title}
+    </h2>
+    <ul class="grid gap-4 md:grid-cols-2">
+      {text.strengths.items.map((strength) => (
+        <li class="rounded-md border border-border p-4">
+          <h3 class="text-xl font-semibold">{strength.title}</h3>
+          <p class="mt-2">{strength.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="mt-12" aria-labelledby="featured-projects">
+    <h2 id="featured-projects" class="mb-4 text-2xl font-semibold">
+      {text.featuredProjects.title}
+    </h2>
+    <ul class="space-y-4">
+      {featuredProjects.map((project) => (
+        <li>
+          <ProjectCard project={project} headingLevel="h3" />
+        </li>
+      ))}
+    </ul>
+    <p class="mt-4">
+      <a href={projectsHref} class="underline underline-offset-4">
+        {text.featuredProjects.allProjects}
+      </a>
+    </p>
+  </section>
+
+  <section class="mt-12" aria-labelledby="faq">
+    <h2 id="faq" class="mb-4 text-2xl font-semibold">
+      {text.faq.title}
+    </h2>
+    <div class="space-y-2">
+      {text.faq.items.map(({ question, answer }) => (
+        <details class="rounded-md border border-border p-4">
+          <summary class="cursor-pointer font-semibold">{question}</summary>
+          <p class="mt-2">{answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section
+    class="mt-12 rounded-md border border-border p-6"
+    aria-labelledby="contact"
+  >
+    <h2 id="contact" class="text-2xl font-semibold">
+      {text.contact.title}
+    </h2>
+    <p class="mt-2 max-w-prose">{text.contact.text}</p>
+    <p class="mt-4">
+      <a
+        href={linkedInProfile.href}
+        class="font-semibold underline underline-offset-4"
+      >
+        {text.getInTouch}
+      </a>
+    </p>
+  </section>
+</PageLayout>

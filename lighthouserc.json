@@ -6,6 +6,7 @@
       "startServerReadyPattern": "4321",
       "url": [
         "http://localhost:4321/",
+        "http://localhost:4321/fr/",
         "http://localhost:4321/blog/why-i-still-choose-laravel-for-every-new-project-in-2026/",
         "http://localhost:4321/fr/blog/pourquoi-je-choisis-toujours-laravel-en-2026/",
         "http://localhost:4321/projects/fnau-collaborative-platform/",
