@@ -22,4 +22,4 @@ export const licenses = [
   },
 ] as const;
 
-export const themeColors = { light: "#ffffff", dark: "#0f1115" } as const;
+export const themeColors = { light: "#fcfcf9", dark: "#0d0e08" } as const;

@@ -49,7 +49,7 @@ test.describe("theme", () => {
 
     await expect(page.locator("body")).toHaveCSS(
       "background-color",
-      "rgb(15, 17, 21)",
+      "rgb(13, 14, 8)",
     );
   });
 
@@ -65,7 +65,7 @@ test.describe("theme", () => {
 
     await expect(page.locator("body")).toHaveCSS(
       "background-color",
-      "rgb(15, 17, 21)",
+      "rgb(13, 14, 8)",
     );
     await expect(page.getByRole("group", { name: "Theme" })).toBeHidden();
     await context.close();
@@ -82,7 +82,7 @@ test.describe("theme", () => {
     for (const scheme of ["light", "dark"]) {
       await expect(page.locator(`meta[data-scheme=${scheme}]`)).toHaveAttribute(
         "content",
-        "#0f1115",
+        "#0d0e08",
       );
     }
 
@@ -94,7 +94,7 @@ test.describe("theme", () => {
     await expect(page.locator("html")).not.toHaveAttribute("data-theme");
     await expect(page.locator("meta[data-scheme=light]")).toHaveAttribute(
       "content",
-      "#ffffff",
+      "#fcfcf9",
     );
   });
 });
@@ -169,7 +169,7 @@ test.describe("layout", () => {
       await page.goto("/");
 
       const containers = page.locator(".page-container");
-      await expect(containers).toHaveCount(4);
+      await expect(containers).toHaveCount(3);
       for (const container of await containers.all()) {
         const box = await container.boundingBox();
         expect(box?.width).toBeLessThanOrEqual(2560);
