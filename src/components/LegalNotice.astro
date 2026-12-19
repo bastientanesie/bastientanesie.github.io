@@ -1,44 +1,41 @@
 ---
 import { legalText } from "../i18n/legal-text";
 import { resolveLocale } from "../i18n/locale";
-import PageLayout from "../layouts/PageLayout.astro";
+import GuideLayout from "../layouts/GuideLayout.astro";
+import Section from "./Section.astro";
 
 const text = legalText[resolveLocale(Astro)];
+const sections = {
+  "legal-publisher": text.publisher.title,
+  "legal-host": text.hosting.title,
+  "legal-tracking": text.tracking.title,
+  "legal-logs": text.logs.title,
+};
 ---
 
-<PageLayout title={text.title} description={text.description}>
-  <h1 class="text-3xl font-bold">{text.title}</h1>
-  <section class="mt-8" aria-labelledby="legal-publisher">
-    <h2 id="legal-publisher" class="text-xl font-semibold">
-      {text.publisher.title}
-    </h2>
-    <p class="mt-3">{text.publisher.text}</p>
-  </section>
-  <section class="mt-8" aria-labelledby="legal-host">
-    <h2 id="legal-host" class="text-xl font-semibold">
-      {text.hosting.title}
-    </h2>
-    <p class="mt-3">{text.hosting.text}</p>
-  </section>
-  <section class="mt-8" aria-labelledby="legal-tracking">
-    <h2 id="legal-tracking" class="text-xl font-semibold">
-      {text.tracking.title}
-    </h2>
-    <p class="mt-3">{text.tracking.text}</p>
-  </section>
-  <section class="mt-8" aria-labelledby="legal-logs">
-    <h2 id="legal-logs" class="text-xl font-semibold">
-      {text.logs.title}
-    </h2>
-    <p class="mt-3">
+<GuideLayout
+  title={text.title}
+  description={text.description}
+  sections={sections}
+>
+  <Section id="legal-publisher" title={text.publisher.title}>
+    <p>{text.publisher.text}</p>
+  </Section>
+  <Section id="legal-host" title={text.hosting.title}>
+    <p>{text.hosting.text}</p>
+  </Section>
+  <Section id="legal-tracking" title={text.tracking.title}>
+    <p>{text.tracking.text}</p>
+  </Section>
+  <Section id="legal-logs" title={text.logs.title}>
+    <p>
       {text.logs.text}
       <a
         href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
         rel="noopener"
-        class="underline underline-offset-4"
         set:text={text.logs.privacyStatement}
       />
       .
     </p>
-  </section>
-</PageLayout>
+  </Section>
+</GuideLayout>

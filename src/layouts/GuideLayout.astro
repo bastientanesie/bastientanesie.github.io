@@ -1,0 +1,27 @@
+---
+import PageHead from "../components/PageHead.astro";
+import TableOfContents from "../components/TableOfContents.astro";
+import type { SeoProps } from "../lib/seo";
+import PageLayout from "./PageLayout.astro";
+
+interface Props extends SeoProps {
+  lead?: string;
+  sections: Record<string, string>;
+}
+
+const { lead, sections, ...seo } = Astro.props;
+const headings = Object.entries(sections).map(([slug, text]) => ({
+  depth: 2,
+  slug,
+  text,
+}));
+---
+
+<PageLayout {...seo}>
+  <TableOfContents slot="sidebar" headings={headings} placement="sidebar" />
+  <PageHead title={seo.title} lead={lead} />
+  <TableOfContents headings={headings} placement="content" />
+  <div class="prose-content">
+    <slot />
+  </div>
+</PageLayout>

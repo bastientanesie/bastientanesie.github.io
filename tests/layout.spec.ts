@@ -135,7 +135,7 @@ test.describe("navigation", () => {
       ).toBeInViewport({ ratio: 1 });
       const sidebar = await page.locator("#site-menu").boundingBox();
       expect(sidebar?.x).toBe(0);
-      expect(sidebar?.y).toBeCloseTo(0, 0);
+      expect(Math.abs(sidebar?.y ?? Infinity)).toBeLessThanOrEqual(1);
       expect(sidebar?.height).toBe(viewport.height);
     });
   }

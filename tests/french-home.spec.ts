@@ -27,7 +27,7 @@ test.describe("French home page", () => {
     ).toHaveText(["15 ans", "Plus de 20 projets", "9 projets", "4 casquettes"]);
     await expect(
       page.getByRole("link", { name: "Me contacter sur LinkedIn" }),
-    ).toHaveCount(3);
+    ).toHaveCount(2);
   });
 
   test("links to the French projects and Featured projects", async ({
@@ -40,12 +40,9 @@ test.describe("French home page", () => {
     await expect(
       featured.getByRole("link", { name: "Exemple de projet" }),
     ).toHaveAttribute("href", "/fr/projets/exemple-de-projet/");
-    for (const name of ["Voir mes projets", "Tous les projets"]) {
-      await expect(page.getByRole("link", { name })).toHaveAttribute(
-        "href",
-        "/fr/projets/",
-      );
-    }
+    await expect(
+      featured.getByRole("link", { name: "Tous les projets" }),
+    ).toHaveAttribute("href", "/fr/projets/");
   });
 
   test("describes its questions in French in the FAQPage node", async ({

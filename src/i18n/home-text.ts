@@ -4,11 +4,9 @@ const en = {
   title: "Bastien Tanésie — Laravel & Vue.js Lead Developer",
   description:
     "Laravel and Vue.js Lead Developer with 15 years of PHP experience. Open to permanent roles: full remote in Europe or hybrid around Rouen, France.",
-  getInTouch: "Get in touch on LinkedIn",
   hero: {
     title: "Laravel & Vue.js Lead Developer",
     text: "I build and lead the development of web products end to end, from Laravel backends to Vue.js interfaces. 15 years of PHP, and open to a permanent role: full remote in Europe, or hybrid around Rouen, France.",
-    seeProjects: "See my projects",
     portraitAlt: "Illustrated portrait of Bastien Tanésie",
   },
   keyFigures: {
@@ -93,11 +91,9 @@ const fr: HomeText = {
   title: "Bastien Tanésie — Lead Developer Laravel & Vue.js",
   description:
     "Lead Developer Laravel et Vue.js, 15 ans d’expérience en PHP. Ouvert à un CDI\u00a0: télétravail complet en Europe ou hybride autour de Rouen, en France.",
-  getInTouch: "Me contacter sur LinkedIn",
   hero: {
     title: "Lead Developer Laravel & Vue.js",
     text: "Je réalise des produits web et j’en pilote le développement de bout en bout, des backends Laravel aux interfaces Vue.js. 15 ans de PHP, et ouvert à un CDI\u00a0: télétravail complet en Europe, ou hybride autour de Rouen, en France.",
-    seeProjects: "Voir mes projets",
     portraitAlt: "Portrait illustré de Bastien Tanésie",
   },
   keyFigures: {

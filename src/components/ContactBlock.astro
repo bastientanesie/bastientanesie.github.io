@@ -1,0 +1,17 @@
+---
+import ContactLink from "./ContactLink.astro";
+
+interface Props {
+  title: string;
+}
+---
+
+<section class="panel mt-14 rounded-card p-6 md:p-9" aria-labelledby="contact">
+  <h2 id="contact" class="section-title">
+    {Astro.props.title}
+  </h2>
+  <p class="mb-5 mt-2 max-w-[60ch] text-muted">
+    <slot />
+  </p>
+  <ContactLink />
+</section>

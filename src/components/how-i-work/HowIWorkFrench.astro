@@ -1,6 +1,19 @@
 ---
-import PageLayout from "../../layouts/PageLayout.astro";
-import { linkedInProfile } from "../../data/site";
+import ContactBlock from "../ContactBlock.astro";
+import Section from "../Section.astro";
+import GuideLayout from "../../layouts/GuideLayout.astro";
+
+const sections = {
+  tldr: "En bref",
+  scoping: "Comment je cadre un projet",
+  architecture: "Mon architecture par défaut",
+  tests: "Tests et qualité",
+  devops: "Outils et DevOps",
+  ai: "Ma pratique de l’IA et de la programmation agentique",
+  team: "Comment je travaille en équipe",
+  tradeoffs: "Les compromis que j’assume",
+  contact: "Envie d’en discuter\u00a0?",
+};
 
 const tldr = [
   "15 ans de développement full-stack, expert Laravel/PHP et Vue.js\u00a0: cadrage adapté au contexte, démos et environnement testable à chaque sprint",
@@ -12,52 +25,45 @@ const tldr = [
 ];
 ---
 
-<PageLayout
+<GuideLayout
   title="Ma façon de travailler"
   description="Comment Bastien Tanésie aborde les projets logiciels."
+  lead={
+    "Quinze ans à livrer des applications web m’ont appris une chose\u00a0: l’architecture qui compte, c’est celle que l’on peut encore comprendre et faire évoluer trois ans plus tard, sans tout réécrire. Voici comment j’y parviens."
+  }
+  sections={sections}
 >
-  <h1 class="text-3xl font-bold">Ma façon de travailler</h1>
-  <p class="mt-4 max-w-prose text-lg">
-    Quinze ans à livrer des applications web m’ont appris une chose&nbsp;:
-    l’architecture qui compte, c’est celle que l’on peut encore comprendre et
-    faire évoluer trois ans plus tard, sans tout réécrire. Voici comment j’y
-    parviens.
-  </p>
-
-  <section class="mt-8" aria-labelledby="tldr">
-    <h2 id="tldr" class="text-xl font-semibold">
-      En bref
+  <section class="card p-6" aria-labelledby="tldr">
+    <h2 id="tldr" class="section-title mb-3">
+      {sections.tldr}
     </h2>
-    <ul class="mt-3 list-disc space-y-2 pl-5">
+    <ul>
       {tldr.map((item) => (
         <li>{item}</li>
       ))}
     </ul>
   </section>
 
-  <section class="mt-12" aria-labelledby="scoping">
-    <h2 id="scoping" class="text-2xl font-semibold">
-      Comment je cadre un projet
-    </h2>
-    <p class="mt-4 border-l-4 border-border pl-4 font-semibold">
+  <Section id="scoping" title={sections.scoping}>
+    <p class="text-lg/normal font-semibold text-pretty">
       Un cadrage adapté au contexte (spécifications détaillées ou itérations
       rapides selon le projet), des démos régulières et un environnement
       testable accessible à chaque sprint, avec un périmètre qui évolue selon
       les retours réels des utilisateurs.
     </p>
-    <p class="mt-4">
+    <p>
       Le niveau de cadrage en amont dépend du contexte&nbsp;: un marché public
       exige des spécifications détaillées à l’avance, alors qu’un projet en
       petite équipe gagne à être cadré légèrement et à itérer vite. Ce qui ne
       change pas, c’est la suite.
     </p>
-    <p class="mt-4">
+    <p>
       Je travaille en sprints, avec des démos régulières, mais une démo seule ne
       suffit pas. À chaque sprint, je mets à jour un environnement de test
       accessible au client, pour qu’il puisse essayer lui-même les nouvelles
       fonctionnalités plutôt que de simplement les regarder.
     </p>
-    <p class="mt-4">
+    <p>
       C’est en testant, pas en regardant une démo, que les clients et les
       utilisateurs se font un véritable avis sur ce qui fonctionne. Et c’est
       souvent à ce moment-là que le périmètre bouge&nbsp;: non pas parce que la
@@ -65,18 +71,15 @@ const tldr = [
       tous les cas d’usage réels avant de les avoir sous les yeux. Mieux vaut le
       découvrir au sprint&nbsp;3 qu’à la livraison finale.
     </p>
-  </section>
+  </Section>
 
-  <section class="mt-12" aria-labelledby="architecture">
-    <h2 id="architecture" class="text-2xl font-semibold">
-      Mon architecture par défaut
-    </h2>
-    <p class="mt-4 border-l-4 border-border pl-4 font-semibold">
+  <Section id="architecture" title={sections.architecture}>
+    <p class="text-lg/normal font-semibold text-pretty">
       Des contrôleurs légers, des modèles légers, une logique métier encapsulée
       dans des classes Action à responsabilité unique&nbsp;: une architecture
       conçue pour rester simple et maintenable, sans couches inutiles.
     </p>
-    <pre class="mt-4 overflow-x-auto rounded-md border border-border p-4"><code>{`app/
+    <pre class="card overflow-x-auto p-4 text-small" tabindex="0"><code>{`app/
   Actions/          # une classe = une action métier, avec sa validation
   Http/
     Controllers/    # légers, orchestration uniquement
@@ -85,7 +88,7 @@ const tldr = [
   Models/            # légers, sans logique métier
   Policies/          # contrôle d’accès, appliqué scrupuleusement
   Services/          # appels à des API tierces, flux complexes`}</code></pre>
-    <p class="mt-4">
+    <p>
       Les Actions sont au cœur de l’architecture&nbsp;: chaque classe encapsule
       une action métier avec sa logique et sa validation, et des points d’entrée
       adaptés au contexte, par exemple <code>fromRequest()</code> pour un appel
@@ -93,30 +96,27 @@ const tldr = [
       et les modèles restent volontairement légers&nbsp;: leur rôle est
       d’orchestrer, pas de porter la logique.
     </p>
-    <p class="mt-4">
+    <p>
       Les Policies gèrent le contrôle d’accès et sont appliquées
       systématiquement, sans exception. Les Services encapsulent les appels à
       des API tierces ou les flux plus complexes. Les Jobs appellent les Actions
       pour améliorer les temps de réponse et garantir la résilience et
       l’intégrité des données lors des traitements asynchrones.
     </p>
-    <p class="mt-4">
+    <p>
       Selon le projet, j’ajoute des Value Objects et/ou des View Models écrits à
       la main quand la complexité du domaine le justifie vraiment, jamais par
       défaut.
     </p>
-  </section>
+  </Section>
 
-  <section class="mt-12" aria-labelledby="tests">
-    <h2 id="tests" class="text-2xl font-semibold">
-      Tests et qualité
-    </h2>
-    <p class="mt-4 border-l-4 border-border pl-4 font-semibold">
+  <Section id="tests" title={sections.tests}>
+    <p class="text-lg/normal font-semibold text-pretty">
       Un niveau de test proportionnel à la criticité du code, et une revue
       systématique de tout ce qui part en production, y compris le code généré
       par IA, pour que le projet reste maintenable dans la durée.
     </p>
-    <p class="mt-4">
+    <p>
       Je n’applique pas le TDD systématiquement&nbsp;: j’ajuste l’effort de test
       à la criticité du code. Une Action qui touche à la facturation ou aux
       droits d’accès est testée en profondeur, parfois avant même d’être écrite.
@@ -125,7 +125,7 @@ const tldr = [
       pour des tests de bout en bout qui valident le comportement réel de
       l’application, pas seulement une unité de code.
     </p>
-    <p class="mt-4">
+    <p>
       Ma véritable obsession, c’est la maintenabilité à long terme de ce qui est
       livré. Un projet vit des années, change de mains et se retrouve modifié
       par des développeurs qui ne le connaissent pas. Et maintenant que l’IA
@@ -137,25 +137,22 @@ const tldr = [
       plus que la seule revue, garantissent un niveau de qualité constant, que
       le code ait été écrit par une IA ou par un humain.
     </p>
-  </section>
+  </Section>
 
-  <section class="mt-12" aria-labelledby="devops">
-    <h2 id="devops" class="text-2xl font-semibold">
-      Outils et DevOps
-    </h2>
-    <p class="mt-4 border-l-4 border-border pl-4 font-semibold">
+  <Section id="devops" title={sections.devops}>
+    <p class="text-lg/normal font-semibold text-pretty">
       Une CI/CD adaptée aux outils du client (GitHub Actions ou GitLab CI), et
       une forte conviction en faveur de l’infrastructure as code&nbsp;: le
       provisionnement ne devrait jamais reposer sur du copier-coller humain.
     </p>
-    <p class="mt-4">
+    <p>
       Je m’adapte à ce qui est déjà en place&nbsp;: GitHub Actions ou GitLab CI,
       selon le contexte et les habitudes du client. L’important n’est pas
       l’outil, c’est que les tests, l’analyse statique et le déploiement soient
       automatisés et reproductibles, pas lancés à la main avant chaque mise en
       production.
     </p>
-    <p class="mt-4">
+    <p>
       Pour le provisionnement, je suis convaincu par l’infrastructure as
       code&nbsp;: décrire un serveur dans du code versionné plutôt que suivre
       une procédure de wiki. Sur les serveurs que je gère moi-même, c’est
@@ -166,19 +163,16 @@ const tldr = [
       recopie une procédure finit toujours par introduire une erreur qu’un
       playbook Ansible n’introduit pas.
     </p>
-  </section>
+  </Section>
 
-  <section class="mt-12" aria-labelledby="ai">
-    <h2 id="ai" class="text-2xl font-semibold">
-      Ma pratique de l’IA et de la programmation agentique
-    </h2>
-    <p class="mt-4 border-l-4 border-border pl-4 font-semibold">
+  <Section id="ai" title={sections.ai}>
+    <p class="text-lg/normal font-semibold text-pretty">
       L’IA représente aujourd’hui au moins 90&nbsp;% de mon travail de
       développement, avec un processus structuré (cadrage, spécification
       technique, découpage en tickets, implémentation par un agent autonome)
       plutôt qu’un usage informel.
     </p>
-    <p class="mt-4">
+    <p>
       Je travaille principalement avec Claude Code (Sonnet), selon un processus
       que j’ai construit autour des skills de Matt Pocock, parce qu’ils
       correspondent à ma façon préférée de travailler&nbsp;: une session de
@@ -189,7 +183,7 @@ const tldr = [
       un ensemble de skills qui orientent les agents vers les bonnes pratiques
       et les bons outils.
     </p>
-    <p class="mt-4">
+    <p>
       Sur le papier, cela paraît simple. En pratique, cela s’est révélé
       remarquablement efficace sur mes deux ou trois derniers projets. Et ce
       n’est pas un plafond&nbsp;: plus j’investis dans les outils de cadrage et
@@ -197,18 +191,15 @@ const tldr = [
       s’élever. C’est une pratique jeune, mais qui structure déjà l’essentiel de
       mon travail&nbsp;: ce n’est pas un gadget à côté.
     </p>
-  </section>
+  </Section>
 
-  <section class="mt-12" aria-labelledby="team">
-    <h2 id="team" class="text-2xl font-semibold">
-      Comment je travaille en équipe
-    </h2>
-    <p class="mt-4 border-l-4 border-border pl-4 font-semibold">
+  <Section id="team" title={sections.team}>
+    <p class="text-lg/normal font-semibold text-pretty">
       Quinze ans à alterner entre tech lead et contributeur dans une petite
       équipe soudée, avec un partage de connaissances que je ne refuse jamais
       quand l’occasion se présente.
     </p>
-    <p class="mt-4">
+    <p>
       Depuis cinq ans, je passe continuellement d’une posture à l’autre selon le
       projet&nbsp;: parfois tech lead, avec une réelle autonomie de décision sur
       l’architecture et les choix structurants, parfois simple membre d’une
@@ -216,7 +207,7 @@ const tldr = [
       finale. Les deux me conviennent&nbsp;: ce qui compte, c’est la taille et
       la cohésion de l’équipe, pas le rôle que j’y tiens.
     </p>
-    <p class="mt-4">
+    <p>
       J’ai encadré un apprenti pendant un an, et passé cinq mois à intégrer un
       développeur junior sur un projet portant plus de dix ans de code
       legacy&nbsp;: je l’ai formé en tant que lead pour que nous puissions
@@ -229,19 +220,16 @@ const tldr = [
       je défends les ADR&nbsp;: le contexte d’une décision doit être documenté
       au moment où elle est prise, pas reconstitué trois ans plus tard.
     </p>
-  </section>
+  </Section>
 
-  <section class="mt-12" aria-labelledby="tradeoffs">
-    <h2 id="tradeoffs" class="text-2xl font-semibold">
-      Les compromis que j’assume
-    </h2>
-    <p class="mt-4 border-l-4 border-border pl-4 font-semibold">
+  <Section id="tradeoffs" title={sections.tradeoffs}>
+    <p class="text-lg/normal font-semibold text-pretty">
       Laravel expose à une dépendance envers un écosystème porté par une petite
       équipe, et je n’ai pas encore réussi à faire adopter l’analyse statique
       sur tous les projets clients&nbsp;: deux limites que je préfère nommer
       plutôt que cacher.
     </p>
-    <p class="mt-4">
+    <p>
       Choisir Laravel, c’est accepter une forme de dépendance&nbsp;: la qualité
       de l’écosystème repose en grande partie sur une petite équipe autour de
       Taylor Otwell, contrairement à une gouvernance plus large comme celle de
@@ -254,7 +242,7 @@ const tldr = [
       qu’il apporte l’emportent largement, à mes yeux, sur le risque de
       dépendance.
     </p>
-    <p class="mt-4">
+    <p>
       Pour l’analyse statique (PHPStan/Larastan), ce n’est pas moi qui décide
       des pratiques chez Wixiweb&nbsp;: je n’ai donc pas encore réussi à la
       faire adopter sur tous les projets clients. C’est un objectif à moyen
@@ -264,27 +252,11 @@ const tldr = [
       L’analyse statique suit le même chemin, plus lentement, mais je préfère le
       dire plutôt que de laisser croire qu’elle est déjà partout.
     </p>
-  </section>
+  </Section>
 
-  <section
-    class="mt-12 rounded-md border border-border p-6"
-    aria-labelledby="contact"
-  >
-    <h2 id="contact" class="text-2xl font-semibold">
-      Envie d’en discuter&nbsp;?
-    </h2>
-    <p class="mt-2 max-w-prose">
-      Voilà ma façon de travailler, avec ses forces et ses aspects encore
-      inachevés. Si elle correspond à ce que vous cherchez, ou si vous souhaitez
-      approfondir un point précis, le plus simple est d’en parler directement.
-    </p>
-    <p class="mt-4">
-      <a
-        href={linkedInProfile.href}
-        class="font-semibold underline underline-offset-4"
-      >
-        Me contacter sur LinkedIn
-      </a>
-    </p>
-  </section>
-</PageLayout>
+  <ContactBlock title={sections.contact}>
+    Voilà ma façon de travailler, avec ses forces et ses aspects encore
+    inachevés. Si elle correspond à ce que vous cherchez, ou si vous souhaitez
+    approfondir un point précis, le plus simple est d’en parler directement.
+  </ContactBlock>
+</GuideLayout>
