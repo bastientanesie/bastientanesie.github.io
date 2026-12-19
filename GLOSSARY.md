@@ -1,6 +1,6 @@
 # Personal Site
 
-Bastien Tanésie's personal site: a technical showcase of his skills, made of a blog and a portfolio of past projects. Content and source code are written in English.
+Bastien Tanésie's personal site: a technical showcase of his skills, made of a blog and a portfolio of past projects. Content is published in English and French; the source code and the documentation of the repository are written in English.
 
 ## Language
 
@@ -47,3 +47,7 @@ _Avoid_: Company, agency
 **Cover**:
 The image that illustrates a Post in its header and listings; a Project has a logo instead.
 _Avoid_: Thumbnail, hero
+
+**Translation**:
+The French version of a Post, a Project or a page, carrying the same information as the English original and always published together with it.
+_Avoid_: Localization, French copy

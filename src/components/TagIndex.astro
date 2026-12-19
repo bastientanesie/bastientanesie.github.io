@@ -1,4 +1,5 @@
 ---
+import { interfaceTextFor } from "../i18n/interface-text";
 import type { TagSummary } from "../lib/tags";
 
 interface Props {
@@ -7,11 +8,12 @@ interface Props {
 }
 
 const { groups, basePath } = Astro.props;
+const text = interfaceTextFor(Astro).tags;
 ---
 
 <div x-data="tagFilter">
   <label class="invisible mb-4 block" x-bind:class="filterClasses">
-    <span class="mb-1 block text-sm">Filter tags</span>
+    <span class="mb-1 block text-sm">{text.filter}</span>
     <input
       type="search"
       x-model="query"
@@ -21,7 +23,7 @@ const { groups, basePath } = Astro.props;
   {groups.map(({ name, tags }) => (
     <section class="mb-6">
       {name && <h2 class="mb-2 text-lg font-semibold">{name}</h2>}
-      <ul class="flex flex-wrap gap-2" aria-label={name ?? "Tags"}>
+      <ul class="flex flex-wrap gap-2" aria-label={name ?? text.all}>
         {tags.map(({ tag, label, count }) => (
           <li data-tag={`${label} ${tag}`.toLowerCase()} x-show="isMatching">
             <a

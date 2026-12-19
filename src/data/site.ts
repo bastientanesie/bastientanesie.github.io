@@ -13,11 +13,11 @@ export const profiles = [
 
 export const licenses = [
   {
-    label: "Code: MIT",
+    key: "codeLicense",
     href: "https://opensource.org/license/mit",
   },
   {
-    label: "Content: CC BY-NC 4.0",
+    key: "contentLicense",
     href: "https://creativecommons.org/licenses/by-nc/4.0/",
   },
 ] as const;

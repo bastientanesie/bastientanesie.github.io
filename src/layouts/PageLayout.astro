@@ -1,12 +1,14 @@
 ---
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
+import { interfaceTextFor } from "../i18n/interface-text";
 import type { SeoProps } from "../lib/seo";
 import BaseLayout from "./BaseLayout.astro";
 
 type Props = SeoProps;
 
 const seo = Astro.props;
+const text = interfaceTextFor(Astro);
 ---
 
 <BaseLayout {...seo}>
@@ -15,7 +17,7 @@ const seo = Astro.props;
     data-print-hidden
     class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:bg-surface focus:px-3 focus:py-2"
   >
-    Skip to content
+    {text.skipToContent}
   </a>
   <Header />
   <div
@@ -25,8 +27,7 @@ const seo = Astro.props;
   >
     <p class="page-container py-3 text-center text-sm">
       <span class="me-1">🚧</span>
-      <strong>Work in progress:</strong> the content is here, the design is
-      still on its way.
+      <strong>{text.workInProgress.label}</strong> {text.workInProgress.message}
     </p>
   </div>
   <main id="main" class="page-container py-8">

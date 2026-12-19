@@ -1,7 +1,9 @@
 ---
+import { interfaceTextFor } from "../i18n/interface-text";
 import NavList from "./NavList.astro";
 import ThemeSwitcher from "./ThemeSwitcher.astro";
 
+const text = interfaceTextFor(Astro).navigation;
 const currentPath = Astro.url.pathname;
 ---
 
@@ -13,7 +15,7 @@ const currentPath = Astro.url.pathname;
 
     <div class="hidden md:block">
       <NavList
-        label="Main"
+        label={text.main}
         currentPath={currentPath}
         listClass="flex gap-6"
         linkClass=""
@@ -29,14 +31,14 @@ const currentPath = Astro.url.pathname;
         popovertarget="mobile-menu"
         class="rounded-md border border-border px-3 py-1 text-sm md:hidden"
       >
-        Menu
+        {text.menu}
       </button>
     </div>
   </div>
 
   <div id="mobile-menu" popover class="mobile-menu md:hidden">
     <NavList
-      label="Mobile"
+      label={text.mobile}
       currentPath={currentPath}
       listClass="flex flex-col gap-4"
       linkClass="block py-1"

@@ -1,11 +1,13 @@
 ---
 import type { MarkdownHeading } from "astro";
+import { interfaceTextFor } from "../../i18n/interface-text";
 
 interface Props {
   headings: MarkdownHeading[];
 }
 
 const items = Astro.props.headings.filter(({ depth }) => depth <= 3);
+const { tableOfContents } = interfaceTextFor(Astro).post;
 ---
 
 {items.length > 0 && (
@@ -14,7 +16,7 @@ const items = Astro.props.headings.filter(({ depth }) => depth <= 3);
     class="mb-8 rounded-md bg-surface-raised p-4"
   >
     <h2 id="toc-title" class="font-semibold">
-      On this page
+      {tableOfContents}
     </h2>
     <ol class="mt-2 space-y-1">
       {items.map(({ depth, slug, text }) => (

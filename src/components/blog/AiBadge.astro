@@ -1,6 +1,12 @@
+---
+import { interfaceTextFor } from "../../i18n/interface-text";
+
+const text = interfaceTextFor(Astro).post;
+---
+
 <span
   class="ms-1 rounded border border-border px-2 py-0.5 text-xs"
   data-ai-badge
 >
-  AI-assisted
+  {text.aiAssisted}
 </span>

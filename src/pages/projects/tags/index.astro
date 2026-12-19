@@ -6,17 +6,19 @@ import {
   projectTags,
   projectTechTags,
 } from "../../../data/tags";
+import { interfaceTextFor } from "../../../i18n/interface-text";
 import { getPublishedProjects, projectTagsOf } from "../../../lib/projects";
 import { summarizeTags } from "../../../lib/tags";
 
+const text = interfaceTextFor(Astro).tags;
 const summaries = summarizeTags(
   await getPublishedProjects(),
   projectTagsOf,
   projectTags,
 );
 const groups = [
-  { name: "Tech tags", labels: projectTechTags },
-  { name: "Skill tags", labels: projectSkillTags },
+  { name: text.tech, labels: projectTechTags },
+  { name: text.skill, labels: projectSkillTags },
 ].map(({ name, labels }) => ({
   name,
   tags: summaries.filter(({ tag }) => tag in labels),
