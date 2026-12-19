@@ -96,7 +96,7 @@ const fr: HomeText = {
   getInTouch: "Me contacter sur LinkedIn",
   hero: {
     title: "Lead Developer Laravel & Vue.js",
-    text: "Je conçois des produits web et j’en pilote le développement de bout en bout, des backends Laravel aux interfaces Vue.js. 15 ans de PHP, et ouvert à un CDI\u00a0: télétravail complet en Europe, ou hybride autour de Rouen, en France.",
+    text: "Je réalise des produits web et j’en pilote le développement de bout en bout, des backends Laravel aux interfaces Vue.js. 15 ans de PHP, et ouvert à un CDI\u00a0: télétravail complet en Europe, ou hybride autour de Rouen, en France.",
     seeProjects: "Voir mes projets",
     portraitAlt: "Portrait illustré de Bastien Tanésie",
   },

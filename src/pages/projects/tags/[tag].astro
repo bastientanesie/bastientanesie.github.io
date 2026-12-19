@@ -1,13 +1,9 @@
 ---
 import ProjectTagPage from "../../../components/projects/ProjectTagPage.astro";
 import type { ProjectTag } from "../../../data/tags";
-import { getPublishedProjects, projectTagsOf } from "../../../lib/projects";
+import { projectTagPaths } from "../../../lib/entry-routes";
 
-export async function getStaticPaths() {
-  const projects = await getPublishedProjects("en");
-  const tags = new Set(projects.flatMap(projectTagsOf));
-  return [...tags].map((tag) => ({ params: { tag }, props: { tag } }));
-}
+export const getStaticPaths = () => projectTagPaths("en");
 
 interface Props {
   tag: ProjectTag;

@@ -100,6 +100,15 @@ test.describe("404 page", () => {
     });
   }
 
+  test("is described in both languages", async ({ page }) => {
+    await page.goto("/404.html");
+
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      "content",
+      "The requested page does not exist. La page demandée n’existe pas.",
+    );
+  });
+
   test("is served with a 404 status for an unknown French URL", async ({
     page,
   }) => {

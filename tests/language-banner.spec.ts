@@ -1,19 +1,12 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { storedEntries, switcherLink } from "./language";
 
 const englishPage = "/legal/";
 const frenchPage = "/fr/mentions-legales/";
 
 const banner = (page: Page) =>
   page.getByRole("complementary", { name: /^(Language|Langue)$/ });
-
-const switcherLink = (page: Page, name: string) =>
-  page
-    .getByRole("navigation", { name: /^(Language|Langue)$/ })
-    .getByRole("link", { name });
-
-const storedEntries = (page: Page) =>
-  page.evaluate(() => Object.entries(localStorage));
 
 const directions = [
   {
@@ -85,6 +78,18 @@ for (const direction of directions) {
 
       await page.goto(to);
       await expect(banner(page)).toBeVisible();
+    });
+
+    test("keeps the banner after a middle-click on its close button", async ({
+      page,
+    }) => {
+      await page.goto(from);
+      await banner(page)
+        .getByRole("button", { name: direction.close })
+        .click({ button: "middle" });
+
+      await expect(banner(page)).toBeVisible();
+      expect(await storedEntries(page)).toEqual([]);
     });
 
     test("closes the banner from the keyboard with a visible focus", async ({

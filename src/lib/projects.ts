@@ -1,19 +1,18 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import type { ProjectTag } from "../data/tags";
 import type { Locale } from "../i18n/locale";
-import { pairWithTranslations, translateAlt } from "./translations";
+import { sectionRoots } from "../i18n/section-roots";
+import {
+  localizeEntry,
+  pairWithTranslations,
+  translateAlt,
+  type LocalizedEntry,
+} from "./translations";
 
 type Original = CollectionEntry<"projects">;
 type Translation = CollectionEntry<"projectTranslations">;
 
-export interface Project {
-  id: string;
-  slug: string;
-  path: string;
-  locale: Locale;
-  data: Original["data"];
-  content: Original | Translation;
-}
+export type Project = LocalizedEntry<Original, Translation>;
 
 export async function getPublishedProjects(locale: Locale): Promise<Project[]> {
   const pairs = pairWithTranslations(
@@ -22,40 +21,28 @@ export async function getPublishedProjects(locale: Locale): Promise<Project[]> {
     await getCollection("projectTranslations"),
   );
   return pairs
-    .map(({ original, translation }) =>
-      locale === "en"
-        ? englishProject(original)
-        : frenchProject(original, translation),
+    .map((pair) =>
+      localizeEntry(
+        pair,
+        locale,
+        sectionRoots[locale].projects,
+        translateProjectData,
+      ),
     )
     .sort((a, b) => b.data.startedAt.localeCompare(a.data.startedAt));
 }
 
-function englishProject(original: Original): Project {
+function translateProjectData(
+  original: Original,
+  translation: Translation,
+): Original["data"] {
+  const { title, description, role, logo } = translation.data;
   return {
-    id: original.id,
-    slug: original.id,
-    path: `/projects/${original.id}/`,
-    locale: "en",
-    data: original.data,
-    content: original,
-  };
-}
-
-function frenchProject(original: Original, translation: Translation): Project {
-  const { title, description, slug, role, logo } = translation.data;
-  return {
-    id: original.id,
-    slug,
-    path: `/fr/projets/${slug}/`,
-    locale: "fr",
-    data: {
-      ...original.data,
-      title,
-      description,
-      role,
-      logo: translateAlt("Project", original.id, original.data.logo, logo),
-    },
-    content: translation,
+    ...original.data,
+    title,
+    description,
+    role,
+    logo: translateAlt("Project", original.id, original.data.logo, logo),
   };
 }
 

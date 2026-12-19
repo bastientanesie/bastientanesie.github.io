@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import sharp from "sharp";
 import satori from "satori";
 import type { Locale } from "../i18n/locale.ts";
+import { sectionRoots } from "../i18n/section-roots.ts";
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
@@ -95,8 +96,7 @@ export function ogImagePath(
   kind: "blog" | "projects",
   { locale, slug }: { locale: Locale; slug: string },
 ): string {
-  const root = locale === "fr" ? "/fr/og" : "/og";
-  return `${root}/${kind}/${slug}.png`;
+  return `${sectionRoots[locale].og}${kind}/${slug}.png`;
 }
 
 export async function ogImageResponse(

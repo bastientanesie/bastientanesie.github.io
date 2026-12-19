@@ -1,13 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-
-const switcherLink = (page: Page, name: string) =>
-  page
-    .getByRole("banner")
-    .getByRole("navigation", { name: /^(Language|Langue)$/ })
-    .getByRole("link", { name });
-
-const storedEntries = (page: Page) =>
-  page.evaluate(() => Object.entries(localStorage));
+import { storedEntries, switcherLink } from "./language";
 
 async function expectEnglishHome(page: Page) {
   await page.waitForLoadState("load");
@@ -85,6 +77,19 @@ test.describe("French-speaking visitor", () => {
     const laterVisit = await context.newPage();
     await laterVisit.goto("/");
     await expectEnglishHome(laterVisit);
+  });
+
+  test("reads the English home page opened by a middle-click on EN", async ({
+    page,
+    context,
+  }) => {
+    await page.goto("/fr/");
+    const newTab = context.waitForEvent("page");
+    await switcherLink(page, "EN").click({ button: "middle" });
+
+    await expectEnglishHome(await newTab);
+    await expect(page).toHaveURL("/fr/");
+    expect(await storedEntries(page)).toEqual([["language", "en"]]);
   });
 
   for (const accessor of ["localStorage", "setItem"] as const) {
