@@ -1,0 +1,20 @@
+---
+import type { Project } from "../../lib/projects";
+import CardGrid from "../CardGrid.astro";
+import ProjectCard from "./ProjectCard.astro";
+
+interface Props {
+  projects: Project[];
+  headingLevel?: "h2" | "h3";
+}
+
+const { projects, headingLevel } = Astro.props;
+---
+
+<CardGrid maxColumns={projects.length > 2 ? 4 : 2}>
+  {projects.map((project) => (
+    <li class="grid">
+      <ProjectCard project={project} headingLevel={headingLevel} />
+    </li>
+  ))}
+</CardGrid>

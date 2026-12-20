@@ -1,0 +1,44 @@
+---
+import { projectsText } from "../../i18n/projects-text";
+import { getPublishedProjects, type Project } from "../../lib/projects";
+import ProjectPeriod from "./ProjectPeriod.astro";
+
+interface Props {
+  project: Project;
+}
+
+const OTHER_PROJECTS_COUNT = 2;
+
+const { project } = Astro.props;
+const { locale } = project;
+const otherProjects = (await getPublishedProjects(locale))
+  .filter(({ path }) => path !== project.path)
+  .slice(0, OTHER_PROJECTS_COUNT);
+---
+
+{otherProjects.length > 0 && (
+  <aside
+    class="mt-14 max-w-[68ch]"
+    aria-labelledby="other-projects"
+    data-print-hidden
+  >
+    <h2 id="other-projects" class="font-bold">
+      {projectsText[locale].otherProjects}
+    </h2>
+    <ul class="mt-3 grid gap-3">
+      {otherProjects.map((other) => (
+        <li>
+          <a
+            href={other.path}
+            class="card pressable block px-5 py-4 leading-snug hover:bg-surface-hover"
+          >
+            <span class="font-semibold">{other.data.title}</span>
+            <span class="mt-1 block text-small text-muted">
+              {other.data.client}, <ProjectPeriod project={other} />
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </aside>
+)}

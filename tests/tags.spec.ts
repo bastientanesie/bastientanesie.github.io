@@ -60,6 +60,28 @@ test.describe("Project tags", () => {
     ).toHaveCount(0);
   });
 
+  for (const { device, viewport } of [
+    { device: "desktop", viewport: { width: 1280, height: 800 } },
+    { device: "mobile", viewport: { width: 390, height: 844 } },
+  ]) {
+    test(`lists can be filtered by tag (${device})`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      const label = "Filter by technology or skill";
+      const filter = page.getByRole("navigation", { name: label });
+      const openFilter = async () => {
+        if (device === "mobile") await page.getByText(label).click();
+      };
+
+      await page.goto("/projects/");
+      await openFilter();
+      await filter.getByRole("link", { name: "DevOps" }).click();
+
+      await expect(page).toHaveURL("/projects/tags/devops/");
+      await openFilter();
+      await expect(filter.locator("[aria-current=page]")).toHaveText("DevOps");
+    });
+  }
+
   test("index filters tags and stays independent of Post tags", async ({
     page,
   }) => {
@@ -67,10 +89,10 @@ test.describe("Project tags", () => {
     const tags = page.locator("main").getByRole("link", { name: /\(\d+\)/ });
 
     await expect(tags).toHaveCount(5);
-    await expect(page.getByRole("list", { name: "Tech tags" })).toHaveText(
+    await expect(page.getByRole("list", { name: "Technologies" })).toHaveText(
       /Web/,
     );
-    await expect(page.getByRole("list", { name: "Skill tags" })).toHaveText(
+    await expect(page.getByRole("list", { name: "Skills" })).toHaveText(
       /Backend/,
     );
     await page.getByLabel("Filter tags").fill("end");

@@ -4,24 +4,41 @@ import { resolveLocale } from "../../i18n/locale";
 import { localizePath } from "../../i18n/page-pairs";
 import PageLayout from "../../layouts/PageLayout.astro";
 import { getPublishedPosts } from "../../lib/posts";
-import PostList from "./PostList.astro";
+import { postTagGroups } from "../../lib/tag-groups";
+import PageHead from "../PageHead.astro";
+import TagFilter from "../TagFilter.astro";
+import PostGrid from "./PostGrid.astro";
 
 const locale = resolveLocale(Astro);
-const text = blogText[locale].list;
+const { list: text, filterLabel } = blogText[locale];
 const posts = await getPublishedPosts(locale);
+const tagGroups = await postTagGroups(locale);
 const tagsHref = await localizePath("/blog/tags/", locale);
 ---
 
 <PageLayout
   pageType="CollectionPage"
+  width="full"
   title={text.title}
   description={text.description}
 >
-  <h1 class="mb-6 text-3xl font-bold">{text.title}</h1>
-  <p class="mb-6">
-    <a href={tagsHref} class="underline">
+  <TagFilter
+    slot="sidebar"
+    label={filterLabel}
+    groups={tagGroups}
+    basePath={tagsHref}
+    placement="sidebar"
+  />
+  <PageHead title={text.title} lead={text.lead}>
+    <a href={tagsHref} class="text-link mt-4 inline-block font-medium">
       {text.browseByTag}
     </a>
-  </p>
-  <PostList posts={posts} />
+    <TagFilter
+      label={filterLabel}
+      groups={tagGroups}
+      basePath={tagsHref}
+      placement="content"
+    />
+  </PageHead>
+  <PostGrid posts={posts} />
 </PageLayout>

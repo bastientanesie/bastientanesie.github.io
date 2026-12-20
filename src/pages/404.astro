@@ -22,14 +22,10 @@ const versions = await Promise.all(
   <div class="space-y-12">
     {versions.map(({ locale, title, text, backHome, homePath, Heading }) => (
       <section lang={locale}>
-        <Heading class="text-3xl font-bold">{title}</Heading>
+        <Heading class="page-title">{title}</Heading>
         <p class="mt-4">{text}</p>
         <p class="mt-4">
-          <a
-            href={homePath}
-            hreflang={locale}
-            class="underline underline-offset-4"
-          >
+          <a href={homePath} hreflang={locale} class="text-link">
             {backHome}
           </a>
         </p>

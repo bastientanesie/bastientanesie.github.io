@@ -8,11 +8,14 @@ import { sectionRoots } from "../i18n/section-roots.ts";
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
 
-const FONT_DIRECTORY = resolve("node_modules/@fontsource/inter/files");
+const FONT_NAME = "Atkinson Hyperlegible Next";
+const FONT_DIRECTORY = resolve(
+  "node_modules/@fontsource/atkinson-hyperlegible-next/files",
+);
 
-const TEXT_COLOR = "#ffffff";
-const SURFACE_COLOR = "#0f1115";
-const MUTED = "#9aa3b2";
+const TEXT_COLOR = "#f4f4ea";
+const SURFACE_COLOR = "#303617";
+const MUTED = "#cacead";
 
 interface OgImageContent {
   title: string;
@@ -22,18 +25,28 @@ interface OgImageContent {
 
 async function loadFonts() {
   const [regular, bold] = await Promise.all([
-    readFile(resolve(FONT_DIRECTORY, "inter-latin-400-normal.woff")),
-    readFile(resolve(FONT_DIRECTORY, "inter-latin-700-normal.woff")),
+    readFile(
+      resolve(
+        FONT_DIRECTORY,
+        "atkinson-hyperlegible-next-latin-400-normal.woff",
+      ),
+    ),
+    readFile(
+      resolve(
+        FONT_DIRECTORY,
+        "atkinson-hyperlegible-next-latin-700-normal.woff",
+      ),
+    ),
   ]);
   return [
     {
-      name: "Inter",
+      name: FONT_NAME,
       data: regular,
       weight: 400 as const,
       style: "normal" as const,
     },
     {
-      name: "Inter",
+      name: FONT_NAME,
       data: bold,
       weight: 700 as const,
       style: "normal" as const,
@@ -60,7 +73,7 @@ export async function renderOgImage({
           padding: 80,
           backgroundColor: SURFACE_COLOR,
           color: TEXT_COLOR,
-          fontFamily: "Inter",
+          fontFamily: FONT_NAME,
         },
         children: [
           {

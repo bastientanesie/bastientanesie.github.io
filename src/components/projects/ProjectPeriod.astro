@@ -1,0 +1,20 @@
+---
+import { interfaceText } from "../../i18n/interface-text";
+import type { Project } from "../../lib/projects";
+import { formatYearMonth } from "../../lib/year-month";
+
+interface Props {
+  project: Project;
+}
+
+const { data, locale } = Astro.props.project;
+const { startedAt, endedAt } = data;
+---
+
+<time datetime={startedAt}>{formatYearMonth(startedAt, locale)}</time>
+{" – "}
+{endedAt ? (
+  <time datetime={endedAt}>{formatYearMonth(endedAt, locale)}</time>
+) : (
+  interfaceText[locale].project.ongoing
+)}

@@ -1,28 +1,24 @@
 ---
-import { postTagLabels } from "../../data/tags";
 import { blogText } from "../../i18n/blog-text";
 import { resolveLocale } from "../../i18n/locale";
 import { localizePath } from "../../i18n/page-pairs";
 import PageLayout from "../../layouts/PageLayout.astro";
-import { getPublishedPosts, postTagsOf } from "../../lib/posts";
-import { summarizeTags } from "../../lib/tags";
+import { postTagGroups } from "../../lib/tag-groups";
+import PageHead from "../PageHead.astro";
 import TagIndex from "../TagIndex.astro";
 
 const locale = resolveLocale(Astro);
 const text = blogText[locale].tagIndex;
-const tags = summarizeTags(
-  await getPublishedPosts(locale),
-  postTagsOf,
-  postTagLabels[locale],
-);
+const groups = await postTagGroups(locale);
 const basePath = await localizePath("/blog/tags/", locale);
 ---
 
 <PageLayout
   pageType="CollectionPage"
+  width="full"
   title={text.title}
   description={text.description}
 >
-  <h1 class="mb-6 text-3xl font-bold">{text.title}</h1>
-  <TagIndex groups={[{ tags }]} basePath={basePath} />
+  <PageHead title={text.title} />
+  <TagIndex groups={groups} basePath={basePath} />
 </PageLayout>

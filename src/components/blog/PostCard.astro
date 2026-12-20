@@ -1,24 +1,34 @@
 ---
-import type { Post } from "../../lib/posts";
+import { postTagLabels } from "../../data/tags";
+import { interfaceText } from "../../i18n/interface-text";
+import { formatIsoDate, readingTimeMinutes, type Post } from "../../lib/posts";
 import PostCover from "./PostCover.astro";
-import PostMeta from "./PostMeta.astro";
 
 interface Props {
   post: Post;
-  headingLevel?: "h2" | "h3";
 }
 
-const { post, headingLevel: Heading = "h2" } = Astro.props;
-const { title, description } = post.data;
+const { post } = Astro.props;
+const { title, description, tags, publishedAt, aiAssisted } = post.data;
+const text = interfaceText[post.locale];
 ---
 
-<article class="relative rounded-md border border-border p-4">
-  <PostCover post={post} class="mb-3" />
-  <Heading class="text-xl font-semibold">
-    <a href={post.path} class="after:absolute after:inset-0">
-      {title}
-    </a>
-  </Heading>
-  <PostMeta post={post} />
-  <p class="mt-2">{description}</p>
+<article class="card link-card">
+  <PostCover post={post} class="mb-4" />
+  <p class="mb-3 flex flex-wrap gap-x-4 text-small text-muted">
+    <time datetime={formatIsoDate(publishedAt)}>
+      {formatIsoDate(publishedAt)}
+    </time>
+    <span>{text.post.readingTime(readingTimeMinutes(post))}</span>
+    {aiAssisted && <span>{text.post.aiAssisted}</span>}
+  </p>
+  <h2 class="text-xl/snug font-bold text-balance">
+    <a href={post.path}>{title}</a>
+  </h2>
+  <p class="mt-2 text-sm/normal">{description}</p>
+  <ul class="mt-auto flex flex-wrap gap-1.5 pt-5" aria-label={text.tags.all}>
+    {tags.map((tag) => (
+      <li class="tag">{postTagLabels[post.locale][tag]}</li>
+    ))}
+  </ul>
 </article>

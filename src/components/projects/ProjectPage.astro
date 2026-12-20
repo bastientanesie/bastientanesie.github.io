@@ -1,6 +1,7 @@
 ---
 import { render } from "astro:content";
 import ProjectLayout from "../../layouts/ProjectLayout.astro";
+import { withoutAnchors } from "../../lib/headings";
 import type { Project } from "../../lib/projects";
 
 interface Props {
@@ -8,9 +9,9 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { Content } = await render(project.content);
+const { Content, headings } = await render(project.content);
 ---
 
-<ProjectLayout project={project}>
+<ProjectLayout project={project} headings={withoutAnchors(headings)}>
   <Content />
 </ProjectLayout>

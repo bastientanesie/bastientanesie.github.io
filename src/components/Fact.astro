@@ -1,0 +1,12 @@
+---
+interface Props {
+  label: string;
+}
+---
+
+<div>
+  <dt class="text-small text-muted">{Astro.props.label}</dt>
+  <dd class="font-semibold">
+    <slot />
+  </dd>
+</div>

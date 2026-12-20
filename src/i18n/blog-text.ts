@@ -1,8 +1,10 @@
 import type { Locale } from "./locale";
 
 const en = {
+  filterLabel: "Filter by tag",
   list: {
     title: "Blog",
+    lead: "Articles on Laravel, PHP, Ansible and DevOps.",
     description:
       "Articles on Laravel, PHP, Ansible and DevOps by Bastien Tanésie.",
     browseByTag: "Browse by tag",
@@ -25,8 +27,10 @@ const en = {
 export type BlogText = typeof en;
 
 const fr: BlogText = {
+  filterLabel: "Filtrer par tag",
   list: {
     title: "Blog",
+    lead: "Articles sur Laravel, PHP, Ansible et le DevOps.",
     description:
       "Articles sur Laravel, PHP, Ansible et le DevOps, par Bastien Tanésie.",
     browseByTag: "Parcourir par tag",

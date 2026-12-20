@@ -24,3 +24,9 @@
 - **What happened:** a `docker compose run node sh -c …` command was issued to read type definitions in `node_modules`, outside `make`. It failed before starting (no Docker network available).
 - **Root cause:** reading files in the `node_modules` volume was treated as exempt from the "everything goes through `make`" rule.
 - **Prevention:** never call the project's Compose services directly; to read a dependency, mount its volume read-only in a plain image without Node.
+
+## 2026-12-20: the running dev server broke while the checks were running
+
+- **What happened:** after a content schema change and several `make test` and `make build` runs, the dev server left open by the user answered `LocalImageUsedWrongly` on the pages with Project logos.
+- **Root cause:** most likely the content cache, which the dev server and the builds share; not verified in isolation.
+- **Prevention:** tell the user to restart `make dev` after a change to `src/content.config.ts`, and review the rendering on a copy of `dist/` while checks are running.

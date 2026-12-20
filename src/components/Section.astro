@@ -1,0 +1,17 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"section"> {
+  id: string;
+  title: string;
+}
+
+const { id, title, class: className, ...attributes } = Astro.props;
+---
+
+<section class:list={["mt-11", className]} aria-labelledby={id} {...attributes}>
+  <h2 id={id} class="section-title mb-4">
+    {title}
+  </h2>
+  <slot />
+</section>

@@ -1,56 +1,66 @@
 ---
+import { linkedInProfile, profiles } from "../data/site";
 import { interfaceTextFor } from "../i18n/interface-text";
 import { resolveLocale } from "../i18n/locale";
 import { localizePath } from "../i18n/page-pairs";
+import ContactLink from "./ContactLink.astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import NavList from "./NavList.astro";
+import ProfileList from "./ProfileList.astro";
 import ThemeSwitcher from "./ThemeSwitcher.astro";
 
 const text = interfaceTextFor(Astro).navigation;
 const homeHref = await localizePath("/", resolveLocale(Astro));
-const currentPath = Astro.url.pathname;
+const otherProfiles = profiles.filter((profile) => profile !== linkedInProfile);
 ---
 
-<header class="border-b border-border" data-print-hidden>
-  <div class="page-container flex items-center justify-between gap-4 py-3">
-    <a href={homeHref} class="font-semibold">
+<header class="site-header" data-print-hidden>
+  <div class="panel page-gutter flex min-h-14 items-center justify-between gap-4 py-1.5 wide:hidden">
+    <a href={homeHref} class="font-bold">
       Bastien Tanésie
     </a>
-
-    <div class="hidden md:block">
-      <NavList
-        label={text.main}
-        currentPath={currentPath}
-        listClass="flex gap-6"
-        linkClass=""
-      />
-    </div>
-
-    <div class="flex items-center gap-3">
-      <LanguageSwitcher class="hidden md:block" />
-      <div class="hidden xs:block">
-        <ThemeSwitcher groupName="theme" />
-      </div>
-      <button
-        type="button"
-        popovertarget="mobile-menu"
-        class="rounded-md border border-border px-3 py-1 text-sm md:hidden"
-      >
-        {text.menu}
-      </button>
-    </div>
+    <button type="button" popovertarget="site-menu" class="menu-button">
+      {text.menu}
+    </button>
   </div>
 
-  <div id="mobile-menu" popover class="mobile-menu md:hidden">
-    <NavList
-      label={text.mobile}
-      currentPath={currentPath}
-      listClass="flex flex-col gap-4"
-      linkClass="block py-1"
-    />
-    <LanguageSwitcher class="mt-4" />
-    <div class="mt-4 xs:hidden">
-      <ThemeSwitcher groupName="theme-mobile" />
+  <div id="site-menu" popover class="sidebar panel">
+    <div class="sidebar-content">
+      <div class="flex items-center justify-between gap-4">
+        <a href={homeHref} class="font-bold">
+          Bastien Tanésie
+        </a>
+        <button
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="hide"
+          class="menu-button wide:hidden"
+        >
+          {text.closeMenu}
+        </button>
+      </div>
+      <NavList />
+      <div class="hidden wide:contents">
+        <slot />
+      </div>
+    </div>
+    <div class="grid gap-3 px-7 pb-5 pt-3 wide:gap-2">
+      <ContactLink class="w-full" />
+      <div class="flex flex-wrap items-center justify-between gap-x-4 text-small">
+        <ProfileList profiles={otherProfiles} />
+        <div class="flex items-center">
+          <LanguageSwitcher />
+          <ThemeSwitcher />
+        </div>
+      </div>
     </div>
   </div>
 </header>
+
+<script>
+  const menu = document.querySelector<HTMLElement>("#site-menu");
+  const sidebarLayout = matchMedia(
+    "(width >= 62.5rem) and (height > 31.25rem)",
+  );
+  sidebarLayout.addEventListener("change", () => menu?.hidePopover());
+</script>

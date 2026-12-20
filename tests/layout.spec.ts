@@ -49,7 +49,7 @@ test.describe("theme", () => {
 
     await expect(page.locator("body")).toHaveCSS(
       "background-color",
-      "rgb(15, 17, 21)",
+      "rgb(13, 14, 8)",
     );
   });
 
@@ -65,9 +65,9 @@ test.describe("theme", () => {
 
     await expect(page.locator("body")).toHaveCSS(
       "background-color",
-      "rgb(15, 17, 21)",
+      "rgb(13, 14, 8)",
     );
-    await expect(page.getByRole("group", { name: "Theme" })).toBeHidden();
+    await expect(page.locator("[data-theme-switcher]")).toBeHidden();
     await context.close();
   });
 
@@ -77,105 +77,163 @@ test.describe("theme", () => {
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto("/");
 
-    await page.getByRole("radio", { name: "Dark" }).check({ force: true });
+    await page.getByRole("button", { name: "Theme: System" }).click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     for (const scheme of ["light", "dark"]) {
       await expect(page.locator(`meta[data-scheme=${scheme}]`)).toHaveAttribute(
         "content",
-        "#0f1115",
+        "#0d0e08",
       );
     }
 
     await page.reload({ waitUntil: "commit" });
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await expect(page.getByRole("radio", { name: "Dark" })).toBeChecked();
+    await page.getByRole("button", { name: "Theme: Dark" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 
-    await page.getByRole("radio", { name: "System" }).check({ force: true });
+    await page.getByRole("button", { name: "Theme: Light" }).click();
     await expect(page.locator("html")).not.toHaveAttribute("data-theme");
     await expect(page.locator("meta[data-scheme=light]")).toHaveAttribute(
       "content",
-      "#ffffff",
+      "#fcfcf9",
     );
+    await expect(
+      page.getByRole("button", { name: "Theme: System" }),
+    ).toBeVisible();
+  });
+
+  test("switcher starts with the opposite of a dark system theme", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("/");
+
+    await page.getByRole("button", { name: "Theme: System" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   });
 });
 
 test.describe("navigation", () => {
-  test("desktop shows the nav and hides the menu button", async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto("/");
+  for (const viewport of [
+    { width: 1000, height: 600 },
+    { width: 1280, height: 800 },
+    { width: 2560, height: 1440 },
+  ]) {
+    test(`sidebar fills the height of a ${String(viewport.width)}x${String(viewport.height)} viewport`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport);
+      await page.goto("/");
 
-    await expect(
-      page.getByRole("navigation", { name: "Main" }).getByRole("link"),
-    ).toHaveCount(4);
-    await expect(page.getByRole("button", { name: "Menu" })).toBeHidden();
-  });
+      await expect(
+        page.getByRole("navigation", { name: "Main" }).getByRole("link"),
+      ).toHaveCount(4);
+      await expect(page.getByRole("button", { name: "Menu" })).toBeHidden();
+      await page.mouse.wheel(0, 2000);
+      await expect(
+        page.getByRole("banner").getByRole("link", { name: /LinkedIn/ }),
+      ).toBeInViewport({ ratio: 1 });
+      const sidebar = await page.locator("#site-menu").boundingBox();
+      expect(sidebar?.x).toBe(0);
+      expect(Math.abs(sidebar?.y ?? Infinity)).toBeLessThanOrEqual(1);
+      expect(sidebar?.height).toBe(viewport.height);
+    });
+  }
 
-  test("mobile menu opens as a popover and closes with Escape", async ({
+  for (const viewport of [
+    { width: 375, height: 700 },
+    { width: 844, height: 390 },
+    { width: 820, height: 1180 },
+  ]) {
+    test(`menu opens as a drawer on a ${String(viewport.width)}x${String(viewport.height)} viewport`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport);
+      await page.goto("/");
+
+      const navigation = page.getByRole("navigation", { name: "Main" });
+      const openMenu = page.getByRole("button", { name: "Menu" });
+      await expect(navigation).toBeHidden();
+      await openMenu.click();
+      await expect(navigation.getByRole("link")).toHaveCount(4);
+      await page.keyboard.press("Escape");
+      await expect(navigation).toBeHidden();
+
+      await openMenu.click();
+      await page.getByRole("button", { name: "Close" }).click();
+      await expect(navigation).toBeHidden();
+    });
+  }
+
+  test("open drawer gives way to the sidebar when a tablet rotates", async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 375, height: 700 });
+    await page.setViewportSize({ width: 820, height: 1180 });
     await page.goto("/");
-
-    const menu = page.getByRole("navigation", { name: "Mobile" });
-    await expect(menu).toBeHidden();
     await page.getByRole("button", { name: "Menu" }).click();
-    await expect(menu.getByRole("link")).toHaveCount(4);
-    await page.keyboard.press("Escape");
-    await expect(menu).toBeHidden();
+    await page.setViewportSize({ width: 1180, height: 820 });
+
+    await expect(page.locator("#site-menu:popover-open")).toHaveCount(0);
+    await expect(page.getByRole("navigation", { name: "Main" })).toBeVisible();
   });
 
-  test("theme switcher lives in the menu below the xs breakpoint", async ({
+  test("top bar follows the scroll, except on short screens", async ({
     page,
   }) => {
+    const openMenu = page.getByRole("button", { name: "Menu" });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/how-i-work/");
+    await page.mouse.wheel(0, 1500);
+    await expect(openMenu).toBeInViewport();
+
+    await page.setViewportSize({ width: 844, height: 390 });
+    await expect(openMenu).not.toBeInViewport();
+  });
+
+  test("theme switcher works from the drawer", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto("/");
-
-    const theme = page.getByRole("group", { name: "Theme" });
-    await expect(theme).toBeHidden();
     await page.getByRole("button", { name: "Menu" }).click();
-    await expect(theme).toBeVisible();
+    await page.getByRole("button", { name: "Theme: System" }).click();
 
-    await page.getByRole("radio", { name: "Dark" }).check({ force: true });
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   });
 
-  test("theme switcher stays in the header from the xs breakpoint", async ({
+  test("profiles are in the sidebar, and in the footer of small screens", async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 432, height: 700 });
     await page.goto("/");
-
-    await expect(page.getByRole("group", { name: "Theme" })).toBeVisible();
-  });
-
-  test("footer lists profiles and licenses", async ({ page }) => {
-    await page.goto("/");
+    const sidebar = page.getByRole("banner");
     const footer = page.getByRole("contentinfo");
 
     for (const name of ["LinkedIn", "Bluesky", "GitHub"]) {
+      await expect(sidebar.getByRole("link", { name })).toBeVisible();
+      await expect(footer.getByRole("link", { name })).toBeHidden();
+    }
+
+    await page.setViewportSize({ width: 375, height: 700 });
+    for (const name of ["LinkedIn", "Bluesky", "GitHub"]) {
       await expect(footer.getByRole("link", { name })).toBeVisible();
     }
+  });
+
+  test("footer lists licenses", async ({ page }) => {
+    await page.goto("/");
+    const footer = page.getByRole("contentinfo");
+
     await expect(footer.getByRole("link", { name: /MIT/ })).toBeVisible();
     await expect(footer.getByRole("link", { name: /CC BY-NC/ })).toBeVisible();
   });
 });
 
 test.describe("layout", () => {
-  for (const width of [2560, 3200]) {
-    test(`caps content width at 2560px on a ${String(width)}px viewport`, async ({
-      page,
-    }) => {
-      await page.setViewportSize({ width, height: 1000 });
-      await page.goto("/");
+  test("content width is capped on a 3200px viewport", async ({ page }) => {
+    await page.setViewportSize({ width: 3200, height: 1000 });
+    await page.goto("/projects/");
 
-      const containers = page.locator(".page-container");
-      await expect(containers).toHaveCount(4);
-      for (const container of await containers.all()) {
-        const box = await container.boundingBox();
-        expect(box?.width).toBeLessThanOrEqual(2560);
-      }
-    });
-  }
+    const content = await page.locator("main > div").boundingBox();
+    expect(content?.width).toBeLessThanOrEqual(2160);
+  });
 
   test("focus outline is visible and thick", async ({ page }) => {
     await page.goto("/");

@@ -8,6 +8,7 @@ endedAt: 2018-02
 role: Lead Developer
 techTags: [zend-framework-2, mysql, php, jquery, hexagonal-architecture]
 skillTags: [architecture, api, seo, startup]
+listedTags: [php, mysql, hexagonal-architecture]
 logo:
   image: ./omictools.webp
   alt: OMICtools brand logo

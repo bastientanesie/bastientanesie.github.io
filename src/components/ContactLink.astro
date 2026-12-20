@@ -1,0 +1,14 @@
+---
+import { linkedInProfile } from "../data/site";
+import { interfaceTextFor } from "../i18n/interface-text";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<a href={linkedInProfile.href} class:list={["button", className]}>
+  {interfaceTextFor(Astro).contact}
+</a>

@@ -8,6 +8,7 @@ startedAt: 2023-03
 endedAt: 2024-06
 techTags: [web]
 skillTags: [backend, project-management]
+listedTags: [web, backend]
 logo:
   image: ./logo.png
   alt: Sample logo
