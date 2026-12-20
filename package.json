@@ -38,7 +38,7 @@
     "@axe-core/playwright": "4.14.1",
     "@eslint/js": "^10.0.1",
     "@lhci/cli": "^0.17.0",
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.0",
     "@types/alpinejs": "^3.17.0",
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
