@@ -101,16 +101,8 @@ export const creditCategories: readonly CreditCategory[] = [
         name: "Atkinson Hyperlegible Next",
         href: "https://www.brailleinstitute.org/freefont/",
         description: {
-          en: "Typeface of the site, by the Braille Institute",
-          fr: "Police de caractères du site, par le Braille Institute",
-        },
-      },
-      {
-        name: "Inter",
-        href: "https://rsms.me/inter/",
-        description: {
-          en: "Typeface of the Open Graph images",
-          fr: "Police de caractères des images Open Graph",
+          en: "Typeface of the site and its Open Graph images, by the Braille Institute",
+          fr: "Police de caractères du site et des images Open Graph, par le Braille Institute",
         },
       },
       {
