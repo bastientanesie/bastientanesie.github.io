@@ -28,7 +28,7 @@
     "@fontsource/atkinson-hyperlegible-next": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "alpinejs": "^3.17.6",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "satori": "^0.67.0",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
